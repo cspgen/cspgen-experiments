@@ -13,6 +13,7 @@ These are defaults, not a checklist. If one does not fit a specific study, do so
 ## Write for somebody who was not there
 
 - Every `STUDY.md` starts with "In plain words": the question, the result, and what to do next, in about 150 words and never more than 200.
+- Keep `STUDY.md` readable and free of parenthetical number dumps or duplicated tables. Exact hyperparameters, commits, and pass marks live in `study.json`; full metric tables, per-slice breakdowns, and hashes live in machine-generated `outputs/RESULTS.md` and `outputs/score.json`. Put only the question, high-level setup, one small headline result table, what went wrong, and what changes next in `STUDY.md`, and state up front that `study.json` and `outputs/RESULTS.md` win if prose and machine files ever differ.
 - Use common words where possible. Define domain terms once in [TERMS.md](TERMS.md) or at first use.
 - Before committing a study, run the tool-agnostic review prompts in [reviewers/README.md](reviewers/README.md) alongside `ledger.py verify --check`.
 

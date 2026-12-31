@@ -30,6 +30,12 @@ Both instances describe the same underlying graph. Grading checks both halves of
 
 | Word | Meaning |
 |---|---|
+| **RLVR** | Reinforcement learning with verifiable rewards: training a model with programmatic pass/fail checks instead of human preference labels. |
+| **GRPO** | Group Relative Policy Optimization: an RLVR algorithm that scores groups of sampled replies for the same prompt against each other. |
+| **SFT** | Supervised fine-tuning: training a model directly on example input/output pairs before or instead of RLVR. |
+| **KL divergence / regularization** | Measure (and penalty weight `beta`) limiting how far a trained model drifts from its starting reference model. |
+| **LoRA** | Low-rank adapter training that updates small attached matrices instead of all base model weights. |
+| **`bf16`** | Brain Float 16-bit numeric precision used to train and evaluate the model weights. |
 | **Arm** | One setup or candidate method compared on the same frozen inputs (for example, a baseline vs a treated checkpoint, or one prefilter algorithm vs another). |
 | **Freeze / lock** | Running `study-folio freeze` before execution to record SHA-256 hashes of `inputs/`, `study.json`, `score_study.py`, optional `run_study.py`, and local helpers in `manifest.lock.json`. |
 | **`study-folio`** | The pure-stdlib reproducibility ledger (`ledger.py`) that checks frozen locks, isolated `/tmp` execution, `PYTHONHASHSEED` determinism, and cross-study lineage. |
