@@ -1,0 +1,170 @@
+{
+  "ok": true,
+  "status": "PASS",
+  "error_code": null,
+  "strict": true,
+  "verify_oracles": true,
+  "inputs": [
+    "experiments/rlvr/05-qwen3-4b-3theory-clean-schema/outputs/r05_we_pool_seed42",
+    "experiments/rlvr/05-qwen3-4b-3theory-clean-schema/outputs/r05_retention_seed42"
+  ],
+  "integrity": {
+    "passed": true,
+    "input_modes": [
+      "training_batch"
+    ],
+    "manifests_checked": 2,
+    "shards_checked": 2,
+    "files_checked": 4,
+    "records_loaded": 544,
+    "detected_formats": {
+      "rlvr": 544
+    },
+    "ascii_ok": true,
+    "manifest_checks": [
+      {
+        "path": "experiments/rlvr/05-qwen3-4b-3theory-clean-schema/outputs/r05_we_pool_seed42/manifest.json",
+        "schema_version": "1",
+        "format": "jsonl",
+        "export_format": "rlvr",
+        "expected_total": 424,
+        "observed_total": 424,
+        "expected_sat": 212,
+        "observed_sat": 212,
+        "expected_unsat": 212,
+        "observed_unsat": 212,
+        "shards_verified": 1,
+        "unlisted_shards": [],
+        "passed": true
+      },
+      {
+        "path": "experiments/rlvr/05-qwen3-4b-3theory-clean-schema/outputs/r05_retention_seed42/manifest.json",
+        "schema_version": "1",
+        "format": "jsonl",
+        "export_format": "rlvr",
+        "expected_total": 120,
+        "observed_total": 120,
+        "expected_sat": 60,
+        "observed_sat": 60,
+        "expected_unsat": 60,
+        "observed_unsat": 60,
+        "shards_verified": 1,
+        "unlisted_shards": [],
+        "passed": true
+      }
+    ],
+    "shard_checks": [
+      {
+        "filename": "shard_0000.jsonl",
+        "split": null,
+        "expected_count": 424,
+        "observed_count": 424,
+        "expected_sha256": "acbd7c9529473a5ab52bca53459168b2aaabc37f87967a766423658f1824afee",
+        "observed_sha256": "acbd7c9529473a5ab52bca53459168b2aaabc37f87967a766423658f1824afee",
+        "passed": true
+      },
+      {
+        "filename": "shard_0000.jsonl",
+        "split": null,
+        "expected_count": 120,
+        "observed_count": 120,
+        "expected_sha256": "0c1cba51ebe2eaedd4624de263a0aae3a0067846c9577bfb825668f54525cbc4",
+        "observed_sha256": "0c1cba51ebe2eaedd4624de263a0aae3a0067846c9577bfb825668f54525cbc4",
+        "passed": true
+      }
+    ]
+  },
+  "leakage": {
+    "held_out_indexed": 206,
+    "records_checked": 544,
+    "held_out_leaks": 0,
+    "intra_dataset_duplicates": 0,
+    "hash_mismatches": 0,
+    "passed": true
+  },
+  "telemetry": {
+    "total_records": 544,
+    "sat_count": 272,
+    "unsat_count": 272,
+    "sat_ratio": 0.5,
+    "counts_by_slice": {
+      "kind": {
+        "single_theory": 544
+      },
+      "theory": {
+        "critical_path_scheduling": 60,
+        "step_precedence": 60,
+        "weighted_exclusion": 424
+      },
+      "motif": {
+        "none": 544
+      },
+      "level": {
+        "2": 544
+      },
+      "theme": {
+        "lab_protocol": 182,
+        "logistics": 180,
+        "server_ops": 182
+      },
+      "bridge_mode": {
+        "none": 544
+      }
+    },
+    "slack_distribution": {
+      "count": 0,
+      "min": null,
+      "p50": null,
+      "max": null,
+      "histogram": {}
+    },
+    "deficit_distribution": {
+      "count": 0,
+      "min": null,
+      "p50": null,
+      "max": null,
+      "histogram": {}
+    },
+    "cliff_margins": {
+      "sat_margin_stats": {
+        "count": 242,
+        "min": 1.0,
+        "p50": 2.0,
+        "max": 13
+      },
+      "unsat_margin_stats": {
+        "count": 242,
+        "min": 0.0,
+        "p50": 1.0,
+        "max": 4
+      },
+      "violation_count": 0,
+      "violations": []
+    },
+    "prose_length": {
+      "chars": {
+        "count": 544,
+        "min": 204,
+        "p50": 754.0,
+        "max": 1281,
+        "p90": 988.1
+      },
+      "words": {
+        "count": 544,
+        "min": 28,
+        "p50": 110.0,
+        "max": 176,
+        "p90": 142.7
+      }
+    }
+  },
+  "oracle_verification": {
+    "specs_verified": 544,
+    "specs_failed": 0,
+    "oracles_verified": 544,
+    "oracles_failed": 0,
+    "oracles_skipped": 0,
+    "passed": true
+  },
+  "findings": []
+}

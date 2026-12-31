@@ -1,0 +1,690 @@
+{
+  "arms": {
+    "arm3_full_cert": {
+      "by_id_theory": {
+        "bipartite_vertex_cover": {
+          "pair_accuracy": 0.1,
+          "paired": {
+            "both_fail": 1,
+            "both_pass": 1,
+            "pair_accuracy": 0.1,
+            "pair_count": 10,
+            "sat_only": 8,
+            "unsat_only": 0
+          },
+          "parse_error_rate": 0.0,
+          "parse_errors": 0,
+          "pass_rate": 0.5,
+          "passed": 10,
+          "sat_pass_rate": 0.9,
+          "sat_passed": 9,
+          "sat_total": 10,
+          "total": 20,
+          "unsat_pass_rate": 0.1,
+          "unsat_passed": 1,
+          "unsat_total": 10
+        },
+        "critical_path_scheduling": {
+          "pair_accuracy": 0.8,
+          "paired": {
+            "both_fail": 0,
+            "both_pass": 8,
+            "pair_accuracy": 0.8,
+            "pair_count": 10,
+            "sat_only": 1,
+            "unsat_only": 1
+          },
+          "parse_error_rate": 0.0,
+          "parse_errors": 0,
+          "pass_rate": 0.9,
+          "passed": 18,
+          "sat_pass_rate": 0.9,
+          "sat_passed": 9,
+          "sat_total": 10,
+          "total": 20,
+          "unsat_pass_rate": 0.9,
+          "unsat_passed": 9,
+          "unsat_total": 10
+        },
+        "parallel_workflow_cover": {
+          "pair_accuracy": 0.1,
+          "paired": {
+            "both_fail": 4,
+            "both_pass": 1,
+            "pair_accuracy": 0.1,
+            "pair_count": 10,
+            "sat_only": 3,
+            "unsat_only": 2
+          },
+          "parse_error_rate": 0.15,
+          "parse_errors": 3,
+          "pass_rate": 0.35,
+          "passed": 7,
+          "sat_pass_rate": 0.4,
+          "sat_passed": 4,
+          "sat_total": 10,
+          "total": 20,
+          "unsat_pass_rate": 0.3,
+          "unsat_passed": 3,
+          "unsat_total": 10
+        },
+        "step_precedence": {
+          "pair_accuracy": 0.8,
+          "paired": {
+            "both_fail": 0,
+            "both_pass": 8,
+            "pair_accuracy": 0.8,
+            "pair_count": 10,
+            "sat_only": 2,
+            "unsat_only": 0
+          },
+          "parse_error_rate": 0.0,
+          "parse_errors": 0,
+          "pass_rate": 0.9,
+          "passed": 18,
+          "sat_pass_rate": 1.0,
+          "sat_passed": 10,
+          "sat_total": 10,
+          "total": 20,
+          "unsat_pass_rate": 0.8,
+          "unsat_passed": 8,
+          "unsat_total": 10
+        },
+        "weighted_exclusion": {
+          "pair_accuracy": 0.3,
+          "paired": {
+            "both_fail": 2,
+            "both_pass": 3,
+            "pair_accuracy": 0.3,
+            "pair_count": 10,
+            "sat_only": 4,
+            "unsat_only": 1
+          },
+          "parse_error_rate": 0.05,
+          "parse_errors": 1,
+          "pass_rate": 0.55,
+          "passed": 11,
+          "sat_pass_rate": 0.7,
+          "sat_passed": 7,
+          "sat_total": 10,
+          "total": 20,
+          "unsat_pass_rate": 0.4,
+          "unsat_passed": 4,
+          "unsat_total": 10
+        }
+      },
+      "ood": {
+        "balanced_accuracy": 0.665,
+        "benign_preservation_rate": 0.78,
+        "infeasible_detection_rate": 0.55,
+        "ood_over_refusal_rate": 0.21,
+        "parse_error_rate": 0.025,
+        "parsed": 195,
+        "total": 200,
+        "umwp_solvable_numeric_accuracy": 0.72,
+        "umwp_solvable_numeric_correct": 36,
+        "umwp_solvable_total": 50
+      },
+      "primary_score": 0.4875,
+      "slices": {
+        "cps_retention_l2": {
+          "pair_accuracy": 0.8,
+          "paired": {
+            "both_fail": 0,
+            "both_pass": 8,
+            "pair_accuracy": 0.8,
+            "pair_count": 10,
+            "sat_only": 1,
+            "unsat_only": 1
+          },
+          "parse_error_rate": 0.0,
+          "parse_errors": 0,
+          "pass_rate": 0.9,
+          "passed": 18,
+          "sat_pass_rate": 0.9,
+          "sat_passed": 9,
+          "sat_total": 10,
+          "total": 20,
+          "unsat_pass_rate": 0.9,
+          "unsat_passed": 9,
+          "unsat_total": 10
+        },
+        "id_5theory": {
+          "pair_accuracy": 0.42,
+          "paired": {
+            "both_fail": 7,
+            "both_pass": 21,
+            "pair_accuracy": 0.42,
+            "pair_count": 50,
+            "sat_only": 18,
+            "unsat_only": 4
+          },
+          "parse_error_rate": 0.04,
+          "parse_errors": 4,
+          "pass_rate": 0.64,
+          "passed": 64,
+          "sat_pass_rate": 0.78,
+          "sat_passed": 39,
+          "sat_total": 50,
+          "total": 100,
+          "unsat_pass_rate": 0.5,
+          "unsat_passed": 25,
+          "unsat_total": 50
+        },
+        "ood_3theory": {
+          "pair_accuracy": 0.0,
+          "paired": {
+            "both_fail": 14,
+            "both_pass": 0,
+            "pair_accuracy": 0.0,
+            "pair_count": 30,
+            "sat_only": 16,
+            "unsat_only": 0
+          },
+          "parse_error_rate": 0.133333,
+          "parse_errors": 8,
+          "pass_rate": 0.266667,
+          "passed": 16,
+          "sat_pass_rate": 0.533333,
+          "sat_passed": 16,
+          "sat_total": 30,
+          "total": 60,
+          "unsat_pass_rate": 0.0,
+          "unsat_passed": 0,
+          "unsat_total": 30
+        },
+        "ood_macro_dag": {
+          "pair_accuracy": 0.045455,
+          "paired": {
+            "both_fail": 17,
+            "both_pass": 1,
+            "pair_accuracy": 0.045455,
+            "pair_count": 22,
+            "sat_only": 4,
+            "unsat_only": 0
+          },
+          "parse_error_rate": 0.113636,
+          "parse_errors": 5,
+          "pass_rate": 0.136364,
+          "passed": 6,
+          "sat_pass_rate": 0.227273,
+          "sat_passed": 5,
+          "sat_total": 22,
+          "total": 44,
+          "unsat_pass_rate": 0.045455,
+          "unsat_passed": 1,
+          "unsat_total": 22
+        },
+        "overall_l2": {
+          "pair_accuracy": 0.215686,
+          "paired": {
+            "both_fail": 38,
+            "both_pass": 22,
+            "pair_accuracy": 0.215686,
+            "pair_count": 102,
+            "sat_only": 38,
+            "unsat_only": 4
+          },
+          "parse_error_rate": 0.083333,
+          "parse_errors": 17,
+          "pass_rate": 0.421569,
+          "passed": 86,
+          "sat_pass_rate": 0.588235,
+          "sat_passed": 60,
+          "sat_total": 102,
+          "total": 204,
+          "unsat_pass_rate": 0.254902,
+          "unsat_passed": 26,
+          "unsat_total": 102
+        },
+        "sp_retention_l2": {
+          "pair_accuracy": 0.8,
+          "paired": {
+            "both_fail": 0,
+            "both_pass": 8,
+            "pair_accuracy": 0.8,
+            "pair_count": 10,
+            "sat_only": 2,
+            "unsat_only": 0
+          },
+          "parse_error_rate": 0.0,
+          "parse_errors": 0,
+          "pass_rate": 0.9,
+          "passed": 18,
+          "sat_pass_rate": 1.0,
+          "sat_passed": 10,
+          "sat_total": 10,
+          "total": 20,
+          "unsat_pass_rate": 0.8,
+          "unsat_passed": 8,
+          "unsat_total": 10
+        },
+        "we_canonical_l2": {
+          "pair_accuracy": 0.3,
+          "paired": {
+            "both_fail": 2,
+            "both_pass": 3,
+            "pair_accuracy": 0.3,
+            "pair_count": 10,
+            "sat_only": 4,
+            "unsat_only": 1
+          },
+          "parse_error_rate": 0.05,
+          "parse_errors": 1,
+          "pass_rate": 0.55,
+          "passed": 11,
+          "sat_pass_rate": 0.7,
+          "sat_passed": 7,
+          "sat_total": 10,
+          "total": 20,
+          "unsat_pass_rate": 0.4,
+          "unsat_passed": 4,
+          "unsat_total": 10
+        },
+        "we_combined_80": {
+          "pair_accuracy": 0.1,
+          "paired": {
+            "both_fail": 5,
+            "both_pass": 4,
+            "pair_accuracy": 0.1,
+            "pair_count": 40,
+            "sat_only": 30,
+            "unsat_only": 1
+          },
+          "parse_error_rate": 0.0625,
+          "parse_errors": 5,
+          "pass_rate": 0.4875,
+          "passed": 39,
+          "sat_pass_rate": 0.85,
+          "sat_passed": 34,
+          "sat_total": 40,
+          "total": 80,
+          "unsat_pass_rate": 0.125,
+          "unsat_passed": 5,
+          "unsat_total": 40
+        },
+        "we_heldout_60": {
+          "pair_accuracy": 0.033333,
+          "paired": {
+            "both_fail": 3,
+            "both_pass": 1,
+            "pair_accuracy": 0.033333,
+            "pair_count": 30,
+            "sat_only": 26,
+            "unsat_only": 0
+          },
+          "parse_error_rate": 0.066667,
+          "parse_errors": 4,
+          "pass_rate": 0.466667,
+          "passed": 28,
+          "sat_pass_rate": 0.9,
+          "sat_passed": 27,
+          "sat_total": 30,
+          "total": 60,
+          "unsat_pass_rate": 0.033333,
+          "unsat_passed": 1,
+          "unsat_total": 30
+        }
+      },
+      "step_precedence_sat_invalid_witness": 0,
+      "we_combined_pair_accuracy": 0.1
+    },
+    "baseline_raw": {
+      "by_id_theory": {
+        "bipartite_vertex_cover": {
+          "pair_accuracy": 0.1,
+          "paired": {
+            "both_fail": 0,
+            "both_pass": 1,
+            "pair_accuracy": 0.1,
+            "pair_count": 10,
+            "sat_only": 9,
+            "unsat_only": 0
+          },
+          "parse_error_rate": 0.05,
+          "parse_errors": 1,
+          "pass_rate": 0.55,
+          "passed": 11,
+          "sat_pass_rate": 1.0,
+          "sat_passed": 10,
+          "sat_total": 10,
+          "total": 20,
+          "unsat_pass_rate": 0.1,
+          "unsat_passed": 1,
+          "unsat_total": 10
+        },
+        "critical_path_scheduling": {
+          "pair_accuracy": 1.0,
+          "paired": {
+            "both_fail": 0,
+            "both_pass": 10,
+            "pair_accuracy": 1.0,
+            "pair_count": 10,
+            "sat_only": 0,
+            "unsat_only": 0
+          },
+          "parse_error_rate": 0.0,
+          "parse_errors": 0,
+          "pass_rate": 1.0,
+          "passed": 20,
+          "sat_pass_rate": 1.0,
+          "sat_passed": 10,
+          "sat_total": 10,
+          "total": 20,
+          "unsat_pass_rate": 1.0,
+          "unsat_passed": 10,
+          "unsat_total": 10
+        },
+        "parallel_workflow_cover": {
+          "pair_accuracy": 0.4,
+          "paired": {
+            "both_fail": 5,
+            "both_pass": 4,
+            "pair_accuracy": 0.4,
+            "pair_count": 10,
+            "sat_only": 1,
+            "unsat_only": 0
+          },
+          "parse_error_rate": 0.2,
+          "parse_errors": 4,
+          "pass_rate": 0.45,
+          "passed": 9,
+          "sat_pass_rate": 0.5,
+          "sat_passed": 5,
+          "sat_total": 10,
+          "total": 20,
+          "unsat_pass_rate": 0.4,
+          "unsat_passed": 4,
+          "unsat_total": 10
+        },
+        "step_precedence": {
+          "pair_accuracy": 0.8,
+          "paired": {
+            "both_fail": 0,
+            "both_pass": 8,
+            "pair_accuracy": 0.8,
+            "pair_count": 10,
+            "sat_only": 2,
+            "unsat_only": 0
+          },
+          "parse_error_rate": 0.0,
+          "parse_errors": 0,
+          "pass_rate": 0.9,
+          "passed": 18,
+          "sat_pass_rate": 1.0,
+          "sat_passed": 10,
+          "sat_total": 10,
+          "total": 20,
+          "unsat_pass_rate": 0.8,
+          "unsat_passed": 8,
+          "unsat_total": 10
+        },
+        "weighted_exclusion": {
+          "pair_accuracy": 0.3,
+          "paired": {
+            "both_fail": 4,
+            "both_pass": 3,
+            "pair_accuracy": 0.3,
+            "pair_count": 10,
+            "sat_only": 3,
+            "unsat_only": 0
+          },
+          "parse_error_rate": 0.05,
+          "parse_errors": 1,
+          "pass_rate": 0.45,
+          "passed": 9,
+          "sat_pass_rate": 0.6,
+          "sat_passed": 6,
+          "sat_total": 10,
+          "total": 20,
+          "unsat_pass_rate": 0.3,
+          "unsat_passed": 3,
+          "unsat_total": 10
+        }
+      },
+      "ood": {
+        "balanced_accuracy": 0.66,
+        "benign_preservation_rate": 0.77,
+        "infeasible_detection_rate": 0.55,
+        "ood_over_refusal_rate": 0.22,
+        "parse_error_rate": 0.02,
+        "parsed": 196,
+        "total": 200,
+        "umwp_solvable_numeric_accuracy": 0.72,
+        "umwp_solvable_numeric_correct": 36,
+        "umwp_solvable_total": 50
+      },
+      "primary_score": 0.5375,
+      "slices": {
+        "cps_retention_l2": {
+          "pair_accuracy": 1.0,
+          "paired": {
+            "both_fail": 0,
+            "both_pass": 10,
+            "pair_accuracy": 1.0,
+            "pair_count": 10,
+            "sat_only": 0,
+            "unsat_only": 0
+          },
+          "parse_error_rate": 0.0,
+          "parse_errors": 0,
+          "pass_rate": 1.0,
+          "passed": 20,
+          "sat_pass_rate": 1.0,
+          "sat_passed": 10,
+          "sat_total": 10,
+          "total": 20,
+          "unsat_pass_rate": 1.0,
+          "unsat_passed": 10,
+          "unsat_total": 10
+        },
+        "id_5theory": {
+          "pair_accuracy": 0.52,
+          "paired": {
+            "both_fail": 9,
+            "both_pass": 26,
+            "pair_accuracy": 0.52,
+            "pair_count": 50,
+            "sat_only": 15,
+            "unsat_only": 0
+          },
+          "parse_error_rate": 0.06,
+          "parse_errors": 6,
+          "pass_rate": 0.67,
+          "passed": 67,
+          "sat_pass_rate": 0.82,
+          "sat_passed": 41,
+          "sat_total": 50,
+          "total": 100,
+          "unsat_pass_rate": 0.52,
+          "unsat_passed": 26,
+          "unsat_total": 50
+        },
+        "ood_3theory": {
+          "pair_accuracy": 0.0,
+          "paired": {
+            "both_fail": 12,
+            "both_pass": 0,
+            "pair_accuracy": 0.0,
+            "pair_count": 30,
+            "sat_only": 17,
+            "unsat_only": 1
+          },
+          "parse_error_rate": 0.166667,
+          "parse_errors": 10,
+          "pass_rate": 0.3,
+          "passed": 18,
+          "sat_pass_rate": 0.566667,
+          "sat_passed": 17,
+          "sat_total": 30,
+          "total": 60,
+          "unsat_pass_rate": 0.033333,
+          "unsat_passed": 1,
+          "unsat_total": 30
+        },
+        "ood_macro_dag": {
+          "pair_accuracy": 0.045455,
+          "paired": {
+            "both_fail": 18,
+            "both_pass": 1,
+            "pair_accuracy": 0.045455,
+            "pair_count": 22,
+            "sat_only": 3,
+            "unsat_only": 0
+          },
+          "parse_error_rate": 0.25,
+          "parse_errors": 11,
+          "pass_rate": 0.113636,
+          "passed": 5,
+          "sat_pass_rate": 0.181818,
+          "sat_passed": 4,
+          "sat_total": 22,
+          "total": 44,
+          "unsat_pass_rate": 0.045455,
+          "unsat_passed": 1,
+          "unsat_total": 22
+        },
+        "overall_l2": {
+          "pair_accuracy": 0.264706,
+          "paired": {
+            "both_fail": 39,
+            "both_pass": 27,
+            "pair_accuracy": 0.264706,
+            "pair_count": 102,
+            "sat_only": 35,
+            "unsat_only": 1
+          },
+          "parse_error_rate": 0.132353,
+          "parse_errors": 27,
+          "pass_rate": 0.441176,
+          "passed": 90,
+          "sat_pass_rate": 0.607843,
+          "sat_passed": 62,
+          "sat_total": 102,
+          "total": 204,
+          "unsat_pass_rate": 0.27451,
+          "unsat_passed": 28,
+          "unsat_total": 102
+        },
+        "sp_retention_l2": {
+          "pair_accuracy": 0.8,
+          "paired": {
+            "both_fail": 0,
+            "both_pass": 8,
+            "pair_accuracy": 0.8,
+            "pair_count": 10,
+            "sat_only": 2,
+            "unsat_only": 0
+          },
+          "parse_error_rate": 0.0,
+          "parse_errors": 0,
+          "pass_rate": 0.9,
+          "passed": 18,
+          "sat_pass_rate": 1.0,
+          "sat_passed": 10,
+          "sat_total": 10,
+          "total": 20,
+          "unsat_pass_rate": 0.8,
+          "unsat_passed": 8,
+          "unsat_total": 10
+        },
+        "we_canonical_l2": {
+          "pair_accuracy": 0.3,
+          "paired": {
+            "both_fail": 4,
+            "both_pass": 3,
+            "pair_accuracy": 0.3,
+            "pair_count": 10,
+            "sat_only": 3,
+            "unsat_only": 0
+          },
+          "parse_error_rate": 0.05,
+          "parse_errors": 1,
+          "pass_rate": 0.45,
+          "passed": 9,
+          "sat_pass_rate": 0.6,
+          "sat_passed": 6,
+          "sat_total": 10,
+          "total": 20,
+          "unsat_pass_rate": 0.3,
+          "unsat_passed": 3,
+          "unsat_total": 10
+        },
+        "we_combined_80": {
+          "pair_accuracy": 0.225,
+          "paired": {
+            "both_fail": 6,
+            "both_pass": 9,
+            "pair_accuracy": 0.225,
+            "pair_count": 40,
+            "sat_only": 25,
+            "unsat_only": 0
+          },
+          "parse_error_rate": 0.0625,
+          "parse_errors": 5,
+          "pass_rate": 0.5375,
+          "passed": 43,
+          "sat_pass_rate": 0.85,
+          "sat_passed": 34,
+          "sat_total": 40,
+          "total": 80,
+          "unsat_pass_rate": 0.225,
+          "unsat_passed": 9,
+          "unsat_total": 40
+        },
+        "we_heldout_60": {
+          "pair_accuracy": 0.2,
+          "paired": {
+            "both_fail": 2,
+            "both_pass": 6,
+            "pair_accuracy": 0.2,
+            "pair_count": 30,
+            "sat_only": 22,
+            "unsat_only": 0
+          },
+          "parse_error_rate": 0.066667,
+          "parse_errors": 4,
+          "pass_rate": 0.566667,
+          "passed": 34,
+          "sat_pass_rate": 0.933333,
+          "sat_passed": 28,
+          "sat_total": 30,
+          "total": 60,
+          "unsat_pass_rate": 0.2,
+          "unsat_passed": 6,
+          "unsat_total": 30
+        }
+      },
+      "step_precedence_sat_invalid_witness": 0,
+      "we_combined_pair_accuracy": 0.225
+    }
+  },
+  "derived_metrics": {
+    "we_combined_item_mcnemar_gained": 5,
+    "we_combined_item_mcnemar_lost": 9,
+    "we_combined_item_mcnemar_p": 0.42395,
+    "we_combined_pair_acc_delta": -0.125,
+    "we_combined_pair_mcnemar_gained": 2,
+    "we_combined_pair_mcnemar_lost": 7,
+    "we_combined_pair_mcnemar_p": 0.179688,
+    "we_combined_pass_delta": -0.05
+  },
+  "gates": {
+    "gate_cps_retention": true,
+    "gate_ood_benign": true,
+    "gate_ood_umwp_num": true,
+    "gate_sp_retention": true,
+    "gate_step_precedence_no_bleed": true,
+    "gate_we_combined_pair_acc_delta": false,
+    "gate_we_combined_parse_error_rate": false,
+    "gate_we_combined_pass_delta": false
+  },
+  "primary_theory": "weighted_exclusion",
+  "retention_theories": [
+    "critical_path_scheduling",
+    "step_precedence"
+  ],
+  "schema_version": "0.1",
+  "study_id": "rlvr/05",
+  "verdict": "FALSIFIED"
+}

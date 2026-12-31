@@ -1,0 +1,73 @@
+{
+  "schema_version": "1",
+  "mode": "training",
+  "seed": 42,
+  "format": "jsonl",
+  "export_format": "rlvr",
+  "include_rlvr_fields": false,
+  "twin_split": "paired",
+  "require_unsat_cert": true,
+  "prompt_style": "reasoning_json",
+  "size_profile": "eval_matched",
+  "max_prompt_chars": 2000,
+  "shard_size": 500,
+  "total_records": 540,
+  "total_pairs": 270,
+  "sat_records": 270,
+  "unsat_records": 270,
+  "held_out_indexed": 206,
+  "theories": [
+    "critical_path_scheduling",
+    "step_precedence",
+    "weighted_exclusion"
+  ],
+  "motifs": [
+    "linear_2",
+    "chain_deep",
+    "fan_out",
+    "parallel_chains",
+    "fan_in",
+    "diamond",
+    "skip",
+    "n_shape",
+    "hourglass",
+    "negative_scale"
+  ],
+  "slack_range": [
+    0,
+    0
+  ],
+  "deficit_range": [
+    1,
+    1
+  ],
+  "levels": [
+    2
+  ],
+  "themes": [
+    "lab_protocol",
+    "logistics",
+    "server_ops"
+  ],
+  "bridge_modes": [
+    "latent"
+  ],
+  "check_nontriviality": true,
+  "counts_by_slice": {
+    "single_theory:critical_path_scheduling": 180,
+    "single_theory:step_precedence": 180,
+    "single_theory:weighted_exclusion": 180
+  },
+  "shards": [
+    {
+      "filename": "shard_0000.jsonl",
+      "count": 500,
+      "sha256": "528a12b7a6334e816a5a99e8551b39896482ea46b2295b21f7a53734098a0fdb"
+    },
+    {
+      "filename": "shard_0001.jsonl",
+      "count": 40,
+      "sha256": "3ff730b4115203236a95cb34972df93770a0222d34db5e476bf80c7fa82e6196"
+    }
+  ]
+}

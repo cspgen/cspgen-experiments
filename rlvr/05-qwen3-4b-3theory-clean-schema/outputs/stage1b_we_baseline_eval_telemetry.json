@@ -1,0 +1,18 @@
+{
+  "gpu_name": "NVIDIA L4",
+  "l2_max_tokens": 4096,
+  "load_wall_s": 227.37,
+  "model": "Qwen/Qwen3-4B-Instruct-2507",
+  "ok": true,
+  "ood_max_tokens": 1024,
+  "torch_version": "2.14.0+cu130",
+  "transformers_version": "5.24.1",
+  "vllm_version": "0.35.0",
+  "we_heldout_finish_reason_counts": {
+    "length": 9,
+    "stop": 51
+  },
+  "we_heldout_only": true,
+  "we_heldout_total_items": 60,
+  "we_heldout_wall_s": 290.115
+}

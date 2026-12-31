@@ -1,0 +1,20 @@
+{
+  "block_size": 20,
+  "bytes": 1879010,
+  "effective_gsm8k_ratio": 0.1,
+  "effective_retention_ratio": 0.2,
+  "effective_we_ratio": 0.7,
+  "final_train_heldout_we_overlap": 0,
+  "final_train_ood_overlap": 0,
+  "gsm8k_rows": 52,
+  "heldout_we_eval_items": 60,
+  "heldout_we_eval_path": "experiments/rlvr/05-qwen3-4b-3theory-clean-schema/inputs/eval_we_heldout_60.json",
+  "heldout_we_eval_sha256": "72210f9544dfa541ab33f2e5bfe144d2b2103e4b3e5595c6258460abc2a9cadc",
+  "num_blocks": 26,
+  "ok": true,
+  "output_path": "experiments/rlvr/05-qwen3-4b-3theory-clean-schema/outputs/r05_arm3_full_cert_trl.jsonl",
+  "retention_rows": 104,
+  "sha256": "e13706cb5a596a361464bf18520b9e2d3942f5f74eceb8a670a3912ba39d1074",
+  "total_rows": 520,
+  "we_rows": 364
+}

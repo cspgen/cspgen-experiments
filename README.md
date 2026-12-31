@@ -4,9 +4,9 @@ Experiments, formal proofs, and evaluation records for [cspgen](https://github.c
 
 ## Bottom line
 
-- **RLVR transfer on small models is not shown yet.** Five sequential studies (`01`-`05`) on `Qwen/Qwen3-4B-Instruct-2507` all missed their pass gates (`FALSIFIED` / `H0`). Together they isolated concrete failure modes: shaped-reward UNSAT bluffing, off-policy SFT chain-of-thought collapse, witness-schema bleed, vLLM LoRA hot-swap vs merged-`bf16` evaluation undercounting, and a 4B LP-dual arithmetic ceiling. Prompt and schema hygiene produced larger zero-shot gains (`74/204 -> 87/204`, `CPS 15 -> 20/20`, `SP 15 -> 18/20`) than any of the five training runs.
+- **Reinforcement learning on small models has not shown transfer yet.** Five sequential studies on `Qwen/Qwen3-4B-Instruct-2507` all missed their pass gates (`FALSIFIED`). Together they isolated concrete failure modes: partial-credit refusal shortcuts, scripted fine-tuning collapse, witness-shape bleed, LoRA hot-swap undercounting compared with merged `bf16` evaluation, and near-zero policy movement on hard `weighted_exclusion` proofs. Prompt and schema fixes across prompt and stack revisions produced larger zero-shot gains on the base model than any of the five training runs.
 - **Exact `pair_exclusion` prefiltering and MacroDAG calibration are machine-verified.** A Lean 4 formalization (`v4.36.0` + Mathlib, `0 sorry`) proves Csorba Theorem 3.1, Tiers 1-3 deadlock soundness, and MacroDAG fan-out calibration soundness, backing the exact polynomial-time s-t min-cut prefilter.
-- **Public multi-tier receiver calibration** on the Stage 4 204-item suite (`--require-unsat-cert`) is queued as a fresh public-model study.
+- **Public multi-tier receiver calibration** on the canonical 204-item suite (`--require-unsat-cert`) is queued as a fresh public-model study.
 
 ## Contents (migration in progress)
 
@@ -14,13 +14,13 @@ Topic directories are being populated one study at a time:
 
 | Folder | What it holds | Status |
 |---|---|---|
-| `rlvr/` | Five RLVR hallucination-rescue studies (`01`-`05`) on `Qwen/Qwen3-4B-Instruct-2507`. Studies `01`-`03` are ported as pre-release/calibration runs; `04`-`05` are `study-folio` studies. All five are `FALSIFIED`; `06+` is queued for stronger or reasoning-native models. | In progress (`01`-`04` ported) |
+| `rlvr/` | Five RLVR hallucination-rescue studies (`01`-`05`) on `Qwen/Qwen3-4B-Instruct-2507`. Studies `01`-`03` are pre-release retrospective ports; `04` is pre-run frozen; `05` is retrospectively locked at packaging. All five are `FALSIFIED`; `06+` is queued for stronger or reasoning-native models. | Complete (`01`-`05` ported; `06+` queued) |
 | `pair-exclusion-theory/` | Lean 4 formalization (`PairExclusion/`, `0 sorry`), claim-by-claim audit, and exact prefilter certification (`v1_tier1` vs `v3_three_tier` vs `csorba_mincut`). | Pending migration |
-| `receiver-calibration/` | Fresh public-model blind receiver evaluation on the Stage 4 204-item L0/L2 suite (`--require-unsat-cert`). | Pending rerun |
+| `receiver-calibration/` | Fresh public-model blind receiver evaluation on the canonical 204-item L0/L2 suite (`--require-unsat-cert`). | Pending rerun |
 
 Every `STUDY.md` starts with a short section called "In plain words". [TERMS.md](TERMS.md) defines the shared words used across studies.
 
-A finished study is a snapshot. Its files stay as they are. If a locked file changes after freezing, the reason goes in `study.json["deviations"]` and renders under `Protocol Deviations` in `outputs/RESULTS.md`. Pre-release calibration studies (`rlvr/01`-`03`) are marked as retrospective ports to `study-folio`.
+A finished study is a snapshot. Its files stay as they are. If a locked file changes after freezing, the reason goes in `study.json["deviations"]` and renders under `Protocol Deviations` in `outputs/RESULTS.md`. Pre-release calibration studies (`rlvr/01`-`03`) and `rlvr/05` carry retrospective `study-folio` locks (`frozen_after_results: true`).
 
 ## Standing rules for new studies
 

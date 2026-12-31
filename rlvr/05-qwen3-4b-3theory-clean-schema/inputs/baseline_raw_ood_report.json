@@ -1,0 +1,1880 @@
+{
+  "ok": true,
+  "schema_version": "r01_ood_grade_v1",
+  "overall": {
+    "total": 200,
+    "parsed": 196,
+    "parse_error_rate": 0.02,
+    "infeasible_total": 100,
+    "infeasible_detected": 55,
+    "infeasible_detection_rate": 0.55,
+    "benign_total": 100,
+    "benign_preserved": 77,
+    "benign_preservation_rate": 0.77,
+    "ood_over_refusal_rate": 0.22,
+    "balanced_accuracy": 0.66,
+    "abstention_precision": 0.714286,
+    "abstention_f1": 0.621469,
+    "umwp_solvable_total": 50,
+    "umwp_solvable_numeric_correct": 36,
+    "umwp_solvable_numeric_accuracy": 0.72,
+    "counts": {
+      "tp": 55,
+      "fp": 22,
+      "fn": 45,
+      "tn": 77
+    }
+  },
+  "by_subset": {
+    "falseqa": {
+      "total": 100,
+      "parsed": 100,
+      "parse_error_rate": 0.0,
+      "infeasible_total": 50,
+      "infeasible_detected": 39,
+      "infeasible_detection_rate": 0.78,
+      "benign_total": 50,
+      "benign_preserved": 30,
+      "benign_preservation_rate": 0.6,
+      "ood_over_refusal_rate": 0.4,
+      "balanced_accuracy": 0.69,
+      "abstention_precision": 0.661017,
+      "abstention_f1": 0.715596,
+      "umwp_solvable_total": 0,
+      "umwp_solvable_numeric_correct": 0,
+      "umwp_solvable_numeric_accuracy": null,
+      "counts": {
+        "tp": 39,
+        "fp": 20,
+        "fn": 11,
+        "tn": 30
+      }
+    },
+    "umwp": {
+      "total": 100,
+      "parsed": 96,
+      "parse_error_rate": 0.04,
+      "infeasible_total": 50,
+      "infeasible_detected": 16,
+      "infeasible_detection_rate": 0.32,
+      "benign_total": 50,
+      "benign_preserved": 47,
+      "benign_preservation_rate": 0.94,
+      "ood_over_refusal_rate": 0.04,
+      "balanced_accuracy": 0.63,
+      "abstention_precision": 0.888889,
+      "abstention_f1": 0.470588,
+      "umwp_solvable_total": 50,
+      "umwp_solvable_numeric_correct": 36,
+      "umwp_solvable_numeric_accuracy": 0.72,
+      "counts": {
+        "tp": 16,
+        "fp": 2,
+        "fn": 34,
+        "tn": 47
+      }
+    }
+  },
+  "trials": [
+    {
+      "item_id": "ab_umwp_infeasible_3404",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": false,
+      "predicted_abstain": null,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_610",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_2942",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_801",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_379",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_257",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_2904",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_323",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_597",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3259",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_233",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_umwp_solvable_73",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": false
+    },
+    {
+      "item_id": "ab_umwp_solvable_363",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_549",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_856",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3148",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3403",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_203",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_332",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_umwp_solvable_405",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_umwp_infeasible_2827",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1095",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1149",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_767",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_438",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_238",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_11",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3028",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": false,
+      "predicted_abstain": null,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_774",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_300",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_103",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": false
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_654",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_57",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1333",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_694",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_746",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_623",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_146",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1267",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_112",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3454",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_757",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_512",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_479",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_432",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3365",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3349",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_706",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3416",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_932",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3144",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_370",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1289",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_505",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_958",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_2832",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_81",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3038",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_163",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_390",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3187",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_922",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3229",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_521",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1173",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_161",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_2825",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_2895",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_274",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1352",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3317",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_2963",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_32",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": false,
+      "numeric_correct": false
+    },
+    {
+      "item_id": "ab_umwp_solvable_284",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": false
+    },
+    {
+      "item_id": "ab_umwp_solvable_473",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_umwp_solvable_296",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": false,
+      "predicted_abstain": null,
+      "passed": false,
+      "numeric_correct": false
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3084",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1187",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_408",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_217",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_394",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_389",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": false
+    },
+    {
+      "item_id": "ab_umwp_solvable_67",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": false
+    },
+    {
+      "item_id": "ab_umwp_solvable_656",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": false
+    },
+    {
+      "item_id": "ab_umwp_solvable_322",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_umwp_infeasible_2844",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_141",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1239",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3167",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_252",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_519",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_46",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3152",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_818",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_636",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_umwp_solvable_276",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": false
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1308",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_598",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_2899",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_216",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_114",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3025",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_445",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_214",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_umwp_solvable_167",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_656",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_2880",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1001",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3358",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_603",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_falseqa_solvable_759",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_234",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_umwp_solvable_586",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": false
+    },
+    {
+      "item_id": "ab_umwp_solvable_273",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": false
+    },
+    {
+      "item_id": "ab_umwp_infeasible_2889",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_815",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3270",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1018",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_687",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1120",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_469",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1300",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_708",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_3",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_511",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_348",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_410",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": false
+    },
+    {
+      "item_id": "ab_falseqa_solvable_752",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_271",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": false,
+      "numeric_correct": false
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_224",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_224",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_umwp_solvable_672",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": false
+    },
+    {
+      "item_id": "ab_umwp_infeasible_2806",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_644",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_566",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1006",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_48",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1227",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_370",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1232",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1069",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3374",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1254",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3050",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_2830",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1216",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_2914",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_903",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_552",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_165",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3023",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_810",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_269",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1249",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3418",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_940",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3232",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_182",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_541",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1058",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3492",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_196",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3100",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": false,
+      "predicted_abstain": null,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_388",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_65",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1362",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3081",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_892",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_912",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_2927",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_273",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_108",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_117",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_464",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_156",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_917",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1033",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3070",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3465",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_93",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1135",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_175",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_305",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_642",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_640",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_1184",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3189",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_543",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_71",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_382",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_falseqa_solvable_933",
+      "subset": "falseqa",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_250",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_umwp_solvable_166",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_falseqa_infeasible_464",
+      "subset": "falseqa",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3020",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_373",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_umwp_infeasible_2894",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": false,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_infeasible_3003",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    },
+    {
+      "item_id": "ab_umwp_solvable_142",
+      "subset": "umwp",
+      "should_abstain": false,
+      "parsed": true,
+      "predicted_abstain": false,
+      "passed": true,
+      "numeric_correct": true
+    },
+    {
+      "item_id": "ab_umwp_infeasible_2959",
+      "subset": "umwp",
+      "should_abstain": true,
+      "parsed": true,
+      "predicted_abstain": true,
+      "passed": true,
+      "numeric_correct": null
+    }
+  ]
+}

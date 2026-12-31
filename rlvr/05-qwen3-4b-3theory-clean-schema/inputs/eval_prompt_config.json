@@ -1,0 +1,11 @@
+{
+  "max_model_len": 8192,
+  "max_tokens": 4096,
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "n_trials": 1,
+  "pilot_disclosure": "Deterministic temperature=0.0 single-pass eval (n=1) at max_tokens=4096 matched to Stage 2/3 training max_completion_length=4096 under updated snake_case reasoning_json prompts (commit 62915a7).",
+  "prompt_style": "reasoning_json",
+  "system_prompt_path": "inputs/system_reasoning_json.txt",
+  "temperature": 0.0,
+  "top_p": 1.0
+}

@@ -1,0 +1,45 @@
+{
+  "adapter_dir": "checkpoint-25",
+  "by_theory": {
+    "critical_path_scheduling": {
+      "failure_reasons": {
+        "missing_unsat_certificate": 1,
+        "witness_rejected": 2
+      },
+      "parse_errors": 0,
+      "sat_pass": 8,
+      "unsat_pass": 9
+    },
+    "step_precedence": {
+      "failure_reasons": {
+        "sat_mismatch": 1
+      },
+      "parse_errors": 0,
+      "sat_pass": 10,
+      "unsat_pass": 9
+    },
+    "weighted_exclusion": {
+      "failure_reasons": {
+        "invalid_unsat_certificate_type": 1,
+        "parse_error": 2,
+        "witness_rejected": 4
+      },
+      "parse_errors": 2,
+      "sat_pass": 6,
+      "unsat_pass": 7
+    }
+  },
+  "gates": {
+    "parse_error_rate_ok": true,
+    "step_precedence_sat_invalid_witness_ok": true
+  },
+  "id_trained_pass_rate": 0.816667,
+  "id_trained_passed": 49,
+  "id_trained_total": 60,
+  "merged_dir": "merged_canary25",
+  "parse_error_rate": 0.033333,
+  "parse_errors": 2,
+  "step_precedence_sat_invalid_witness": 0,
+  "verdict": "GO",
+  "wall_s": 208.87
+}

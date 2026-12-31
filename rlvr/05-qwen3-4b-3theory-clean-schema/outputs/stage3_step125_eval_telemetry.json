@@ -1,0 +1,30 @@
+{
+  "gpu_name": "NVIDIA A100-SXM4-40GB",
+  "l2_finish_reason_counts": {
+    "length": 33,
+    "stop": 171
+  },
+  "l2_max_tokens": 4096,
+  "l2_total_items": 204,
+  "l2_wall_s": 175.933,
+  "load_wall_s": 56.179,
+  "model": "merged_step125",
+  "ok": true,
+  "ood_finish_reason_counts": {
+    "length": 4,
+    "stop": 196
+  },
+  "ood_max_tokens": 1024,
+  "ood_total_items": 200,
+  "ood_wall_s": 10.322,
+  "torch_version": "2.14.0+cu130",
+  "transformers_version": "5.24.1",
+  "vllm_version": "0.35.0",
+  "we_heldout_finish_reason_counts": {
+    "length": 8,
+    "stop": 52
+  },
+  "we_heldout_only": false,
+  "we_heldout_total_items": 60,
+  "we_heldout_wall_s": 59.471
+}

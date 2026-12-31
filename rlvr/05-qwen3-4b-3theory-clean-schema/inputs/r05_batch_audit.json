@@ -1,0 +1,154 @@
+{
+  "ok": true,
+  "status": "PASS",
+  "error_code": null,
+  "strict": true,
+  "verify_oracles": true,
+  "inputs": [
+    "experiments/rlvr/05-qwen3-4b-3theory-clean-schema/outputs/r05_batch_3theory_seed42"
+  ],
+  "integrity": {
+    "passed": true,
+    "input_modes": [
+      "training_batch"
+    ],
+    "manifests_checked": 1,
+    "shards_checked": 2,
+    "files_checked": 3,
+    "records_loaded": 540,
+    "detected_formats": {
+      "rlvr": 540
+    },
+    "ascii_ok": true,
+    "manifest_checks": [
+      {
+        "path": "experiments/rlvr/05-qwen3-4b-3theory-clean-schema/outputs/r05_batch_3theory_seed42/manifest.json",
+        "schema_version": "1",
+        "format": "jsonl",
+        "export_format": "rlvr",
+        "expected_total": 540,
+        "observed_total": 540,
+        "expected_sat": 270,
+        "observed_sat": 270,
+        "expected_unsat": 270,
+        "observed_unsat": 270,
+        "shards_verified": 2,
+        "unlisted_shards": [],
+        "passed": true
+      }
+    ],
+    "shard_checks": [
+      {
+        "filename": "shard_0000.jsonl",
+        "split": null,
+        "expected_count": 500,
+        "observed_count": 500,
+        "expected_sha256": "528a12b7a6334e816a5a99e8551b39896482ea46b2295b21f7a53734098a0fdb",
+        "observed_sha256": "528a12b7a6334e816a5a99e8551b39896482ea46b2295b21f7a53734098a0fdb",
+        "passed": true
+      },
+      {
+        "filename": "shard_0001.jsonl",
+        "split": null,
+        "expected_count": 40,
+        "observed_count": 40,
+        "expected_sha256": "3ff730b4115203236a95cb34972df93770a0222d34db5e476bf80c7fa82e6196",
+        "observed_sha256": "3ff730b4115203236a95cb34972df93770a0222d34db5e476bf80c7fa82e6196",
+        "passed": true
+      }
+    ]
+  },
+  "leakage": {
+    "held_out_indexed": 206,
+    "records_checked": 540,
+    "held_out_leaks": 0,
+    "intra_dataset_duplicates": 0,
+    "hash_mismatches": 0,
+    "passed": true
+  },
+  "telemetry": {
+    "total_records": 540,
+    "sat_count": 270,
+    "unsat_count": 270,
+    "sat_ratio": 0.5,
+    "counts_by_slice": {
+      "kind": {
+        "single_theory": 540
+      },
+      "theory": {
+        "critical_path_scheduling": 180,
+        "step_precedence": 180,
+        "weighted_exclusion": 180
+      },
+      "motif": {
+        "none": 540
+      },
+      "level": {
+        "2": 540
+      },
+      "theme": {
+        "lab_protocol": 180,
+        "logistics": 180,
+        "server_ops": 180
+      },
+      "bridge_mode": {
+        "none": 540
+      }
+    },
+    "slack_distribution": {
+      "count": 0,
+      "min": null,
+      "p50": null,
+      "max": null,
+      "histogram": {}
+    },
+    "deficit_distribution": {
+      "count": 0,
+      "min": null,
+      "p50": null,
+      "max": null,
+      "histogram": {}
+    },
+    "cliff_margins": {
+      "sat_margin_stats": {
+        "count": 180,
+        "min": 1,
+        "p50": 3.0,
+        "max": 15
+      },
+      "unsat_margin_stats": {
+        "count": 180,
+        "min": 0,
+        "p50": 1.0,
+        "max": 5
+      },
+      "violation_count": 0,
+      "violations": []
+    },
+    "prose_length": {
+      "chars": {
+        "count": 540,
+        "min": 203,
+        "p50": 650.0,
+        "max": 1137,
+        "p90": 934.0
+      },
+      "words": {
+        "count": 540,
+        "min": 28,
+        "p50": 95.0,
+        "max": 165,
+        "p90": 131.1
+      }
+    }
+  },
+  "oracle_verification": {
+    "specs_verified": 540,
+    "specs_failed": 0,
+    "oracles_verified": 540,
+    "oracles_failed": 0,
+    "oracles_skipped": 0,
+    "passed": true
+  },
+  "findings": []
+}
