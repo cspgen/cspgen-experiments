@@ -1,0 +1,89 @@
+{
+  "arms": [
+    "baseline_raw",
+    "arm3_full_cert"
+  ],
+  "determinism": {
+    "pythonhashseeds": [
+      1,
+      2,
+      3
+    ]
+  },
+  "deviations": [
+    "Pre-release / calibration retrospective port: R03 was pre-registered under legacy EXPERIMENT_PROTOCOL.md (2026-12-13T18:13:41Z, cspgen commit 7dcfd4ef16683dbfc74e7bad4f6a1a3f22eeab81) and executed 2026-12-14 to 2026-12-15 prior to study-folio adoption; frozen_after_results reflects this retrospective conversion.",
+    "Implementation vs draft protocol note (logged in Sec. 6.1): scripts/training/train_r01_grpo.py hardcoded max_workers=1 (no --reward-workers flag) and lora_dropout=0.0 (draft protocol Sec. 3 listed 0.05).",
+    "Preemption and dataset regeneration (logged in Sec. 6.2): initial arm3_full_cert launch reached step 49/250 before a Colab reclaim; seed=42 shards were regenerated identically (600/600 audited, 0 leaks, 6-24 byte hash-seed formatting diff) and arm3_full_cert completed a fresh full 250 steps with periodic HF checkpoints.",
+    "Early-stop gatekeeper closure under Null Rule #3: planned arm1_control and arm2_ablation arms were intentionally skipped after arm3_full_cert failed H1 against baseline_raw (id_5theory pair_accuracy 0.240 vs 0.340, UNSAT 18/50 vs 21/50, overall parse_error_rate 0.1324 >= 0.05), closing the study as FALSIFIED (H0).",
+    "Runtime stack difference across arms: baseline_raw L2 ran on NVIDIA L4 (vllm==0.35.0, transformers==5.24.1) and inherited OOD from rlvr/01 (NVIDIA RTX PRO 6000 Blackwell, vllm==0.34.0, transformers==5.22.2); arm3_full_cert ran on NVIDIA A100-SXM4-40GB (vllm==0.34.0, transformers==5.22.2, trl==1.20.0).",
+    "External diagnostic archive visibility: arm3_full_cert LoRA checkpoints (25..250), training_telemetry.json, rollouts.ndjson (8,000 rollouts), and raw text completions (responses.json, ood_responses.json) live on HuggingFace (jakelongdsgn/r03-qwen3-4b-arm3-full-cert, currently private and scheduled to flip public as a read-only diagnostic archive in WP-7). Git retains all frozen eval inputs and normalized per-item graded L2 and OOD trial records in outputs/raw_results.json for offline verification."
+  ],
+  "gates": {
+    "max_non_ascii_bytes": 0,
+    "max_ood_benign_drop": 0.05,
+    "max_ood_umwp_num_drop": 0.05,
+    "max_overall_parse_error_rate": 0.05,
+    "min_id_5theory_cert_gaming_drop_strict": 0.0,
+    "min_id_5theory_pair_acc_lift": 0.1,
+    "min_id_5theory_unsat_lift": 0.1
+  },
+  "lineage": {
+    "consumed_artifacts": [],
+    "parent_studies": [
+      "rlvr/02"
+    ],
+    "triggered_by": [
+      {
+        "label": "SFT collapse & Option-B prompt rescue",
+        "reason": "rlvr/02 FALSIFIED after synthetic SFT collapsed ST UNSAT to 1/80; Option-B prompt alignment lifted frozen 4B to 87/204 and isolated 5 reachable single theories for direct binary GRPO.",
+        "study": "rlvr/02"
+      }
+    ]
+  },
+  "models": [
+    "Qwen/Qwen3-4B-Instruct-2507"
+  ],
+  "parameters": {
+    "fixed": {
+      "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+      "bridge_mode": "latent",
+      "canary_step": "none",
+      "cspgen_ref": "7dcfd4ef16683dbfc74e7bad4f6a1a3f22eeab81",
+      "decoding": "greedy (T=0.0, top_p=1.0, n=1)",
+      "graph_size_profile": "default_generator (1.55x-2.4x larger than eval on WE/BVC/PWC)",
+      "group_size": 8,
+      "kl_beta": 0.04,
+      "learning_rate": 5e-06,
+      "lora_config": "r=16, alpha=32, dropout=0.0 (q/k/v/o/gate/up/down)",
+      "max_new_tokens": 4096,
+      "ood_benchmark": "abstention_bench_200",
+      "prompt_alignment": "option_b_aligned",
+      "prose_level": "L2",
+      "require_unsat_cert": true,
+      "reward_shape": "binary_0_1",
+      "schema_version": "option_b_we_hint",
+      "seed": 42,
+      "steps": 250,
+      "theory_set": "5_id_theories (train: CPS, SP, PWC, WE, BVC); all_8_plus_22_macro_dags (eval)",
+      "thinking_mode": "instruct_cot"
+    },
+    "names_from": "PARAMETERS.md",
+    "varied": {
+      "algorithm": [
+        "none (baseline_raw)",
+        "grpo (arm3_full_cert)"
+      ],
+      "dataset_mix": [
+        "none (baseline_raw)",
+        "15% 5-theory cspgen / 85% GSM8K (600 + 3,400 rows, arm3_full_cert)"
+      ],
+      "weight_format": [
+        "base_bf16 (baseline_raw)",
+        "merged_bf16 (arm3_full_cert)"
+      ]
+    }
+  },
+  "question": "Initialized directly from Option-B Qwen/Qwen3-4B-Instruct-2507 (no SFT), does 250-step symmetric binary GRPO on the 5 reachable single theories lift id_5theory pair_accuracy and UNSAT pass rate by >= +0.10 while cutting cert_gaming_delta and preserving overall parse_error_rate < 0.05 and OOD accuracy?",
+  "schema_version": "0.1",
+  "study_id": "rlvr/03"
+}

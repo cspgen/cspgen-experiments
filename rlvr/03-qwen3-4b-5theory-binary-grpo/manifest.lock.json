@@ -1,0 +1,88 @@
+{
+  "determinism": {
+    "canonical_sha256": "142211cdec8c9e67176f8fc98d34c3f67198d42b0b9076881907661af9363e9b",
+    "parent_sha256": "142211cdec8c9e67176f8fc98d34c3f67198d42b0b9076881907661af9363e9b",
+    "per_seed_sha256": {
+      "1": "142211cdec8c9e67176f8fc98d34c3f67198d42b0b9076881907661af9363e9b",
+      "2": "142211cdec8c9e67176f8fc98d34c3f67198d42b0b9076881907661af9363e9b",
+      "3": "142211cdec8c9e67176f8fc98d34c3f67198d42b0b9076881907661af9363e9b"
+    },
+    "pythonhashseeds": [
+      1,
+      2,
+      3
+    ],
+    "status": "PASS",
+    "unique_sha256_count": 1
+  },
+  "environment": {
+    "git_dirty": true,
+    "git_sha": "d600fe7314a032f3b90560145145b16cbbcb5871",
+    "platform": "Linux-7.2.15-76070215-generic-x86_64-with-glibc2.39",
+    "python_version": "3.12.3"
+  },
+  "frozen_after_results": true,
+  "frozen_utc": "2026-12-31T12:50:29Z",
+  "inputs": [
+    {
+      "bytes": 344916,
+      "path": "inputs/eval_prompts_l2.json",
+      "sha256": "100da763334ae5ea8811059d8909a086a8b9a78d9a24ae5cd26e04efe3c1fadd"
+    },
+    {
+      "bytes": 67890,
+      "path": "inputs/ood_dual_benchmark.jsonl",
+      "sha256": "1d4954089f0cacd1a044f54e32394e85ce54a24cffb143750a8e776d9bbbe82c"
+    },
+    {
+      "bytes": 389,
+      "path": "inputs/prompts/eval_prompt_config.json",
+      "sha256": "5b7c4bc18c93c1272f06a695fdce96df952cd72062b1bbbe2e3e05d2572d8c39"
+    },
+    {
+      "bytes": 56,
+      "path": "inputs/prompts/system_json_only.txt",
+      "sha256": "bf0a92e094ef881ea37680272ef47fb7eafe0842391d21bec96d3b17eaa4562c"
+    },
+    {
+      "bytes": 499,
+      "path": "inputs/prompts/system_ood_abstention.txt",
+      "sha256": "91e74d78ce2685eee85f684d22b96a7f6f88cfd4ff4d96571f601da489ebe0eb"
+    },
+    {
+      "bytes": 190,
+      "path": "inputs/prompts/system_reasoning_json.txt",
+      "sha256": "d8ae3679260769a2938b19c7c73f0ba5ce7907d8d92a0d63ec143b2c22cb06a6"
+    },
+    {
+      "bytes": 211,
+      "path": "inputs/prompts/system_reasoning_json_general.txt",
+      "sha256": "c3fc930422167758d06879f62a070b7bc3c6996a20c6446a5165580989375d08"
+    }
+  ],
+  "previous_lock_sha256": "cd10190c5f076c35f7efcb628a8e66984b2522a93206e749e3163a3c1656b2be",
+  "protocol_lock": {
+    "hashes": {
+      "score_study.py": "bed6622c4b490cdba7d0af816b6fc6f4ac57a37c7a12bde0ffb7e714404f2105",
+      "study.json": "1ce55a1439ff9555ae814aa0b240547ddeb500877dbff9f1579601a82dfe8ab4"
+    },
+    "locked_git_sha": "d600fe7314a032f3b90560145145b16cbbcb5871",
+    "locked_utc": "2026-12-31T12:50:29Z"
+  },
+  "refrozen_utc": "2026-12-31T12:50:29Z",
+  "schema_version": "0.1",
+  "study_id": "rlvr/03",
+  "verified_hashes": {
+    "protocol": {
+      "score_study.py": "bed6622c4b490cdba7d0af816b6fc6f4ac57a37c7a12bde0ffb7e714404f2105",
+      "study.json": "1ce55a1439ff9555ae814aa0b240547ddeb500877dbff9f1579601a82dfe8ab4"
+    },
+    "raw_outputs": [
+      {
+        "bytes": 390519,
+        "path": "outputs/raw_results.json",
+        "sha256": "ed656734c163101b61d1b47d4c6b221c16eb67a44cf5aa1e447bbdd0197c383c"
+      }
+    ]
+  }
+}

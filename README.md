@@ -1,6 +1,6 @@
 # cspgen experiments
 
-Experiments, formal proofs, and evaluation records for `cspgen`. `cspgen` is a certified constraint-satisfaction puzzle generator, polynomial-time verifier, prose renderer, and RLVR/eval toolkit covering 8 dyadic theories and composed MacroDAG SAT/UNSAT twins.
+Experiments, formal proofs, and evaluation records for [cspgen](https://github.com/cspgen/cspgen). `cspgen` is a certified constraint-satisfaction puzzle generator, polynomial-time verifier, prose renderer, and RLVR/eval toolkit covering 8 dyadic theories and composed MacroDAG SAT/UNSAT twins. Precomputed exhaustive catalogs and datasets live in [cspgen-datasets](https://github.com/cspgen/cspgen-datasets).
 
 ## Bottom line
 
@@ -14,7 +14,7 @@ Topic directories are being populated one work package at a time:
 
 | Folder | What it holds | Status |
 |---|---|---|
-| `rlvr/` | Five RLVR hallucination-rescue studies (`01`-`05`) on `Qwen/Qwen3-4B-Instruct-2507`. Studies `01`-`03` are ported as pre-release/calibration runs; `04`-`05` are `study-folio` studies. All five are `FALSIFIED`; `06+` is queued for stronger or reasoning-native models. | In progress (`01`-`02` ported) |
+| `rlvr/` | Five RLVR hallucination-rescue studies (`01`-`05`) on `Qwen/Qwen3-4B-Instruct-2507`. Studies `01`-`03` are ported as pre-release/calibration runs; `04`-`05` are `study-folio` studies. All five are `FALSIFIED`; `06+` is queued for stronger or reasoning-native models. | In progress (`01`-`03` ported) |
 | `pair-exclusion-theory/` | Lean 4 formalization (`PairExclusion/`, `0 sorry`), claim-by-claim audit, and exact prefilter certification (`v1_tier1` vs `v3_three_tier` vs `csorba_mincut`). | Pending migration |
 | `receiver-calibration/` | Fresh public-model blind receiver evaluation on the Stage 4 204-item L0/L2 suite (`--require-unsat-cert`). | Pending rerun |
 
