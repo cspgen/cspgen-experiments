@@ -64,7 +64,7 @@
   "modules": [
     {
       "file": "PairExclusion/Basic.lean",
-      "sha256": "a6b689cb2fb615c9a9a2262f744d00402d6a16b826a13804c8d646a9ac1b9227",
+      "sha256": "fe441fbf76128d03b5c6ab66f055a0d4078ff0ea260abff8d64800c4f50550cc",
       "namespace": "PairExclusion",
       "role": "Core state machine, legality, solvability, minimum crossing predicate, graph predicates, and cargo accounting."
     },
@@ -100,7 +100,7 @@
     },
     {
       "file": "PairExclusion/MacroDAGCalibration.lean",
-      "sha256": "c9a43027761c91f6bcf6b9a983b4dde9d44b15d8a80e4f516bba15233bac992f",
+      "sha256": "1b72016864eefb071f7235cbb9fbc44915851d1651774a3a9e89c621a5faa445",
       "namespace": "MacroDAGCalibration",
       "role": "Companion MacroDAG fan-out calibration soundness (separate namespace MacroDAGCalibration): integer inversion, interval completeness, multi-hop chain inversion, single-hop passive-relay isolation, and odd-parity alignment."
     },

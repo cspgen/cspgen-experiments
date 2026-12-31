@@ -43,7 +43,7 @@ Build the proofs and check their axioms (see the [setup notes](lean/PairExclusio
 
 ```bash
 cd pair-exclusion-theory/lean/PairExclusion
-lake exe cache get
+lake exe cache get PairExclusion.lean
 lake build
 lake env lean ../../graph/check_axioms.lean
 ```

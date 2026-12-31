@@ -9,18 +9,18 @@ Lean 4 (`leanprover/lean4:v4.36.0`) and Mathlib (`v4.36.0`) formalization of:
 
 ## Build and verify
 
-You can check every proof on your own computer. Install [elan](https://github.com/leanprover/elan), the Lean version manager. It reads `lean-toolchain` and picks the right Lean version. Allow about 10 GB of free disk space, mostly for Mathlib.
+You can check every proof on your own computer. Install [elan](https://github.com/leanprover/elan), the Lean version manager. It reads `lean-toolchain` and picks the right Lean version. Allow about 5 GB of free disk space, mostly for Lean itself.
 
 Then run, from the repository root:
 
 ```bash
 cd pair-exclusion-theory/lean/PairExclusion
-lake exe cache get
+lake exe cache get PairExclusion.lean
 lake build
 lake env lean ../../graph/check_axioms.lean
 ```
 
-`lake exe cache get` downloads a prebuilt Mathlib, so you do not have to compile it. The last command prints `AXIOM_CHECK_PASS` if every proof is complete and uses only the standard axioms. Do not skip it: `lake build` only warns about an unfinished proof (`sorry`), but this check fails.
+The `cache get` step downloads the prebuilt parts of Mathlib that these proofs use, so you do not have to compile them. Keep the file name in that command. Without it, all of Mathlib is downloaded, which takes several more GB. The last command prints `AXIOM_CHECK_PASS` if every proof is complete and uses only the standard axioms. Do not skip it: `lake build` only warns about an unfinished proof (`sorry`), but this check fails.
 
 **Not yet tested from a clean clone.** We compiled the files with `lean` directly, against an existing Mathlib build, and the axiom check passed. We have not yet run the `lake` steps above on a fresh machine.
 
@@ -41,7 +41,7 @@ lake env lean ../../graph/check_axioms.lean
 
 ## Source preservation
 
-Every `.lean` file is pinned by SHA-256 in [theory_graph.json](../../graph/theory_graph.json). All modules except `DeadlockCertificate.lean` and the top-level `PairExclusion.lean` are byte-for-byte identical to the source audited before the migration, so some of their doc comments still use old paths:
+Every `.lean` file is pinned by SHA-256 in [theory_graph.json](../../graph/theory_graph.json). Most modules are byte-for-byte identical to the source audited before the migration. The exceptions are `DeadlockCertificate.lean` (new), `PairExclusion.lean` (one added import), `Basic.lean` (narrower imports), and `MacroDAGCalibration.lean` (narrower imports and three corrected comments). Some doc comments still use old paths:
 
 - `theories/...` and `scripts/...` refer to [`cspgen` at commit `69d557d`](https://github.com/cspgen/cspgen/tree/69d557d).
 - `experiments/summary/pair_exclusion_bipartite.md` is the structural draft from before the migration, and `experiments/pair_exclusion/structural/catalog_analysis.py` is its reference script. [theory_graph.json](../../graph/theory_graph.json) now holds their claims, reasoning, formulas, bug fixes, and witnesses.

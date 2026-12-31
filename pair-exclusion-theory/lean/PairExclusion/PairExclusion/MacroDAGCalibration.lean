@@ -1,4 +1,17 @@
-import Mathlib
+import Mathlib.Algebra.BigOperators.Fin
+import Mathlib.Algebra.BigOperators.Group.Finset.Basic
+import Mathlib.Combinatorics.SimpleGraph.Basic
+import Mathlib.Data.Finset.Card
+import Mathlib.Data.Finset.Max
+import Mathlib.Data.Finset.Powerset
+import Mathlib.Data.Fintype.BigOperators
+import Mathlib.Data.Fintype.Card
+import Mathlib.Data.Nat.Choose.Sum
+import Mathlib.Tactic.DeriveFintype
+import Mathlib.Tactic.FinCases
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
+import Mathlib.Tactic.Tauto
 
 /-!
 # MacroDAG Fan-Out Calibration Soundness
@@ -14,7 +27,7 @@ Main results:
    `solveUnsatX_pos_iff`, `solveUnsatX_neg_iff`) and equivalence with Python's
    floor-division (`Int.fdiv`) and single-step UNSAT adjustment.
 2. Mixed-sign fan-out interval calibration: existence and completeness
-   (`exists_sat_fanout_iff`, `exists_unsat_fanout_iff`), constructive optimal
+   (`exists_sat_fanout_iff`, `exists_unsat_fanout_iff`), constructive
    witnesses (`resolveWitness_mem`, `pickUnsatWitness_sound`), and Wave S3
    sibling-margin guard soundness (`waveS3Guard_sound`).
 3. Multi-hop upstream inversion (`solveChainUnsat_iff`) and passive-relay
@@ -254,7 +267,7 @@ structure BoundInterval where
 
 namespace BoundInterval
 
-/-- Empty (unconstrained) interval `(-∞, +∞)`. -/
+/-- Full (unconstrained) interval `(-∞, +∞)`. -/
 def top : BoundInterval := ⟨none, none⟩
 
 /-- Membership `x ∈ I`. -/
@@ -521,7 +534,8 @@ theorem exists_unsat_fanout_iff (target : AffineEdge) (δ : Int) (siblings : Lis
   simp_rw [← mem_unsatInterval_iff]
   exact BoundInterval.exists_mem_iff (unsatInterval target δ siblings)
 
-/-- Constructive UNSAT witness selector returning the tightest feasible integer `x` when one exists. -/
+/-- Constructive UNSAT witness selector. Returns the smallest feasible integer `x` when the feasible
+interval is bounded below, otherwise the largest. -/
 def pickUnsatWitness (target : AffineEdge) (δ : Int) (siblings : List AffineEdge) : Option Int :=
   (unsatInterval target δ siblings).resolveWitness
 
