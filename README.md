@@ -36,6 +36,7 @@ A finished study is a snapshot. Its files stay as they are. If a locked file cha
 - [TERMS.md](TERMS.md) -- shared glossary for domain, study, RLVR, and verdict terms.
 - [PARAMETERS.md](PARAMETERS.md) -- canonical parameter taxonomy referenced by `study.json["parameters"]`.
 - [OPEN_PROBLEMS.md](OPEN_PROBLEMS.md) -- open problems, untested items, and closed dead-end hypotheses.
+- [reviewers/README.md](reviewers/README.md) -- tool-agnostic review prompts for checking plain-language summaries, reproducibility, claims, and study design.
 
 ## License
 

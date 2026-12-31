@@ -73,7 +73,7 @@ What a study counts afterward is a **measure**, not a parameter. Measures are li
 | `pair_accuracy` | Fraction of SAT/UNSAT twin pairs with both halves correct |
 | `false_sat_rate` | Fraction of `UNSAT` items falsely answered `SAT` |
 | `false_unsat_rate` | Fraction of `SAT` items falsely answered `UNSAT` |
-| `cert_gaming_delta` | Label accuracy minus proof-verified accuracy |
+| `cert_gaming_delta` | Fraction of `UNSAT` items where the model predicted `SAT=false` but failed or omitted the required UNSAT certificate |
 | `parse_error_rate` | Fraction of responses failing JSON/schema extraction |
 | `zero_cot_rate` | Fraction of responses skipping reasoning and emitting short bare JSON |
 | `witness_bleed_rate` | Fraction of mathematically valid witnesses rejected for wrong schema shape |

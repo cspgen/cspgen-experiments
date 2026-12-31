@@ -14,6 +14,7 @@ These are defaults, not a checklist. If one does not fit a specific study, do so
 
 - Every `STUDY.md` starts with "In plain words": the question, the result, and what to do next, in about 150 words and never more than 200.
 - Use common words where possible. Define domain terms once in [TERMS.md](TERMS.md) or at first use.
+- Before committing a study, run the tool-agnostic review prompts in [reviewers/README.md](reviewers/README.md) alongside `ledger.py verify --check`.
 
 ## Follow study-folio and let git prove order
 
