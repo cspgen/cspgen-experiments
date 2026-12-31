@@ -7,7 +7,7 @@ Judges whether a study's design actually answers its own question, whether its a
 ## Allowed inputs
 
 - The target `STUDY.md`.
-- Root `README.md` (standing rules) and root `PARAMETERS.md` (parameter taxonomy and measures).
+- Root `AGENTS.md` (standing rules), root `README.md` (current findings), and root `PARAMETERS.md` (parameter taxonomy and measures).
 - The study's `study.json` and `outputs/score.json` (when verifying gate formulas, arithmetic, and floor/ceiling effects).
 
 ## Do not read
@@ -19,7 +19,7 @@ Judges whether a study's design actually answers its own question, whether its a
 
 If this study ran as written, would it answer its question, and would its conclusions stay within what was tested?
 
-Check the study against the standing rules in `README.md` and the relevant parameter sections in `PARAMETERS.md` (instance and corpus, prose and prompting, verifier and reward, model and decoding, training, prefilter and formal verification). Remember `PARAMETERS.md` is a menu, so a missing parameter matters only if another value could change the answer.
+Check the study against the standing rules in `AGENTS.md` and the relevant parameter sections in `PARAMETERS.md` (instance and corpus, prose and prompting, verifier and reward, model and decoding, training, prefilter and formal verification). Remember `PARAMETERS.md` is a menu, so a missing parameter matters only if another value could change the answer.
 
 Watch especially for:
 - Misalignment between the stated question, arms, `primary_score`, gates, and conclusions.

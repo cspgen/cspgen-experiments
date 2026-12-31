@@ -1,0 +1,1074 @@
+{
+  "schema_version": "1.0",
+  "title": "Bipartite pair_exclusion Theory and Lean 4 Audit",
+  "theory": "pair_exclusion",
+  "lean_project": {
+    "path": "lean/PairExclusion",
+    "toolchain": "leanprover/lean4:v4.36.0",
+    "mathlib_rev": "v4.36.0",
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "tier23_no_by_decide": true,
+    "axiom_check_script": "graph/check_axioms.lean"
+  },
+  "code_repo": {
+    "url": "https://github.com/cspgen/cspgen",
+    "commit": "69d557d"
+  },
+  "datasets_repo": {
+    "url": "https://github.com/cspgen/cspgen-datasets"
+  },
+  "references": {
+    "R1": {
+      "citation": "Csorba, P., Hurkens, C. A. J., and Woeginger, G. J. (2008). The Alcuin number of a graph. Lecture Notes in Computer Science, 5193, 320-331."
+    },
+    "R2": {
+      "citation": "Csorba, P., Hurkens, C. A. J., and Woeginger, G. J. (2010/2012). The Alcuin number of a graph and its connections to the vertex cover number. SIAM Journal on Discrete Mathematics, 24(3), 757-769 (2010); republished in SIAM Review, 54(1), 141-154 (2012)."
+    }
+  },
+  "ontology": {
+    "node_kinds": [
+      "definition",
+      "theorem",
+      "counterexample",
+      "bug_fix",
+      "code_ref",
+      "empirical_note",
+      "open_question",
+      "hand_proof"
+    ],
+    "statuses": [
+      "defined",
+      "proved",
+      "proved_by_hand",
+      "partially_proved",
+      "repaired",
+      "refuted",
+      "superseded",
+      "empirical_pre_ledger",
+      "open",
+      "implemented"
+    ],
+    "relations": [
+      "depends_on",
+      "repairs",
+      "supersedes",
+      "implements",
+      "witnesses",
+      "motivates"
+    ]
+  },
+  "modules": [
+    {
+      "file": "PairExclusion/Basic.lean",
+      "sha256": "a6b689cb2fb615c9a9a2262f744d00402d6a16b826a13804c8d646a9ac1b9227",
+      "namespace": "PairExclusion",
+      "role": "Core state machine, legality, solvability, minimum crossing predicate, graph predicates, and cargo accounting."
+    },
+    {
+      "file": "PairExclusion/TierA.lean",
+      "sha256": "a9c7a607fe9e910bf7e92e0ad3e28a94be6c577938a3d095e933f5dfe417c1d8",
+      "namespace": "PairExclusion",
+      "role": "Parity, capacity below tau unsolvability, capacity slack and floor, edgeless satellites, bipartite 2*tau <= n, Venn count, and private matching indicator."
+    },
+    {
+      "file": "PairExclusion/TierB.lean",
+      "sha256": "a52f3ea8758594caf90270f16cb0b09f2543e54e933ade716a147ee4d0efdc2d",
+      "namespace": "PairExclusion",
+      "role": "Empty predation and small-star minimum lengths, star unsolvability at capacity 1, repaired split theorem, and counterexamples."
+    },
+    {
+      "file": "PairExclusion/SlackLadder.lean",
+      "sha256": "16e472f3a9b5da10be489053b48aef3d810e31664b40d35a9106aaa1a77995d8",
+      "namespace": "PairExclusion",
+      "role": "Slack Ladder equivalence reduced to FwdNonempty, termination bug witness, non-bipartite closure, and L_min <= 7 closure."
+    },
+    {
+      "file": "PairExclusion/Deadlock.lean",
+      "sha256": "158781edfe48ed00e2f1ef2f2b308567e44a36c78b6ad89e942ca0afc8822a50",
+      "namespace": "PairExclusion",
+      "role": "Unconditional Tier 1 deadlock soundness and one-sidedness, Tier 2/3 predicates (pairScore, Tier2Fires, Tier3Fires), generalized two-shuttle evacuation, complete bipartite dichotomy, and iso > 0 witness."
+    },
+    {
+      "file": "PairExclusion/Tier23Soundness.lean",
+      "sha256": "c4215142f5328fe485dda7656d266ed834fee6a58770a073818da42369878cff",
+      "namespace": "PairExclusion",
+      "role": "Unconditional Tier 2 and Tier 3 soundness at capacity 3 for all n via closed-form quotient invariants, plus bipartite dual-scan sufficiency (no by decide proof tactics)."
+    },
+    {
+      "file": "PairExclusion/MacroDAGCalibration.lean",
+      "sha256": "c9a43027761c91f6bcf6b9a983b4dde9d44b15d8a80e4f516bba15233bac992f",
+      "namespace": "MacroDAGCalibration",
+      "role": "Companion MacroDAG fan-out calibration soundness (separate namespace MacroDAGCalibration): integer inversion, interval completeness, multi-hop chain inversion, single-hop passive-relay isolation, and odd-parity alignment."
+    },
+    {
+      "file": "PairExclusion/CsorbaSmallBoat.lean",
+      "sha256": "2a9e8bd3c7bde7f79810cf3932932955c57db6042dc15dfd805088708d799e8c",
+      "namespace": "PairExclusion",
+      "role": "Csorba-Hurkens-Woeginger Theorem 3.1 exact tau-uniform small-boat characterization, multiple-MVC and bipartite cross-MVC corollaries, and unique-independent-MVC reduction."
+    },
+    {
+      "file": "PairExclusion/DeadlockCertificate.lean",
+      "sha256": "22f658320d704d357601ceaef0be005a1f9dd6ed778545113029ef45b4696e50",
+      "namespace": "PairExclusion",
+      "role": "Soundness of flow certificates for deadlock, exactness of the min-cut condition on bipartite graphs, the Csorba inequality for a core that need not cover the graph, two counterexamples, and the k = 5 Slack Ladder rung."
+    },
+    {
+      "file": "PairExclusion.lean",
+      "sha256": "4ab7151365797ab44e3bd844430f84648bd66151c76c215ea8f7049bfc366863",
+      "namespace": "root",
+      "role": "Top-level module re-export importing all library modules."
+    }
+  ],
+  "nodes": [
+    {
+      "id": "def.predation_graph",
+      "kind": "definition",
+      "title": "Predation graph",
+      "status": "defined",
+      "summary": "An undirected graph on n non-escort objects where an edge forbids the two endpoints from sharing a bank without the escort. Bipartiteness makes minimum vertex cover computable in polynomial time.",
+      "lean": {
+        "module": "PairExclusion/Basic.lean",
+        "namespace": "PairExclusion",
+        "symbols": ["Safe", "Bipartite"]
+      }
+    },
+    {
+      "id": "def.tau",
+      "kind": "definition",
+      "title": "Minimum vertex cover threshold (tau)",
+      "status": "defined",
+      "summary": "The size of a minimum vertex cover (MVC) of the predation graph. By Koenig's theorem, it equals maximum matching size on bipartite graphs and sets the baseline boat capacity.",
+      "formula_ascii": "tau(G) = min |K| over vertex covers K of G",
+      "formula_display": "\\tau(G) = \\min \\{\\lvert K \\rvert : K \\text{ is a vertex cover of } G\\}",
+      "lean": {
+        "module": "PairExclusion/Basic.lean",
+        "namespace": "PairExclusion",
+        "symbols": ["IsVC", "LeTau", "IsTau"]
+      }
+    },
+    {
+      "id": "def.lmin",
+      "kind": "definition",
+      "title": "Minimum crossing count (L_min)",
+      "status": "defined",
+      "summary": "The fewest one-way crossings needed for a valid plan moving all n objects and the escort to the right bank (or UNSOLVABLE / infinity when no valid plan exists). The number of distinct optimal plans of length L_min is written N_paths. The Alcuin number is the smallest boat capacity at which any valid plan exists.",
+      "lean": {
+        "module": "PairExclusion/Basic.lean",
+        "namespace": "PairExclusion",
+        "symbols": ["State", "Legal", "Solves", "Plan", "Solvable", "IsLmin"]
+      }
+    },
+    {
+      "id": "def.split_regime",
+      "kind": "definition",
+      "title": "Split vs. shuttle regime",
+      "status": "defined",
+      "summary": "A graph is in the split regime when its vertices partition into two independent sets each fitting in the boat. For solvable bipartite graphs at exact capacity C = tau(G) >= 1, failing to split (the shuttle regime) forces at least five crossings. Some shuttle plans bring cargo back, but not all: one edge plus one isolated node at capacity 1 solves in five crossings with empty returns.",
+      "lean": {
+        "module": "PairExclusion/Basic.lean",
+        "namespace": "PairExclusion",
+        "symbols": ["CanSplit"]
+      }
+    },
+    {
+      "id": "def.deadlock",
+      "kind": "definition",
+      "title": "Deadlock at capacity tau",
+      "status": "defined",
+      "summary": "A graph that has no valid plan at boat capacity equal to its minimum vertex cover tau, meaning its Alcuin number is strictly larger than tau.",
+      "lean": {
+        "module": "PairExclusion/Basic.lean",
+        "namespace": "PairExclusion",
+        "symbols": ["IsTau", "Solvable"]
+      }
+    },
+    {
+      "id": "def.venn_8vector",
+      "kind": "definition",
+      "title": "8-vector Venn decomposition (tau = 3)",
+      "status": "defined",
+      "summary": "For a 3-hub core {h1, h2, h3}, the remaining vertices fall into eight disjoint zones, one for each subset of hubs they touch. Zone k3 touches all three hubs. Zones s12, s23, s13 touch exactly two, and p1, p2, p3 touch exactly one. Zone iso touches none. The first seven counts sum to m_constr.",
+      "formula_ascii": "(k3, s12, s23, s13, p1, p2, p3, iso), summing to n - 3",
+      "formula_display": "(k_3, s_{12}, s_{23}, s_{13}, p_1, p_2, p_3, \\text{iso}), \\qquad \\text{sum} = n - 3",
+      "reasoning": [
+        "When {h1, h2, h3} is a vertex cover, every satellite is independent of every other satellite (Edgeless Satellites Lemma), so only hub neighborhoods matter.",
+        "Assign each satellite to its exact subset of adjacent hubs among {h1, h2, h3}: all three (k3), exactly two (s12, s23, s13), exactly one (p1, p2, p3), or none (iso).",
+        "When {h1, h2, h3} is both a vertex cover and independent (one-sided), the 8-vector uniquely determines the graph up to isomorphism at fixed n. (Arbitrary MVCs, such as the middle pair of P(4), may contain hub-hub edges.)"
+      ]
+    },
+    {
+      "id": "thm.capacity_lt_tau",
+      "kind": "theorem",
+      "title": "Capacity below tau is unsolvable",
+      "status": "proved",
+      "short_summary": "Any capacity strictly below tau(G) makes the first forward crossing impossible.",
+      "summary": "The first forward cargo must form a vertex cover of the predation graph because the remaining left bank is unattended. Any boat capacity strictly below tau cannot solve the puzzle.",
+      "formula_ascii": "C < tau(G) => not Solvable(G, C)",
+      "formula_display": "C < \\tau(G) \\implies \\neg\\text{Solvable}(G, C)",
+      "reasoning": [
+        "After the first forward crossing, the escort leaves all non-boarded items unattended on the left bank.",
+        "For the left bank to remain safe, the first forward cargo must touch every predation edge, so it is a vertex cover.",
+        "Because every vertex cover has size at least tau(G), any capacity strictly below tau(G) makes the first step impossible."
+      ],
+      "lean": {
+        "module": "PairExclusion/TierA.lean",
+        "namespace": "PairExclusion",
+        "symbols": ["unsolvable_of_lt_tau", "solvable_le_first_vc"]
+      }
+    },
+    {
+      "id": "thm.parity",
+      "kind": "theorem",
+      "title": "Parity Lemma",
+      "status": "proved",
+      "short_summary": "Every valid plan length, and therefore L_min, is odd.",
+      "summary": "The escort starts on the left bank, ends on the right bank, and switches sides every crossing. Every valid plan length, and therefore L_min, is odd.",
+      "formula_ascii": "L_min is odd",
+      "formula_display": "L_{\\min} \\equiv 1 \\pmod{2}",
+      "reasoning": [
+        "The escort starts on bank parity 0 (left) and must end on bank parity 1 (right).",
+        "Each one-way crossing flips the escort's bank parity by 1, so any valid plan must contain an odd number of crossings."
+      ],
+      "lean": {
+        "module": "PairExclusion/TierA.lean",
+        "namespace": "PairExclusion",
+        "symbols": ["solves_length_parity", "plan_length_odd", "lmin_odd"]
+      }
+    },
+    {
+      "id": "thm.capacity_floor",
+      "kind": "theorem",
+      "title": "Capacity Floor Lemma",
+      "status": "proved",
+      "short_summary": "Moving n objects at capacity C >= 1 needs at least 2*ceil(n/C) - 1 crossings.",
+      "summary": "Moving n objects in trips of size at most C requires at least ceil(n / C) forward trips and one fewer return trip, for all C >= 1.",
+      "formula_ascii": "L_min >= 2 * ceil(n / C) - 1",
+      "formula_display": "L_{\\min} \\ge 2 \\left\\lceil \\frac{n}{C} \\right\\rceil - 1 \\qquad (C \\ge 1)",
+      "reasoning": [
+        "Each forward trip carries at most C objects, so delivering all n objects requires at least k = ceil(n / C) forward crossings.",
+        "Between any two consecutive forward crossings the escort must return to the left bank, adding at least k - 1 return crossings.",
+        "Summing forward and return crossings gives at least 2k - 1."
+      ],
+      "lean": {
+        "module": "PairExclusion/TierA.lean",
+        "namespace": "PairExclusion",
+        "symbols": ["plan_capacity_floor"]
+      }
+    },
+    {
+      "id": "thm.capacity_slack",
+      "kind": "theorem",
+      "title": "Capacity Slack Lemma",
+      "status": "proved",
+      "short_summary": "Total return cargo across any k-forward-trip plan never exceeds k*C - n.",
+      "summary": "Every item brought back on return trip R_i uses one extra forward slot later. For any valid k-forward-trip plan, total return cargo never exceeds k*C - n.",
+      "formula_ascii": "sum |R_i| <= k*C - n",
+      "formula_display": "\\sum_{i=1}^{k-1} \\lvert R_i \\rvert \\le kC - n",
+      "reasoning": [
+        "Let R_i be the cargo returned on trip i. Total forward cargo over all k forward trips equals the total returned cargo, sum(|R_i|), plus the n objects delivered to the right bank.",
+        "Because every forward trip carries at most C objects, n + sum(|R_i|) <= k*C.",
+        "Rearranging yields the exact return-cargo budget sum(|R_i|) <= k*C - n."
+      ],
+      "lean": {
+        "module": "PairExclusion/TierA.lean",
+        "namespace": "PairExclusion",
+        "symbols": ["solves_fwdSum_eq", "plan_capacity_slack"]
+      }
+    },
+    {
+      "id": "thm.edgeless_satellites",
+      "kind": "theorem",
+      "title": "Edgeless Satellites Lemma",
+      "status": "proved",
+      "short_summary": "Vertices outside any vertex cover form an independent set.",
+      "summary": "For any vertex cover (not only a minimum one), the remaining satellite nodes have no edges between them and form an independent set.",
+      "reasoning": [
+        "A vertex cover intersects every edge in the graph.",
+        "Any edge connecting two satellites would have both endpoints outside the cover, a contradiction."
+      ],
+      "lean": {
+        "module": "PairExclusion/TierA.lean",
+        "namespace": "PairExclusion",
+        "symbols": ["edgeless_satellites"]
+      }
+    },
+    {
+      "id": "thm.bipartite_two_tau",
+      "kind": "theorem",
+      "title": "Bipartite lower bound 2*tau <= n",
+      "status": "proved",
+      "short_summary": "Both color classes are vertex covers, forcing 2*tau(G) <= n without Koenig's theorem.",
+      "summary": "Both color classes of a bipartite graph are vertex covers, so each has size at least tau. Adding them gives 2*tau <= n without invoking Koenig's theorem.",
+      "formula_ascii": "2 * tau(G) <= n for bipartite G",
+      "formula_display": "2\\tau(G) \\le n \\qquad (G \\text{ bipartite})",
+      "reasoning": [
+        "In a bipartition V = U union W (disjoint), every edge has one endpoint in U and one in W.",
+        "Therefore both U and W are valid vertex covers, so |U| >= tau(G) and |W| >= tau(G).",
+        "Summing gives 2*tau(G) <= |U| + |W| = n."
+      ],
+      "lean": {
+        "module": "PairExclusion/TierA.lean",
+        "namespace": "PairExclusion",
+        "symbols": ["bipartite_two_tau_le_card"]
+      }
+    },
+    {
+      "id": "thm.venn_count",
+      "kind": "theorem",
+      "title": "8-vector zone count identity",
+      "status": "proved",
+      "short_summary": "Distinct non-negative 8-vectors summing to n - 3 number C(n + 4, 7) for n >= 3.",
+      "summary": "Relative to any 3-element core on n >= 3 objects, the number of distinct non-negative 8-vectors summing to n - 3 equals C(n + 4, 7).",
+      "formula_ascii": "count = C(n + 4, 7) for n >= 3",
+      "formula_display": "\\text{count}(n) = \\binom{(n - 3) + 8 - 1}{8 - 1} = \\binom{n + 4}{7} \\qquad (n \\ge 3)",
+      "reasoning": [
+        "Removing the three hub vertices leaves n - 3 satellites to distribute across 8 disjoint zones.",
+        "By stars and bars, the number of non-negative integer tuples of length 8 summing to n - 3 is C((n - 3) + 7, 7) = C(n + 4, 7)."
+      ],
+      "lean": {
+        "module": "PairExclusion/TierA.lean",
+        "namespace": "PairExclusion",
+        "symbols": ["venn_eight_vector_count", "venn_partition_sum"]
+      }
+    },
+    {
+      "id": "thm.nu_pair_indicator",
+      "kind": "theorem",
+      "title": "Private pair matching indicator",
+      "status": "proved",
+      "short_summary": "For 2-hub pairs with disjoint private sets, max private matching equals the count of non-empty private sets.",
+      "summary": "For two hubs with disjoint private satellite neighborhoods, the maximum private matching equals the count of non-empty private neighborhoods (0, 1, or 2).",
+      "formula_ascii": "nu_ij = I(s_ik + p_i >= 1) + I(s_jk + p_j >= 1)",
+      "formula_display": "\\nu_{ij} = \\mathbf{1}_{\\{s_{ik} + p_i \\ge 1\\}} + \\mathbf{1}_{\\{s_{jk} + p_j \\ge 1\\}}",
+      "reasoning": [
+        "Take a pair of hubs (hi, hj) and the third hub hk. The satellites private to hi number s_ik + p_i, and those private to hj number s_jk + p_j.",
+        "The two private sets are disjoint, and each hub has edges only to its own set. So the maximum matching is one indicator per hub.",
+        "Lean states nu_pair_indicator for any two disjoint finite sets. A private lemma in Tier23Soundness.lean then adds the shared satellites. For three distinct, independent hubs it gives pair_score(hi, hj) = (k3 + s_ij) + I(s_ik + p_i >= 1) + I(s_jk + p_j >= 1)."
+      ],
+      "lean": {
+        "module": "PairExclusion/TierA.lean",
+        "namespace": "PairExclusion",
+        "symbols": ["nu_pair_indicator"]
+      }
+    },
+    {
+      "id": "thm.empty_lmin",
+      "kind": "theorem",
+      "title": "Empty predation minimum length",
+      "status": "proved",
+      "short_summary": "With no edges at capacity 1, L_min = 2n - 1 for n >= 1 and 1 for n = 0.",
+      "summary": "With no forbidden pairs and boat capacity 1, L_min equals 2n - 1 for n >= 1. For n = 0 the escort crosses alone, so L_min = 1.",
+      "formula_ascii": "L_min = 2n - 1 (n >= 1); L_min = 1 (n = 0)",
+      "formula_display": "L_{\\min} = \\begin{cases} 2n - 1 & n \\ge 1 \\\\ 1 & n = 0 \\end{cases} \\qquad (E = \\emptyset,\\; C = 1)",
+      "reasoning": [
+        "For n >= 1, the Capacity Floor Lemma forces at least 2n - 1 crossings at capacity 1.",
+        "Because there are no predation edges, ferrying objects one by one and returning empty matches 2n - 1 exactly.",
+        "For n = 0, the escort still must cross once to reach the right bank, giving L_min = 1."
+      ],
+      "lean": {
+        "module": "PairExclusion/TierB.lean",
+        "namespace": "PairExclusion",
+        "symbols": ["empty_lmin", "empty_lmin_zero"]
+      }
+    },
+    {
+      "id": "thm.split_characterization",
+      "kind": "theorem",
+      "title": "Repaired split characterization",
+      "status": "repaired",
+      "short_summary": "For bipartite G at C = tau >= 1, L_min = 3 iff CanSplit(G, C).",
+      "summary": "For bipartite graphs at exact capacity C = tau >= 1, a 3-crossing plan exists if and only if the vertices split into two independent sets of size at most C. The proof uses 2*tau <= n rather than the earlier false backtracking-elimination lemma.",
+      "formula_ascii": "L_min = 3 <=> CanSplit(G, C)  [bipartite G, C = tau >= 1]",
+      "formula_display": "L_{\\min} = 3 \\iff \\text{CanSplit}(G, C) \\qquad (G \\text{ bipartite},\\; C = \\tau(G) \\ge 1)",
+      "reasoning": [
+        "Any 3-crossing plan moves cargo A forward, returns a subset C0 of A, and finishes with the remaining objects plus C0. Capacity limits give |A| <= C and n - |A| + |C0| <= C, so n + |C0| <= 2C.",
+        "Because G is bipartite, both color classes are vertex covers, giving 2*tau <= n directly without Koenig's theorem.",
+        "At C = tau, combining 2C <= n with n + |C0| <= 2C forces n = 2C and C0 empty. Both unattended banks (A and V \\ A) must then be independent and of size at most C.",
+        "Conversely, given a valid split (S1, S2), move S1 forward, return empty, and move S2 forward. Since n >= 2C > C, a single crossing cannot finish, so L_min = 3."
+      ],
+      "lean": {
+        "module": "PairExclusion/TierB.lean",
+        "namespace": "PairExclusion",
+        "symbols": ["bipartite_lmin_three_iff_canSplit"]
+      }
+    },
+    {
+      "id": "thm.k11_k12_lmin",
+      "kind": "theorem",
+      "title": "Minimum lengths for K(1,1) and K(1,2) at capacity 1",
+      "status": "proved",
+      "short_summary": "With isolated nodes at C = 1, K(1,1) has L_min = 2n - 1 (n >= 2) and K(1,2) has 2n + 1 (n >= 3).",
+      "summary": "With arbitrary isolated vertices at boat capacity 1, a single edge K(1,1) (n >= 2) has L_min = 2n - 1 and a two-edge path K(1,2) (n >= 3) has L_min = 2n + 1.",
+      "formula_ascii": "L_min(K(1,1) + (n-2)K(1)) = 2n - 1 (n >= 2); L_min(K(1,2) + (n-3)K(1)) = 2n + 1 (n >= 3)",
+      "formula_display": "L_{\\min}(K_{1,1} \\sqcup (n - 2)K_1) = 2n - 1 \\;(n \\ge 2), \\qquad L_{\\min}(K_{1,2} \\sqcup (n - 3)K_1) = 2n + 1 \\;(n \\ge 3)",
+      "reasoning": [
+        "For K(1,1) (one forbidden pair u-v plus isolated nodes), move u first, ferry all isolated nodes one by one with empty returns, and move v last. This hits the 2n - 1 capacity floor.",
+        "For K(1,2) (hub h connected to leaves u and v plus isolated nodes), an invariant shows that no plan can move all three constrained vertices safely without returning cargo.",
+        "By the Capacity Slack Lemma, nonzero return cargo forces at least n + 1 forward trips, so L_min >= 2n + 1. A plan that ferries the isolated nodes while h waits on the right bank reaches 2n + 1."
+      ],
+      "lean": {
+        "module": "PairExclusion/TierB.lean",
+        "namespace": "PairExclusion",
+        "symbols": ["k11_lmin", "k12_lmin"]
+      }
+    },
+    {
+      "id": "thm.star_unsat_cap1",
+      "kind": "theorem",
+      "title": "Star K(1,k) (k >= 3) unsolvable at capacity 1",
+      "status": "proved",
+      "short_summary": "Any star with at least 3 leaves is unsolvable at boat capacity 1.",
+      "summary": "A direct four-part state invariant proves any star with at least three leaves is unsolvable at boat capacity 1, without needing Csorba et al.",
+      "formula_ascii": "k >= 3 => not Solvable(K(1,k), 1)",
+      "formula_display": "k \\ge 3 \\implies \\neg\\text{Solvable}(K_{1,k}, 1)",
+      "reasoning": [
+        "The hub cannot stay unattended on a bank with any leaf. At boat capacity 1 only one vertex moves per crossing, so at least two leaves are trapped on the wrong side of the hub.",
+        "A four-part inductive invariant preserved by every legal step contradicts the goal state where all vertices reach the right bank."
+      ],
+      "lean": {
+        "module": "PairExclusion/TierB.lean",
+        "namespace": "PairExclusion",
+        "symbols": ["star_unsolvable_cap_one"]
+      },
+      "refs": ["R1"]
+    },
+    {
+      "id": "thm.tier1_soundness",
+      "kind": "theorem",
+      "title": "Tier 1 deadlock soundness and one-sidedness",
+      "status": "proved",
+      "short_summary": "Unconditionally sound for all tau, n, and G. Every firing core is one-sided on bipartite graphs.",
+      "summary": "Proved for every graph, every n, and any core of tau vertices. The graph need not be bipartite and the core need not be a vertex cover. Here k_shared counts vertices adjacent to all tau core members, and G_private is the bipartite subgraph between the core and non-shared neighbors. Every firing Tier 1 core has a nonempty shared neighborhood and lies entirely on one side of any bipartition. A count of core members that have a private neighbor can replace nu(G_private) for 2-hub pairs, but not here. The n = 9 graph with zones (4,1,1,0,0,0,0,0) then scores 4 + 3 = 7, yet it solves in 7 crossings (Lean naive_score_counterexample).",
+      "formula_ascii": "k_shared + nu(G_private) >= 2*tau + 1 => not Solvable(G, tau)",
+      "formula_display": "k_{\\text{shared}} + \\nu(G_{\\text{private}}) \\ge 2\\tau + 1 \\implies \\neg\\text{Solvable}(G, \\tau)",
+      "reasoning": [
+        "Let X be the shared satellites together with the matched private satellites. An invariant with three parts holds at the start. At most tau members of X are on the right bank. When the escort is on the left, the right bank is safe. When the escort is on the right, the whole core is on the right.",
+        "When |X| = k_shared + nu(G_private) >= 2*tau + 1, every legal crossing preserves this invariant. The goal needs all of X on the right bank, which is more than tau members, so no legal plan reaches the goal.",
+        "Because the matching size nu is bounded by the core size tau, any firing core must have k_shared >= tau + 1 >= 1 shared neighbor. On a bipartite graph, every core vertex is adjacent to that shared neighbor, forcing all core vertices into the same color class."
+      ],
+      "lean": {
+        "module": "PairExclusion/Deadlock.lean",
+        "namespace": "PairExclusion",
+        "symbols": ["tier1_soundness", "tier1_shared_nonempty", "tier1_core_one_sided"]
+      }
+    },
+    {
+      "id": "thm.tier23_soundness",
+      "kind": "theorem",
+      "title": "Tier 2 and Tier 3 deadlock soundness at capacity 3",
+      "status": "proved",
+      "short_summary": "Unconditionally sound at capacity 3 for all n. Bipartite graphs drop the core-independence hypothesis.",
+      "summary": "Proves unsolvability at capacity 3 (even without assuming the core is a minimum vertex cover) for any distinct independent 3-hub core across all n. Lean assumes core independence on general graphs. Tier 3 cannot drop it: with hub edges h1-h2 and h2-h3 and zones (1,2,2,1,0,0,0,0), Tier 3 fires but the graph solves in 9 crossings (Lean tier3_needs_independent_core). Whether Tier 2 needs it is not settled. On bipartite graphs, pair_score >= 5 forces every pair of hubs to share at least one neighbor. All three hubs then lie in the same color class, so the independence assumption is not needed. Here m_constr = k3 + s12 + s23 + s13 + p1 + p2 + p3, deg(h_i) = k3 + s_ij + s_ik + p_i, deg_min = min_i deg(h_i), and s_zeros counts how many of s12, s23, s13 equal zero.",
+      "formula_ascii": "Tier2: min pair_score >= 6 and m_constr >= 7; Tier3: min pair_score = 5, deg_min >= 5, s_zeros <= 1",
+      "formula_display": "\\begin{aligned} \\text{Tier 2:} &\\quad \\min_{(i,j)} \\text{pair\\_score}(h_i, h_j) \\ge 6 \\;\\land\\; m_{\\text{constr}} \\ge 7 \\implies \\neg\\text{Solvable}(G, 3) \\\\ \\text{Tier 3:} &\\quad \\min_{(i,j)} \\text{pair\\_score}(h_i, h_j) = 5 \\;\\land\\; \\deg_{\\min} \\ge 5 \\;\\land\\; s_{\\text{zeros}} \\le 1 \\implies \\neg\\text{Solvable}(G, 3) \\end{aligned}",
+      "reasoning": [
+        "For an independent 3-hub core, pair_score(hi, hj) = (k3 + s_ij) + I(s_ik + p_i >= 1) + I(s_jk + p_j >= 1), deg(hi) = k3 + s_ij + s_ik + p_i, and s_zeros = I(s12 = 0) + I(s23 = 0) + I(s13 = 0).",
+        "Tier dispatch order is first-match: Tier 1, then Tier 2, then Tier 3. Tiers 2 and 3 are mutually exclusive (min pair_score >= 6 vs = 5), while Tiers 1 and 2 are not.",
+        "Tier 3 conditions already force k3 <= 3. Under Tier 2 with k3 >= 4, a case split guarantees a private matching of size at least max(0, 7 - k3), which is 0, 1, 2, 3 for k3 >= 7, 6, 5, 4. The score k3 + nu is then at least 7, so Tier 1 soundness applies directly.",
+        "For k3 <= 3, every firing Tier 2 or Tier 3 7-tuple (k3, s12, s23, s13, p1, p2, p3, omitting iso) dominates at least one of 10 minimal cores up to hub permutation. Inv3 (sum r <= 3 and escL -> QSafeR) covers the eight cores with m_constr = 7. Inv8 (sum r <= 4, degR(h_i) <= 3, and escL -> QSafeR) covers core (2,1,1,1,1,1,1). Inv4 (sum r <= 4 and escL -> QSafeR) covers core (0,3,3,3,0,0,0).",
+        "Intuitively, deg_min >= 5 removes low-degree hubs, which could escape within the return slack. The condition s_zeros <= 1 keeps the cycle of pairwise conflicts connected.",
+        "pair_score and hub degrees also count hub-hub edges, so on non-bipartite graphs a dependent core can fire Tier 3 without being deadlocked. On bipartite graphs, pair_score >= 5 forces every pair of hubs to share at least one neighbor, because a private matching has size at most 2. All three hubs then lie in the same color class, so the core is automatically independent."
+      ],
+      "lean": {
+        "module": "PairExclusion/Tier23Soundness.lean",
+        "namespace": "PairExclusion",
+        "symbols": [
+          "tier2_soundness",
+          "tier3_soundness",
+          "bipartite_tier2_soundness",
+          "bipartite_tier3_soundness",
+          "pairScore_ge5_same_side",
+          "tier2_core_one_sided",
+          "tier3_core_one_sided",
+          "quot_unsat",
+          "Inv3Cond",
+          "Inv3",
+          "Inv4",
+          "Inv8",
+          "k3_ge4_tier2_unsat",
+          "covered_of_k3_le3",
+          "ZoneSystem",
+          "QState",
+          "QStep"
+        ]
+      }
+    },
+    {
+      "id": "thm.two_shuttle_evacuation",
+      "kind": "theorem",
+      "title": "Generalized two-shuttle evacuation and complete bipartite dichotomy",
+      "status": "repaired",
+      "short_summary": "Independent covers of size <= tau with <= 2*tau constrained satellites are solvable. K(tau, m) is solvable iff m <= 2*tau.",
+      "summary": "A graph with an independent vertex cover of size at most tau and at most 2*tau constrained satellites is always solvable at capacity tau. This holds for all tau >= 1 and generalizes the earlier tau = 3 result. Without isolated nodes, 7 steps suffice. With isolated nodes, ferry them while the core is parked on the right bank. Also proves K(tau, m) is solvable at capacity tau iff m <= 2*tau.",
+      "formula_ascii": "Solvable(K(tau, m), tau) <=> m <= 2*tau  (tau >= 1)",
+      "formula_display": "\\text{Solvable}(K_{\\tau, m}, \\tau) \\iff m \\le 2\\tau \\qquad (\\tau \\ge 1)",
+      "reasoning": [
+        "Split the m <= 2*tau constrained satellites into two halves M1 and M2, each of size at most tau.",
+        "Move the independent vertex cover C_tau to the right bank. If isolated nodes exist, ferry them across in chunks of at most tau. C_tau waits safely on the right and M stays safely on the left, because isolated nodes have no edges.",
+        "Once only M remains on the left, deliver M1, swap back with C_tau, deliver M2, return empty, and bring C_tau across. When iso = 0, this finishes in at most 7 crossings.",
+        "For K(tau, m) with m >= 2*tau + 1, Tier 1 fires immediately because all m satellites are shared by the tau hubs."
+      ],
+      "lean": {
+        "module": "PairExclusion/Deadlock.lean",
+        "namespace": "PairExclusion",
+        "symbols": [
+          "evacuation_two_shuttle_solvable_gen",
+          "evacuation_two_shuttle_no_iso_gen",
+          "csorba_complete_bipartite",
+          "ferry_iso_with_core_right_gen",
+          "two_shuttle_tail_gen",
+          "evacuation_two_shuttle_no_iso",
+          "evacuation_two_shuttle_solvable",
+          "evacuation_iso_needs_more_than_7"
+        ]
+      },
+      "refs": ["R1"]
+    },
+    {
+      "id": "thm.slack_ladder_partial",
+      "kind": "theorem",
+      "title": "Slack Ladder reduction and partial closure",
+      "status": "partially_proved",
+      "short_summary": "Search and plan existence agree when forward crossings are nonempty. The L_min formula is closed for all non-bipartite graphs and for L_min <= 7 (n >= 1).",
+      "summary": "With the erroneous final-step safety check removed, Lean proves two directions. A passing search yields a valid (2k-1)-step plan. In the other direction, any valid (2k-1)-step plan with nonempty forward crossings (predicate FwdNonempty) makes the search pass. The exact L_min formula below is proved for all non-bipartite graphs (every k) and for all graphs with n >= 1 and 1 <= k <= 4 (L_min <= 7). A lowest passing rung of k = 5 also forces L_min = 9 on every graph (next result). For bipartite graphs, the rest of L_min >= 9 remains open.",
+      "formula_ascii": "L_min = 2k - 1 <=> can(k, C, kC - n) and not can(j, C, jC - n) for all 1 <= j < k  [n >= 1, 1 <= k <= 4]",
+      "formula_display": "L_{\\min} = 2k - 1 \\iff \\bigl(\\forall\\, 1 \\le j < k,\\; \\neg\\text{can}(j, C, jC - n)\\bigr) \\;\\land\\; \\text{can}(k, C, kC - n) \\qquad (n \\ge 1,\\; 1 \\le k \\le 4)",
+      "reasoning": [
+        "By the Capacity Slack Lemma, every valid k-forward-trip plan already satisfies sum(|R_i|) <= k*C - n, so capping total return cargo by slack never prunes a valid plan.",
+        "Two informal consequences (not separate Lean theorems): no rung below ceil(n / C) can pass, and each rung up adds exactly C return-cargo slack.",
+        "Suppose a valid plan contains an empty forward crossing. The right bank is unattended just before it and the left bank just after it, so both banks are independent sets. Together they hold every vertex, so the graph is bipartite. Hence non-bipartite graphs satisfy nonempty forward crossings for all k.",
+        "For n >= 1 and L_min <= 7 (1 <= k <= 4), any empty forward trip can be eliminated or merged to obtain a strictly shorter valid plan, contradicting minimality.",
+        "For k >= 6 on bipartite graphs these arguments leave gaps, because a shorter plan with an empty forward crossing is not ruled out."
+      ],
+      "lean": {
+        "module": "PairExclusion/SlackLadder.lean",
+        "namespace": "PairExclusion",
+        "symbols": [
+          "plan_of_canOrderedKCrossSlack",
+          "canOrderedKCrossSlack_of_plan_fwdNonempty",
+          "slack_ladder_of_not_bipartite",
+          "slack_ladder_le_seven",
+          "fwdNonempty_of_not_bipartite",
+          "fwdNonempty_of_isLmin_le_seven"
+        ]
+      }
+    },
+    {
+      "id": "thm.slack_ladder_rung5",
+      "kind": "theorem",
+      "title": "Slack Ladder rung k = 5",
+      "status": "proved",
+      "short_summary": "If k = 5 is the lowest passing rung, then L_min = 9 on every graph with n >= 1.",
+      "summary": "If the Slack Ladder search first succeeds at k = 5, the fewest crossings is exactly 9. This holds for every graph with n >= 1, bipartite or not.",
+      "formula_ascii": "can(5, C, 5C - n) and not can(j, C, jC - n) for all j < 5 => L_min = 9  [n >= 1]",
+      "formula_display": "\\text{can}(5, C, 5C - n) \\;\\land\\; \\bigl(\\forall\\, j < 5,\\; \\neg\\text{can}(j, C, jC - n)\\bigr) \\implies L_{\\min} = 9 \\qquad (n \\ge 1)",
+      "reasoning": [
+        "The passing search gives a 9-step plan, so L_min <= 9.",
+        "Plan lengths are odd (Parity Lemma). If L_min were below 9 it would be at most 7, and a rung k <= 4 would pass."
+      ],
+      "lean": {
+        "module": "PairExclusion/DeadlockCertificate.lean",
+        "namespace": "PairExclusion",
+        "symbols": [
+          "lmin_nine_of_lowest_rung_five"
+        ]
+      }
+    },
+    {
+      "id": "thm.csorba_theorem_3_1",
+      "kind": "theorem",
+      "title": "Csorba Theorem 3.1 and bipartite corollaries",
+      "status": "proved",
+      "short_summary": "Exact tau-uniform small-boat characterization for all graphs (tau >= 1) and unique-independent-MVC bipartite reduction.",
+      "summary": "Exact characterization of tau-uniform small-boat solvability for all graphs with minimum vertex cover (MVC) size tau >= 1 via a CsorbaPartition witness supporting a 5-phase ferrying schedule. Graphs with multiple MVCs (even non-bipartite) and bipartite graphs with a non-independent MVC are always solvable. Suppose a bipartite graph's MVC Y is unique and independent. The graph is then solvable iff Y has nonempty subsets Y1, Y2 with |N(Y1) cap N(Y2)| <= |Y1| + |Y2|, where N is the open neighborhood. Supersedes per-tau Venn completeness.",
+      "formula_ascii": "CsorbaPartition(G, tau, Y, X1, X2, X3, Y1, Y2): MVC Y (|Y|=tau), Y1,Y2<=Y, X1+X2+X3=V\\Y, Safe(Xi U Yi) and (Xi!=empty=>Yi!=empty) for i=1,2, |X3|<=|Y1|+|Y2|",
+      "formula_display": "\\begin{aligned} \\text{Theorem 3.1:}&\\quad \\text{Solvable}(G, \\tau) \\iff \\exists\\, (Y, X_1, X_2, X_3, Y_1, Y_2):\\; \\text{IsVC}(G, Y),\\; \\lvert Y \\rvert = \\tau,\\; Y_1, Y_2 \\subseteq Y, \\\\ &\\quad X_1 \\sqcup X_2 \\sqcup X_3 = V \\setminus Y,\\; \\text{Safe}(X_i \\cup Y_i),\\; (X_i \\neq \\emptyset \\implies Y_i \\neq \\emptyset) \\text{ for } i = 1, 2,\\; \\lvert X_3 \\rvert \\le \\lvert Y_1 \\rvert + \\lvert Y_2 \\rvert \\\\ \\text{Bipartite unique indep.\\ MVC } Y:&\\quad \\text{Solvable}(G, \\tau) \\iff \\exists\\, \\emptyset \\neq Y_1, Y_2 \\subseteq Y : \\lvert N(Y_1) \\cap N(Y_2) \\rvert \\le \\lvert Y_1 \\rvert + \\lvert Y_2 \\rvert \\end{aligned}",
+      "reasoning": [
+        "Theorem 3.1 holds under IsTau(G, tau) and tau >= 1 for all graphs. A valid CsorbaPartition gives a 5-phase ferrying schedule that moves X1, X2, and X3 across and swaps Y1 and Y2 safely.",
+        "Any graph with two distinct minimum vertex covers (even non-bipartite graphs) admits a CsorbaPartition and is always solvable at capacity tau.",
+        "On bipartite graphs, any minimum vertex cover with vertices on both sides of a bipartition also yields a solvable partition. This covers every non-independent one, since its internal edge joins the two sides. The converse fails: two disjoint stars with hubs on opposite sides have an independent cover that still crosses.",
+        "So a bipartite graph can deadlock only when its minimum vertex cover Y is unique and independent. Solvability then depends only on comparing |N(Y1) cap N(Y2)| with |Y1| + |Y2| (Y1 and Y2 need not be disjoint). That algebraic check replaces per-tau Venn deadlock tiers for all tau >= 1."
+      ],
+      "lean": {
+        "module": "PairExclusion/CsorbaSmallBoat.lean",
+        "namespace": "PairExclusion",
+        "symbols": [
+          "csorba_theorem_3_1",
+          "csorba_unique_independent_mvc_iff",
+          "solvable_of_two_mvcs",
+          "solvable_of_bipartite_cross_mvc",
+          "solvable_of_bipartite_not_safe_mvc",
+          "CsorbaPartition",
+          "solvable_of_csorbaPartition",
+          "csorbaPartition_of_solvable",
+          "csorbaPartition_of_two_mvcs",
+          "csorbaPartition_of_bipartite_cross_mvc",
+          "unique_mvc_strict_hall"
+        ]
+      },
+      "refs": ["R2"]
+    },
+    {
+      "id": "thm.deadlock_certificate",
+      "kind": "theorem",
+      "title": "Deadlock certificates and the min-cut test",
+      "status": "proved",
+      "short_summary": "A valid flow certificate proves that no plan exists at capacity tau. On bipartite graphs the min-cut condition is exact.",
+      "summary": "A certificate gives a vertex cover Y of size tau >= 1 with no forbidden pair inside it, and one flow for each pair {y1, y2} in Y (y1 = y2 included). If every flow obeys the network capacities and has value at least 2*tau + 1, then tau is the vertex cover number, Y is the only minimum cover, and the graph is unsolvable at capacity tau. The graph need not be bipartite. On bipartite graphs the matching min-cut condition holds exactly when the graph is deadlocked. The theorems cover the mathematical conditions, not the Python code. Reading the certificate, finding Y, and the max-flow solver (max-flow = min-cut) are not formalized.",
+      "formula_ascii": "flow(y1, y2) >= 2*tau + 1 for all y1, y2 in Y => not Solvable(G, tau)",
+      "formula_display": "\\bigl(\\forall\\, y_1, y_2 \\in Y:\\; \\text{flow}(y_1, y_2) \\ge 2\\tau + 1\\bigr) \\implies \\neg\\text{Solvable}(G, \\tau)",
+      "reasoning": [
+        "The network for a pair (y1, y2) has two copies of Y. Arcs run from the source to the first copy, then through the vertices outside Y, then to the second copy and the sink. The source arc to y1, the sink arc from y2, and the arcs between neighbors have a large capacity, so a small cut cannot use them. The other source and sink arcs, and the arc through each outside vertex, have capacity 1.",
+        "Every pair of sets with y1 in Y1 and y2 in Y2 gives a cut of capacity at most 2*tau - |Y1| - |Y2| + |N(Y1) cap N(Y2)|. No flow exceeds a cut, so a flow of value 2*tau + 1 forces |N(Y1) cap N(Y2)| > |Y1| + |Y2|.",
+        "Taking Y1 = Y2 = T gives |N(T)| > 2*|T| for every nonempty T in Y. Any other cover would therefore be larger than Y, so Y is the unique minimum cover.",
+        "The unique-cover form of Csorba Theorem 3.1 now applies, and its inequality fails for every Y1 and Y2. Hence no plan exists.",
+        "For the converse on bipartite graphs, a deadlocked graph has a unique and independent minimum cover. A cut below 2*tau + 1 would give sets Y1 and Y2 that satisfy the inequality, and the graph would be solvable."
+      ],
+      "lean": {
+        "module": "PairExclusion/DeadlockCertificate.lean",
+        "namespace": "PairExclusion",
+        "symbols": [
+          "deadlock_certificate_sound",
+          "deadlock_iff_mincut",
+          "deadlock_of_cuts",
+          "isTau_unique_of_strict_hall",
+          "IsFlow",
+          "cutCap",
+          "pairCap"
+        ]
+      },
+      "refs": [
+        "R2"
+      ]
+    },
+    {
+      "id": "thm.core_inequality",
+      "kind": "theorem",
+      "title": "Csorba inequality for a core that need not cover the graph",
+      "status": "proved",
+      "short_summary": "Holds for an independent core of any size whose members each have more neighbors than the core has members.",
+      "summary": "Let Y be a nonempty independent set in which every vertex has more than |Y| neighbors. If the graph is solvable at capacity |Y|, then Y has nonempty subsets Y1 and Y2 with |N(Y1) cap N(Y2)| <= |Y1| + |Y2|. The graph need not be bipartite, and Y need not touch every forbidden pair. When no such subsets exist, the graph is unsolvable at that capacity.",
+      "formula_ascii": "Solvable(G, |Y|) => exists nonempty Y1, Y2 <= Y: |N(Y1) cap N(Y2)| <= |Y1| + |Y2|",
+      "formula_display": "\\text{Solvable}(G, \\lvert Y \\rvert) \\implies \\exists\\, \\emptyset \\neq Y_1, Y_2 \\subseteq Y : \\lvert N(Y_1) \\cap N(Y_2) \\rvert \\le \\lvert Y_1 \\rvert + \\lvert Y_2 \\rvert",
+      "reasoning": [
+        "Delete every edge that does not touch Y. A plan for the original graph is still valid, because fewer pairs are forbidden.",
+        "In the smaller graph Y is a vertex cover. A cover that leaves out some y in Y must contain all neighbors of y, which are more than |Y| vertices. So Y is the unique minimum cover.",
+        "The unique-cover form of Csorba Theorem 3.1 gives Y1 and Y2 in the smaller graph. Neighborhoods of vertices in Y are the same in both graphs."
+      ],
+      "lean": {
+        "module": "PairExclusion/DeadlockCertificate.lean",
+        "namespace": "PairExclusion",
+        "symbols": [
+          "csorba_core_necessary",
+          "solvable_mono_graph",
+          "coreGraph"
+        ]
+      },
+      "refs": [
+        "R2"
+      ]
+    },
+    {
+      "id": "thm.macrodag_calibration",
+      "kind": "theorem",
+      "title": "MacroDAG fan-out calibration soundness",
+      "status": "proved",
+      "short_summary": "Integer interval arithmetic for composed MacroDAG puzzles (separate namespace MacroDAGCalibration).",
+      "summary": "This companion module formalizes the integer interval arithmetic that calibrates composed multi-unit MacroDAG puzzles. It proves exact affine inversion, mixed-sign fan-out interval completeness, multi-hop upstream chain inversion, single-hop passive-relay single-UNSAT-unit isolation, odd-parity witness selection, and odd-parity parameter alignment for pair_exclusion. It covers the arithmetic only and is not linked in Lean to the river-crossing model.",
+      "reasoning": [
+        "Positive- and negative-slope affine constraints invert exactly over integers using floor division.",
+        "Intersecting affine constraints produces a closed integer interval whose constructive witness selection is both sound and complete for mixed-sign fan-out.",
+        "Multi-hop upstream chains invert exactly back to the source parameter. Single-hop passive-relay fan-out isolates exactly one UNSAT unit. This assumes that every unit is SAT at x_sat, that sibling units stay SAT at x_unsat, and that the target deficit is at least 1.",
+        "For pair_exclusion units requiring odd parameters x >= 3, constructive odd-valid witness selection is sound and complete. When x_sat >= 5, stepping down by 2 gives another odd value >= 3. When aligned_x >= 3, rounding x to an odd value preserves satisfiability for a SAT target and the deficit for an UNSAT target. A lower bound on x rounds up, and an upper bound rounds down."
+      ],
+      "lean": {
+        "module": "PairExclusion/MacroDAGCalibration.lean",
+        "namespace": "MacroDAGCalibration",
+        "symbols": [
+          "solveForX_pos_iff",
+          "solveForX_neg_iff",
+          "exists_sat_fanout_iff",
+          "exists_unsat_fanout_iff",
+          "pickUnsatWitness_sound",
+          "pickUnsatWitness_complete",
+          "solveChainUnsat_iff",
+          "PassiveRelayFanout.tc4_single_unsat_unit",
+          "exists_oddValid_inInterval_iff",
+          "pickOddValidWitness_sound",
+          "pickOddValidWitness_complete",
+          "pairExclusion_unsat_step_ge_five",
+          "alignSatTarget_sound",
+          "alignUnsatTarget_sound"
+        ]
+      }
+    },
+    {
+      "id": "cex.slack_final_step",
+      "kind": "counterexample",
+      "title": "Single-edge witness against final-step Safe(left)",
+      "status": "refuted",
+      "summary": "An edge on 2 vertices at capacity 2 finishes in 1 crossing because both vertices ride with the escort, leaving the left bank empty even though left contains an edge.",
+      "lean": {
+        "module": "PairExclusion/SlackLadder.lean",
+        "namespace": "PairExclusion",
+        "symbols": ["edgeGraph2", "slack_doc_bug_counterexample"]
+      }
+    },
+    {
+      "id": "cex.split_p3_k14",
+      "kind": "counterexample",
+      "title": "P(3) and K(1,4) witnesses against split prerequisite",
+      "status": "refuted",
+      "summary": "Path P(3) at capacity 2 shows a backtracking 3-step plan cannot always drop its return cargo. Star K(1,4) at capacity 3, n = 5 shows L_min = 3 does not imply CanSplit when C > tau.",
+      "lean": {
+        "module": "PairExclusion/TierB.lean",
+        "namespace": "PairExclusion",
+        "symbols": ["p3Graph", "split_lemma_counterexample_p3", "k14Graph", "split_counterexample_k14"]
+      }
+    },
+    {
+      "id": "cex.dual_scan_mvc",
+      "kind": "counterexample",
+      "title": "Bipartite graph with no one-sided MVC",
+      "status": "refuted",
+      "summary": "Two K(1,2) stars joined at their hubs (6 vertices, tau = 2) are bipartite yet dual_scan_counterexample proves neither color class contains any size-2 vertex cover.",
+      "lean": {
+        "module": "PairExclusion/TierB.lean",
+        "namespace": "PairExclusion",
+        "symbols": ["dualScanBadGraph", "dual_scan_counterexample"]
+      }
+    },
+    {
+      "id": "cex.k36_iso4",
+      "kind": "counterexample",
+      "title": "K(3,6) plus 4 isolated nodes needs at least 9 crossings",
+      "status": "proved",
+      "summary": "A concrete 13-vertex graph with m_constr = 6 and 4 isolated nodes that is solvable at capacity 3 yet forces every valid plan to take at least 9 crossings.",
+      "lean": {
+        "module": "PairExclusion/Deadlock.lean",
+        "namespace": "PairExclusion",
+        "symbols": ["k36Iso4Graph", "evacuation_iso_needs_more_than_7_witness"]
+      }
+    },
+    {
+      "id": "cex.tier3_dependent_core",
+      "kind": "counterexample",
+      "title": "Tier 3 fires on a dependent core but the graph is solvable",
+      "status": "proved",
+      "summary": "A 9-vertex graph with edges between its hubs meets the Tier 3 conditions and still has a 9-crossing plan at capacity 3. The core-independence hypothesis of Tier 3 is therefore needed on general graphs.",
+      "lean": {
+        "module": "PairExclusion/DeadlockCertificate.lean",
+        "namespace": "PairExclusion",
+        "symbols": [
+          "tier3DependentGraph",
+          "tier3_needs_independent_core"
+        ]
+      }
+    },
+    {
+      "id": "cex.naive_score",
+      "kind": "counterexample",
+      "title": "Counting hubs with a private neighbor is not a sound score",
+      "status": "proved",
+      "summary": "On a bipartite 9-vertex graph with tau = 3, a score that counts hubs with a private neighbor reaches the Tier 1 threshold of 7. The graph still has a 7-crossing plan at capacity 3. Tier 1 needs the size of a private matching instead.",
+      "lean": {
+        "module": "PairExclusion/DeadlockCertificate.lean",
+        "namespace": "PairExclusion",
+        "symbols": [
+          "naiveScoreGraph",
+          "naive_score_counterexample"
+        ]
+      }
+    },
+    {
+      "id": "bug.slack_final_step",
+      "kind": "bug_fix",
+      "title": "Bug 1: Erroneous Safe(left) check on final step",
+      "status": "repaired",
+      "summary": "The pre-audit draft required left to be an independent set on the final forward crossing. Because all remaining items board the boat with the escort, no left-bank check is needed. Removing it matches the Python reference and SlackLadder.lean."
+    },
+    {
+      "id": "bug.split_prerequisite",
+      "kind": "bug_fix",
+      "title": "Bug 2: False backtracking-elimination lemma in split theorem",
+      "status": "repaired",
+      "summary": "The pre-audit draft claimed backtracking 3-step plans always convert to non-backtracking plans and omitted why C = tau is necessary. Repaired by proving 2*tau <= n directly from bipartiteness, forcing n = 2*C and empty return cargo."
+    },
+    {
+      "id": "bug.dual_scan_mvc",
+      "kind": "bug_fix",
+      "title": "Bug 3: Dual-scan one-sided MVC assumption",
+      "status": "repaired",
+      "summary": "Even scanning both color classes (C(A, tau) and C(B, tau)) misses minimum vertex covers that cross the bipartition. This is a different bug from the earlier prey-side-only scan, which missed planted K(tau, k) graphs with hubs on the predator side. Despite this, Lean proves dual-scan suffices for Tiers 1-3 deadlock detection on bipartite graphs because any firing core is automatically one-sided."
+    },
+    {
+      "id": "bug.iso_evacuation",
+      "kind": "bug_fix",
+      "title": "Bug 4: Isolated nodes omitted from 7-step evacuation",
+      "status": "repaired",
+      "summary": "The pre-audit draft 7-step evacuation omitted isolated nodes, which cannot be moved after the constrained satellites. Repaired by ferrying isolated nodes while the core waits on the right bank. Graphs with isolated nodes may need more than 7 crossings."
+    },
+    {
+      "id": "code.csorba_prefilter",
+      "kind": "code_ref",
+      "title": "Python Csorba s-t min-cut prefilter and dual certificate",
+      "status": "implemented",
+      "summary": "Implements the exact polynomial-time Csorba Section 7.2 decision procedure in cspgen. The code itself is not formalized in Lean. It checks that the MVC is unique, by Koenig alternating reachability (k_min_a == k_min_b), and that it is independent (Safe(Y*)). It then runs at most C(tau + 1, 2) unit-capacity Edmonds-Karp s-t min-cut flows on (2*tau + 2*|X| + 2) vertices to test whether |N(Y1) cap N(Y2)| <= |Y1| + |Y2|. Helper functions build and check dual max-flow UNSAT certificates. Lean proves that the flow conditions they check are sufficient (deadlock_certificate_sound).",
+      "code": {
+        "path": "theories/pair_exclusion/prefilter.py",
+        "symbols": [
+          "is_alcuin_deadlocked",
+          "alcuin_deadlock_certificate",
+          "verify_alcuin_deadlock_certificate"
+        ]
+      },
+      "refs": ["R2"]
+    },
+    {
+      "id": "code.csorba_tests",
+      "kind": "code_ref",
+      "title": "Prefilter test suite against catalogs and Tier-1 FNs",
+      "status": "implemented",
+      "summary": "Finds zero false positives and zero false negatives on the 7,037 entries with tau >= 1 in annotated_n4..n10.json. Of these, 441 are bundled (n4..n8, 26 deadlocked) and 6,596 come from cspgen-datasets (n9..n10, 79 deadlocked). It also catches 63/63 pre-ledger Tier-1 false negatives.",
+      "code": {
+        "path": "tests/theories/pair_exclusion/test_csorba_deadlock.py",
+        "symbols": []
+      }
+    },
+    {
+      "id": "code.macrodag_guide",
+      "kind": "code_ref",
+      "title": "MacroDAG calibration guide",
+      "status": "implemented",
+      "summary": "Documents the specification and Python calibration routines corresponding to the theorems in MacroDAGCalibration.lean.",
+      "code": {
+        "path": "docs/guides/macro_dag_guide.md",
+        "symbols": []
+      }
+    },
+    {
+      "id": "emp.venn_tiers_superseded",
+      "kind": "empirical_note",
+      "title": "Pre-ledger Venn deadlock searches",
+      "status": "superseded",
+      "summary": "Pre-study-folio exploration found 63 Tier-1 false negatives at tau = 3, 30 at n = 12 and 33 at n = 14 (distributed pair saturation). It ruled out naive all-pairs >= 5, which gave false positives at every tested n, and linear discriminants on min_pair_score = 5. It found 8 structural types that were false positives of v2 (p1 = p2 = p3 = 0, iso >= 2, m_constr = 6). Those led to the m_constr >= 7 guard. It also checked 119,535 one-sided 8-vector types at n = 11..15. Per-tau Venn completeness at tau = 3 and tau = 4 (threshold 9, triple sub-threshold 7, pair sub-threshold 5) is superseded by Csorba Theorem 3.1. A formal pre-frozen CPU study comparing v1_tier1, v3_three_tier, and csorba_mincut is planned (not yet created)."
+    },
+    {
+      "id": "emp.lmin_catalog_n10",
+      "kind": "empirical_note",
+      "title": "Pre-ledger catalog observations (n <= 10 and larger)",
+      "status": "empirical_pre_ledger",
+      "summary": "Pre-study-folio catalog has 7,044 entries: 7,037 with tau >= 1 and 7 empty-predation graphs with tau = 0. Of these, 105 are deadlocked (26 in n4..n8 and 79 in n9..n10, checked in cspgen's test_csorba_deadlock.py), which leaves 6,939 solvable entries with n <= 10. Zero optimal plans used an empty forward crossing across those 6,939 plus over 7,000 larger graphs."
+    },
+    {
+      "id": "oq.slack_ladder_bipartite_ge9",
+      "kind": "open_question",
+      "title": "Bipartite Slack Ladder for L_min >= 9",
+      "status": "open",
+      "summary": "For bipartite graphs with L_min >= 9, it is not proved that some optimal plan has only nonempty forward crossings. If the lowest passing rung is k >= 6, L_min could therefore be smaller than that rung predicts. A lowest passing rung of k = 5 is settled (L_min = 9)."
+    },
+    {
+      "id": "hand.path_counts",
+      "kind": "hand_proof",
+      "title": "Optimal path counts at capacity 1 (empty predation, K(1,1), K(1,2))",
+      "status": "proved_by_hand",
+      "short_summary": "N_paths = n! for empty predation (n >= 1), and 2*(n - 2)! for K(1,1) (n >= 2) and K(1,2) (n >= 3) with isolated nodes.",
+      "summary": "Counts the optimal plans at boat capacity 1, where a plan is its sequence of cargo sets. The proof below is on paper only and is not formalized in Lean. The formulas agree with every matching catalog entry for n = 4..10.",
+      "formula_ascii": "N_paths = n! (E = empty, n >= 1); N_paths = 2*(n - 2)! (K(1,1), n >= 2; K(1,2), n >= 3)",
+      "formula_display": "N_{\\text{paths}}(E = \\emptyset) = n! \\;(n \\ge 1), \\qquad N_{\\text{paths}}(K_{1,1}) = 2(n - 2)! \\;(n \\ge 2), \\qquad N_{\\text{paths}}(K_{1,2}) = 2(n - 2)! \\;(n \\ge 3)",
+      "reasoning": [
+        "Empty predation and K(1,1): L_min = 2n - 1 means n forward trips, so the Capacity Slack Lemma allows no return cargo and each forward trip carries exactly one object. A plan is therefore an ordering of the n objects.",
+        "With no edges every ordering is legal, giving n!.",
+        "For K(1,1) with edge u-v, the first object must be u or v, or both would be left alone together. The other endpoint must go last, or the escort would leave u and v together on the right. The n - 2 isolated nodes go between them in any order, giving 2*(n - 2)!.",
+        "For K(1,2) with hub h and leaves u, v: L_min = 2n + 1 means n + 1 forward trips and at most one returned object in total. The first object must be h, or h would be left with a leaf.",
+        "h is on the right when the first leaf crosses, and the other leaf is still on the left, so the escort must return. It cannot leave h beside the leaf that just crossed. The one allowed returned object must be used here, so it cannot have been used earlier. Returning the leaf would only recreate the same problem with no return cargo left, so h goes back.",
+        "Now h and the second leaf are both on the left, so the next trip must carry one of them. Carrying h would leave it with the first leaf on the right, so the second leaf goes. After that h must cross last, because both leaves are on the right.",
+        "The n - 3 isolated nodes cross in any order, each either before the first leaf or after the second. That gives (n - 3)! orders times n - 2 places to split them, or (n - 2)!. Choosing which leaf goes first doubles it to 2*(n - 2)!."
+      ]
+    }
+  ],
+  "edges": [
+    {"source": "def.tau", "target": "def.predation_graph", "rel": "depends_on"},
+    {"source": "def.lmin", "target": "def.predation_graph", "rel": "depends_on"},
+    {"source": "def.split_regime", "target": "def.predation_graph", "rel": "depends_on"},
+    {"source": "def.deadlock", "target": "def.tau", "rel": "depends_on"},
+    {"source": "def.deadlock", "target": "def.lmin", "rel": "depends_on"},
+    {"source": "def.venn_8vector", "target": "def.tau", "rel": "depends_on"},
+    {"source": "thm.capacity_lt_tau", "target": "def.tau", "rel": "depends_on"},
+    {"source": "thm.venn_count", "target": "def.venn_8vector", "rel": "depends_on"},
+    {"source": "thm.parity", "target": "def.lmin", "rel": "depends_on"},
+    {"source": "thm.capacity_floor", "target": "def.lmin", "rel": "depends_on"},
+    {"source": "thm.capacity_slack", "target": "def.lmin", "rel": "depends_on"},
+    {"source": "thm.edgeless_satellites", "target": "def.tau", "rel": "depends_on"},
+    {"source": "thm.bipartite_two_tau", "target": "def.tau", "rel": "depends_on"},
+    {"source": "thm.nu_pair_indicator", "target": "def.venn_8vector", "rel": "depends_on"},
+    {"source": "thm.empty_lmin", "target": "def.lmin", "rel": "depends_on"},
+    {"source": "thm.empty_lmin", "target": "thm.capacity_floor", "rel": "depends_on"},
+    {"source": "thm.split_characterization", "target": "def.split_regime", "rel": "depends_on"},
+    {"source": "thm.split_characterization", "target": "thm.bipartite_two_tau", "rel": "depends_on"},
+    {"source": "thm.k11_k12_lmin", "target": "def.lmin", "rel": "depends_on"},
+    {"source": "thm.k11_k12_lmin", "target": "thm.capacity_floor", "rel": "depends_on"},
+    {"source": "thm.k11_k12_lmin", "target": "thm.capacity_slack", "rel": "depends_on"},
+    {"source": "thm.star_unsat_cap1", "target": "def.deadlock", "rel": "depends_on"},
+    {"source": "thm.tier1_soundness", "target": "def.deadlock", "rel": "depends_on"},
+    {"source": "thm.tier23_soundness", "target": "def.venn_8vector", "rel": "depends_on"},
+    {"source": "thm.tier23_soundness", "target": "thm.tier1_soundness", "rel": "depends_on"},
+    {"source": "thm.two_shuttle_evacuation", "target": "thm.edgeless_satellites", "rel": "depends_on"},
+    {"source": "thm.two_shuttle_evacuation", "target": "thm.tier1_soundness", "rel": "depends_on"},
+    {"source": "thm.two_shuttle_evacuation", "target": "thm.capacity_floor", "rel": "depends_on"},
+    {"source": "thm.slack_ladder_partial", "target": "thm.capacity_slack", "rel": "depends_on"},
+    {"source": "thm.slack_ladder_partial", "target": "thm.parity", "rel": "depends_on"},
+    {"source": "thm.csorba_theorem_3_1", "target": "def.tau", "rel": "depends_on"},
+    {"source": "thm.csorba_theorem_3_1", "target": "def.deadlock", "rel": "depends_on"},
+    {"source": "thm.csorba_theorem_3_1", "target": "thm.edgeless_satellites", "rel": "depends_on"},
+    {"source": "thm.csorba_theorem_3_1", "target": "emp.venn_tiers_superseded", "rel": "supersedes"},
+    {"source": "cex.slack_final_step", "target": "bug.slack_final_step", "rel": "witnesses"},
+    {"source": "thm.slack_ladder_partial", "target": "bug.slack_final_step", "rel": "repairs"},
+    {"source": "cex.split_p3_k14", "target": "bug.split_prerequisite", "rel": "witnesses"},
+    {"source": "thm.split_characterization", "target": "bug.split_prerequisite", "rel": "repairs"},
+    {"source": "cex.dual_scan_mvc", "target": "bug.dual_scan_mvc", "rel": "witnesses"},
+    {"source": "thm.tier1_soundness", "target": "bug.dual_scan_mvc", "rel": "repairs"},
+    {"source": "thm.tier23_soundness", "target": "bug.dual_scan_mvc", "rel": "repairs"},
+    {"source": "cex.k36_iso4", "target": "bug.iso_evacuation", "rel": "witnesses"},
+    {"source": "thm.two_shuttle_evacuation", "target": "bug.iso_evacuation", "rel": "repairs"},
+    {"source": "code.csorba_prefilter", "target": "thm.csorba_theorem_3_1", "rel": "implements"},
+    {"source": "code.csorba_tests", "target": "code.csorba_prefilter", "rel": "depends_on"},
+    {"source": "code.macrodag_guide", "target": "thm.macrodag_calibration", "rel": "depends_on"},
+    {"source": "emp.venn_tiers_superseded", "target": "thm.tier23_soundness", "rel": "motivates"},
+    {"source": "emp.lmin_catalog_n10", "target": "thm.slack_ladder_partial", "rel": "motivates"},
+    {"source": "oq.slack_ladder_bipartite_ge9", "target": "thm.slack_ladder_partial", "rel": "depends_on"},
+    {"source": "hand.path_counts", "target": "thm.k11_k12_lmin", "rel": "depends_on"},
+    {"source": "hand.path_counts", "target": "thm.empty_lmin", "rel": "depends_on"},
+    {"source": "hand.path_counts", "target": "thm.capacity_slack", "rel": "depends_on"},
+    {"source": "thm.capacity_floor", "target": "thm.capacity_slack", "rel": "depends_on"},
+    {"source": "thm.split_characterization", "target": "thm.parity", "rel": "depends_on"},
+    {"source": "thm.csorba_theorem_3_1", "target": "thm.parity", "rel": "depends_on"},
+    {"source": "thm.deadlock_certificate", "target": "thm.csorba_theorem_3_1", "rel": "depends_on"},
+    {"source": "code.csorba_prefilter", "target": "thm.deadlock_certificate", "rel": "implements"},
+    {"source": "thm.core_inequality", "target": "thm.csorba_theorem_3_1", "rel": "depends_on"},
+    {"source": "thm.slack_ladder_rung5", "target": "thm.slack_ladder_partial", "rel": "depends_on"},
+    {"source": "thm.slack_ladder_rung5", "target": "thm.parity", "rel": "depends_on"},
+    {"source": "oq.slack_ladder_bipartite_ge9", "target": "thm.slack_ladder_rung5", "rel": "depends_on"},
+    {"source": "cex.tier3_dependent_core", "target": "thm.tier23_soundness", "rel": "witnesses"},
+    {"source": "cex.naive_score", "target": "thm.tier1_soundness", "rel": "witnesses"}
+  ],
+  "lmin_classification": [
+    {"condition": "tau = 0 (no predation edges, n >= 1)", "lmin": "2n - 1", "status": "proved", "evidence": "Empty predation theorem (L_min = 1 at n = 0)", "lean_symbols": ["empty_lmin", "empty_lmin_zero"]},
+    {"condition": "tau = 1, K(1,1) + (n - 2)K(1) (n >= 2)", "lmin": "2n - 1", "status": "proved", "evidence": "Lean k11_lmin. N_paths proved by hand (Section 2)", "lean_symbols": ["k11_lmin"]},
+    {"condition": "tau = 1, K(1,2) + (n - 3)K(1) (n >= 3)", "lmin": "2n + 1", "status": "proved", "evidence": "Lean k12_lmin. N_paths proved by hand (Section 2)", "lean_symbols": ["k12_lmin"]},
+    {"condition": "tau = 1, star K(1,k) (k >= 3)", "lmin": "UNSOLVABLE at tau", "status": "proved", "evidence": "Lean star_unsolvable_cap_one; Csorba et al. [R1]", "lean_symbols": ["star_unsolvable_cap_one"]},
+    {"condition": "tau >= 2, can_split", "lmin": "3", "status": "proved", "evidence": "Lean bipartite_lmin_three_iff_canSplit", "lean_symbols": ["bipartite_lmin_three_iff_canSplit"]},
+    {"condition": "tau >= 2, not can_split, deadlocked", "lmin": "UNSOLVABLE at tau", "status": "implemented", "evidence": "Csorba Theorem 3.1 and the min-cut condition proved in Lean (csorba_theorem_3_1, deadlock_iff_mincut). The Python code in cspgen prefilter.py is not formalized"},
+    {"condition": "tau = 2, not can_split, not deadlocked, lowest passing k = 3", "lmin": "5", "status": "proved", "evidence": "Lean slack_ladder_le_seven (n >= 1, 1 <= k <= 4). Observed n = 5, 6", "lean_symbols": ["slack_ladder_le_seven"]},
+    {"condition": "tau = 2, not can_split, not deadlocked, lowest passing k = 4", "lmin": "7", "status": "proved", "evidence": "Lean slack_ladder_le_seven (n >= 1, 1 <= k <= 4). Observed n = 5, 6, 7, 8", "lean_symbols": ["slack_ladder_le_seven"]},
+    {"condition": "tau = 2, not can_split, not deadlocked, lowest passing k = 5", "lmin": "9", "status": "proved", "evidence": "Lean lmin_nine_of_lowest_rung_five (n >= 1). Observed n = 7, 8, 9", "lean_symbols": ["lmin_nine_of_lowest_rung_five"]},
+    {"condition": "tau = 2, not can_split, not deadlocked, lowest passing k = 6", "lmin": "11", "status": "empirical_pre_ledger", "evidence": "Pre-ledger catalog n = 8, 9 (bipartite k >= 6 open)"},
+    {"condition": "tau = 2, not can_split, not deadlocked, lowest passing k = 7", "lmin": "13", "status": "empirical_pre_ledger", "evidence": "Pre-ledger catalog n = 9 (bipartite k >= 6 open)"},
+    {"condition": "tau = 3, not can_split, not deadlocked, lowest passing k = 3", "lmin": "5", "status": "proved", "evidence": "Lean slack_ladder_le_seven (n >= 1, 1 <= k <= 4). Observed n = 7, 8, 9", "lean_symbols": ["slack_ladder_le_seven"]},
+    {"condition": "tau = 3, not can_split, not deadlocked, lowest passing k = 4", "lmin": "7", "status": "proved", "evidence": "Lean slack_ladder_le_seven (n >= 1, 1 <= k <= 4). Observed n = 7, 8, 9", "lean_symbols": ["slack_ladder_le_seven"]},
+    {"condition": "tau = 3, not can_split, not deadlocked, lowest passing k = 5", "lmin": "9", "status": "proved", "evidence": "Lean lmin_nine_of_lowest_rung_five (n >= 1). Observed n = 9 (9 graphs)", "lean_symbols": ["lmin_nine_of_lowest_rung_five"]},
+    {"condition": "tau = 4, not can_split, not deadlocked, lowest passing k = 3", "lmin": "5", "status": "proved", "evidence": "Lean slack_ladder_le_seven (n >= 1, 1 <= k <= 4). Observed n = 9", "lean_symbols": ["slack_ladder_le_seven"]},
+    {"condition": "tau = 4, not can_split, not deadlocked, lowest passing k = 4", "lmin": "7", "status": "proved", "evidence": "Lean slack_ladder_le_seven (n >= 1, 1 <= k <= 4). Observed n = 9", "lean_symbols": ["slack_ladder_le_seven"]}
+  ],
+  "tau_le1_invariants": [
+    {"family": "Empty predation", "structure": "E = empty (tau = 0, n >= 1)", "lmin": "2n - 1", "n_paths": "n!", "status": "partially_proved", "note": "L_min proved in Lean (empty_lmin; L_min = 1 at n = 0). N_paths proved by hand (Section 2), not in Lean.", "lean_symbols": ["empty_lmin"]},
+    {"family": "Single edge K(1,1) + (n - 2)K(1)", "structure": "|E| = 1, max_deg = 1", "lmin": "2n - 1", "n_paths": "2 * (n - 2)!", "status": "partially_proved", "note": "L_min proved in Lean (k11_lmin, n >= 2). N_paths proved by hand (Section 2), not in Lean.", "lean_symbols": ["k11_lmin"]},
+    {"family": "Two-edge path K(1,2) + (n - 3)K(1)", "structure": "|E| = 2, max_deg = 2", "lmin": "2n + 1", "n_paths": "2 * (n - 2)!", "status": "partially_proved", "note": "L_min proved in Lean (k12_lmin, n >= 3). N_paths proved by hand (Section 2), not in Lean.", "lean_symbols": ["k12_lmin"]},
+    {"family": "Star K(1,k) (k >= 3)", "structure": "|E| >= 3, max_deg >= 3", "lmin": "UNSOLVABLE", "n_paths": "0", "status": "proved", "note": "Unsolvable at C = 1 (Lean star_unsolvable_cap_one; Csorba et al. [R1]).", "lean_symbols": ["star_unsolvable_cap_one"]}
+  ],
+  "worked_example_tier1_fn": {
+    "title": "Why Tier 1 alone is incomplete at tau = 3, n = 12",
+    "summary": "Because private matching nu is bounded by tau = 3, Tier 1 requires k_shared >= 4 to reach score 7. This 12-object bipartite graph has k_shared = 3 and scores 6 < 7 under Tier 1. Yet every 2-hub pair hits the tau = 2 threshold of 5 (distributed pair saturation), and Tier 3 catches it.",
+    "n": 12,
+    "tau": 3,
+    "capacity": 3,
+    "hubs": ["o2", "o9", "o11"],
+    "isolated": ["o8"],
+    "edge_count": 16,
+    "venn_8vector": [3, 1, 1, 0, 1, 1, 1, 1],
+    "m_constr": 8,
+    "adjacency": {
+      "o2": ["o3", "o4", "o5", "o6", "o7"],
+      "o9": ["o1", "o4", "o5", "o6", "o7", "o12"],
+      "o11": ["o4", "o5", "o7", "o10", "o12"]
+    },
+    "core_analysis": {
+      "k_shared": 3,
+      "shared_nodes": ["o4", "o5", "o7"],
+      "nu_private": 3,
+      "private_nodes": ["o1", "o3", "o6", "o10", "o12"],
+      "score": 6,
+      "tier1_threshold": 7,
+      "tier1_fires": false
+    },
+    "pair_analysis": [
+      {"pair": ["o2", "o9"], "k_shared": 4, "shared_nodes": ["o4", "o5", "o6", "o7"], "nu_private": 2, "score": 6, "tau2_threshold": 5},
+      {"pair": ["o2", "o11"], "k_shared": 3, "shared_nodes": ["o4", "o5", "o7"], "nu_private": 2, "score": 5, "tau2_threshold": 5},
+      {"pair": ["o9", "o11"], "k_shared": 4, "shared_nodes": ["o4", "o5", "o7", "o12"], "nu_private": 2, "score": 6, "tau2_threshold": 5}
+    ],
+    "deg_min": 5,
+    "s_zeros": 1,
+    "tier2_fires": false,
+    "tier3_fires": true,
+    "caveat": "Sampled with fixed seeds (57, 58) during pre-ledger exploration (regenerated from those seeds, not retrieved from a prior session). All 63 instances of this Tier-1 false-negative class (30 at n = 12, 33 at n = 14) are checked in cspgen's test_csorba_deadlock.py and queued as frozen inputs in the planned prefilter certification study."
+  },
+  "slack_ladder_spec": {
+    "predicate": "can_ordered_kcross_slack(k, C, slack)",
+    "horizon": "2k - 1 crossings (t = 1, ..., 2k - 1)",
+    "parity": "Odd t are forward crossings (left -> right). Even t are return crossings (right -> left).",
+    "state": "(left, t, remaining_slack)",
+    "state_note": "where `left` is the subset on the left bank and `right` is `V \\ left`.",
+    "initial_state": "(V, 1, k*C - n)",
+    "steps": [
+      "Forward crossing (odd t < 2k - 1): choose nonempty S subset of left with 1 <= |S| <= C such that left \\ S is independent. Move to (left \\ S, t + 1, remaining_slack).",
+      "Return crossing (even t): choose R subset of right with 0 <= |R| <= min(C, remaining_slack) such that right \\ R is independent. Move to (left union R, t + 1, remaining_slack - |R|).",
+      "Final forward crossing (t = 2k - 1): returns True iff |left| <= C. All remaining items ride with the escort, leaving the left bank empty, so no left-bank independence check is required."
+    ],
+    "complexity": "State space O(2^n * k * (kC - n)); worst-case time O(3^n * k * (kC - n)), bounded in practice by the fixed horizon and non-negative return budget."
+  },
+  "classification_pipeline": {
+    "nodes": [
+      {"id": "Start", "label": "Bipartite G, n objects, C = max(1, tau(G))", "shape": "rect"},
+      {"id": "Tau0", "label": "tau(G) = 0?", "shape": "diamond"},
+      {"id": "Res0", "label": "C = 1: L_min = 2n - 1 (n >= 1; 1 at n = 0), N_paths = n!", "shape": "rect"},
+      {"id": "Tau1", "label": "tau(G) = 1?", "shape": "diamond"},
+      {"id": "Deg", "label": "max_degree(G)?", "shape": "diamond"},
+      {"id": "Star", "label": "UNSOLVABLE at C = 1 (Lean proved)", "shape": "rect"},
+      {"id": "K11", "label": "L_min = 2n - 1 (n >= 2), N_paths = 2(n-2)!", "shape": "rect"},
+      {"id": "K12", "label": "L_min = 2n + 1 (n >= 3), N_paths = 2(n-2)!", "shape": "rect"},
+      {"id": "Split", "label": "can_split(G, C)?", "shape": "diamond"},
+      {"id": "Res3", "label": "L_min = 3 (Lean proved)", "shape": "rect"},
+      {"id": "Deadlock", "label": "is_alcuin_deadlocked(G, tau)?", "shape": "diamond"},
+      {"id": "ResUnsat", "label": "UNSOLVABLE at C = tau (Csorba s-t min-cut; Lean Thm 3.1)", "shape": "rect"},
+      {"id": "Ladder", "label": "Lowest k >= ceil(n/C) passing Slack Ladder DFS", "shape": "rect"},
+      {"id": "ResLmin", "label": "L_min = 2k - 1 (proved for k <= 5; bipartite k >= 6 open)", "shape": "rect"}
+    ],
+    "edges": [
+      {"source": "Start", "target": "Tau0", "label": ""},
+      {"source": "Tau0", "target": "Res0", "label": "Yes"},
+      {"source": "Tau0", "target": "Tau1", "label": "No"},
+      {"source": "Tau1", "target": "Deg", "label": "Yes"},
+      {"source": "Deg", "target": "Star", "label": ">= 3 (K(1,k))"},
+      {"source": "Deg", "target": "K11", "label": "1 (K(1,1))"},
+      {"source": "Deg", "target": "K12", "label": "2 (K(1,2))"},
+      {"source": "Tau1", "target": "Split", "label": "No"},
+      {"source": "Split", "target": "Res3", "label": "Yes"},
+      {"source": "Split", "target": "Deadlock", "label": "No"},
+      {"source": "Deadlock", "target": "ResUnsat", "label": "Yes"},
+      {"source": "Deadlock", "target": "Ladder", "label": "No"},
+      {"source": "Ladder", "target": "ResLmin", "label": ""}
+    ]
+  },
+  "complexity_profile": [
+    {"predicate": "tau(G)", "model": "Hopcroft-Karp matching", "complexity": "O((|E| + n) * sqrt(n))", "note": "Polynomial via Koenig's theorem on bipartite graphs."},
+    {"predicate": "can_split", "model": "Subset scan", "complexity": "O(C(n, C) * n^2)", "note": "Checks size-C subsets for independence of subset and complement."},
+    {"predicate": "is_alcuin_deadlocked (Csorba s-t min-cut)", "model": "Unique-MVC check + unit-capacity max-flow", "complexity": "O(tau^2 * n * |E|)", "note": "Checks k_min_a == k_min_b, Safe(Y*), and at most C(tau + 1, 2) Edmonds-Karp flows on (2*tau + 2*|X| + 2) vertices. The dual certificate verifier avoids recomputing max-flow."},
+    {"predicate": "is_alcuin_deadlocked (historical Venn Tier 1)", "model": "Core scan + bipartite matching", "complexity": "O(C(n, tau) * tau^(3/2) * n)", "note": "Superseded by Csorba s-t min-cut (Hopcroft-Karp matching per core)."},
+    {"predicate": "is_alcuin_deadlocked (historical Venn Tiers 2-3)", "model": "3-core Venn evaluations", "complexity": "O(C(n, 3)) with bitsets; O(C(n, 3) * n) naive", "note": "Superseded by Csorba s-t min-cut."},
+    {"predicate": "can_ordered_kcross_slack", "model": "Depth-bounded memoized DFS", "complexity": "Time O(3^n * k * (kC - n)); space O(2^n * k * (kC - n))", "note": "Exponential in the worst case. Bounded by fixed horizon and return budget."}
+  ]
+}

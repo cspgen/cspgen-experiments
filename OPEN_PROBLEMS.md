@@ -20,11 +20,11 @@ Earlier internal Stage 3 calibration runs predated the 10-pair catalogs, 22 Macr
 
 ## 3. Bipartite Slack Ladder (Q14) for `L_min >= 9`
 
-The Q14 Slack Ladder principle is formally proved in Lean 4 for all non-bipartite graphs and all `n >= 1, L_min <= 7`, and confirmed empirically with 0 counterexamples across more than 13,900 graphs. Formal closure for bipartite graphs with `L_min >= 9` (reducing to `FwdNonempty`) remains open.
+Lean 4 proves the Q14 Slack Ladder principle for all non-bipartite graphs and for all `n >= 1, L_min <= 7`. It also proves `L_min = 9` when the search first succeeds at `k = 5`. A check of more than 13,900 graphs found 0 counterexamples. The rest of the bipartite case with `L_min >= 9` remains open and reduces to `FwdNonempty`.
 
 ## 4. L3 prose extractor ceiling and multi-document composition
 
-Single-shot `L3` `adapt()` + blind `extract()` passed a small smoke test, but robustness on harder multi-document or long-context compositions (`L4+`) has not been verified systematically.
+Single-shot `L3` `adapt()` + blind `extract()` passed a small smoke test. We have not tested it systematically on harder multi-document or long-context compositions (`L4+`).
 
 ## Not tested
 
@@ -41,11 +41,11 @@ Do not restart these without a new reason (such as a different model class, new 
 |---|---|
 | Further RLVR tuning on `Qwen/Qwen3-4B-Instruct-2507` | Five studies (`R01`-`R05`) all ended `FALSIFIED` / `H0`; study `05` triggered the pre-registered stop rule after hitting a 4B LP-dual ceiling with `kl=0.0010` |
 | Shaped partial-credit UNSAT rewards (`0.10` format + `0.20` sat + `0.70` proof) | Induced a zero-CoT bluffing shortcut in `R01`: `false_unsat` rose `0.186 -> 0.314` and `cert_gaming_delta` worsened `0.500 -> 0.578` |
-| Off-policy oracle-derived SFT warm-start on 4B Instruct | Collapsed forward chain-of-thought in `R02` (`74/204 -> 26/204`, ST UNSAT `20/80 -> 1/80`, meta-plan hijack in `96.1%` of outputs) while improving OOD `umwp_num` (`0.70 -> 0.72`) |
+| Off-policy oracle-derived SFT warm-start on 4B Instruct | Collapsed forward chain-of-thought in `R02` (`74/204 -> 26/204`, ST UNSAT `20/80 -> 1/80`, meta-plan hijack in `96.1%` of outputs (need source revision)) while improving OOD `umwp_num` (`0.70 -> 0.72`) |
 | Relying on `vLLM` LoRA hot-swap alone for RLVR checkpoint eval | Undercounted witness-schema bleed in study `04` (`3/10` vs `6/10` against merged `bf16` weights) |
 | Per-`tau` Venn deadlock tiers (`Q19` completeness, `Q20` `tau=4`) | Superseded by Lean-proved Csorba Theorem 3.1 and exact polynomial-time s-t min-cut prefiltering |
 | Non-bipartite `pair_exclusion` (`K_3`-seeded, odd cycles) | Breaks Koenig/Csorba polynomial-time prefiltering |
-| Automorphism-orbit divisibility (`\|Aut(G)\| \| N_paths`) and PySR closed-form `N_paths` at `tau >= 2` | Falsified in E22 (`127/308` violations); PySR symbolic regression stalled |
+| Automorphism-orbit divisibility (`\|Aut(G)\| \| N_paths`) and PySR closed-form `N_paths` at `tau >= 2` | Falsified in E22 (`127/308` violations) (need source revision); PySR symbolic regression stalled |
 
 ## Keeping this list
 

@@ -91,4 +91,4 @@ What a study counts afterward is a **measure**, not a parameter. Measures are li
 - Vary one or two parameters at a time so failures stay interpretable.
 - Run Gate #0 (length and viability) before full RLVR training runs.
 - Evaluate merged `bf16` weights at final checkpoints, not only LoRA hot-swap.
-- Record only the parameters that affect or explain the result; leave irrelevant sections out of `study.json`.
+- Record only the parameters that affect or explain the result. Leave irrelevant sections out of `study.json`.
