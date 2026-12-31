@@ -1,0 +1,97 @@
+{
+  "determinism": {
+    "canonical_sha256": "7116a990d423442aa4b3234951257c07b3f4c6823e93db7261c952232d9a8481",
+    "parent_sha256": "7116a990d423442aa4b3234951257c07b3f4c6823e93db7261c952232d9a8481",
+    "per_seed_sha256": {
+      "1": "7116a990d423442aa4b3234951257c07b3f4c6823e93db7261c952232d9a8481",
+      "2": "7116a990d423442aa4b3234951257c07b3f4c6823e93db7261c952232d9a8481",
+      "3": "7116a990d423442aa4b3234951257c07b3f4c6823e93db7261c952232d9a8481",
+      "4": "7116a990d423442aa4b3234951257c07b3f4c6823e93db7261c952232d9a8481"
+    },
+    "pythonhashseeds": [
+      1,
+      2,
+      3,
+      4
+    ],
+    "status": "PASS",
+    "unique_sha256_count": 1
+  },
+  "environment": {
+    "git_dirty": false,
+    "git_sha": "691ec6e16b51e3aaeb45ccebde85351c8a1b4861",
+    "platform": "Linux-7.2.15-76070215-generic-x86_64-with-glibc2.39",
+    "python_version": "3.12.3"
+  },
+  "frozen_utc": "2026-12-14T18:12:47Z",
+  "inputs": [
+    {
+      "bytes": 154414,
+      "path": "inputs/baseline_raw_eval_report.json",
+      "sha256": "2c8398dd3e8192b2bde9026425a1baeeb60c33c94a3beed89c86f3e7ede6b82c"
+    },
+    {
+      "bytes": 46183,
+      "path": "inputs/baseline_raw_ood_report.json",
+      "sha256": "10d46bad134f161a18f9765bcbc004dc5bc3dd6dbed755c8752547c7f24f7bbf"
+    },
+    {
+      "bytes": 389,
+      "path": "inputs/eval_prompt_config.json",
+      "sha256": "5b7c4bc18c93c1272f06a695fdce96df952cd72062b1bbbe2e3e05d2572d8c39"
+    },
+    {
+      "bytes": 344916,
+      "path": "inputs/eval_prompts_l2.json",
+      "sha256": "100da763334ae5ea8811059d8909a086a8b9a78d9a24ae5cd26e04efe3c1fadd"
+    },
+    {
+      "bytes": 67890,
+      "path": "inputs/ood_dual_benchmark.jsonl",
+      "sha256": "1d4954089f0cacd1a044f54e32394e85ce54a24cffb143750a8e776d9bbbe82c"
+    },
+    {
+      "bytes": 1670,
+      "path": "inputs/r04_candidate_batch_manifest.json",
+      "sha256": "53e5fdecb6f250e1e42f49176c262c4c3430647e1b128dbb1a7a3354ece70527"
+    },
+    {
+      "bytes": 499,
+      "path": "inputs/system_ood_abstention.txt",
+      "sha256": "91e74d78ce2685eee85f684d22b96a7f6f88cfd4ff4d96571f601da489ebe0eb"
+    },
+    {
+      "bytes": 190,
+      "path": "inputs/system_reasoning_json.txt",
+      "sha256": "d8ae3679260769a2938b19c7c73f0ba5ce7907d8d92a0d63ec143b2c22cb06a6"
+    },
+    {
+      "bytes": 211,
+      "path": "inputs/system_reasoning_json_general.txt",
+      "sha256": "c3fc930422167758d06879f62a070b7bc3c6996a20c6446a5165580989375d08"
+    }
+  ],
+  "protocol_lock": {
+    "hashes": {
+      "score_study.py": "7c412c4b026e626a577f735dbc6c72523ba0ab8b2c5d4ad65d88744a742f3ef1",
+      "study.json": "b67d2271c2a6300357ef0a90a0e107ebbae76435ce118c6e264a3c6f961acad6"
+    },
+    "locked_git_sha": "691ec6e16b51e3aaeb45ccebde85351c8a1b4861",
+    "locked_utc": "2026-12-14T18:12:47Z"
+  },
+  "schema_version": "0.1",
+  "study_id": "rlvr/04",
+  "verified_hashes": {
+    "protocol": {
+      "score_study.py": "7c412c4b026e626a577f735dbc6c72523ba0ab8b2c5d4ad65d88744a742f3ef1",
+      "study.json": "786739c6897caf3fc17c1e822abd4a31b1f3e07985a5da9d8984219a846ff230"
+    },
+    "raw_outputs": [
+      {
+        "bytes": 422812,
+        "path": "outputs/raw_results.json",
+        "sha256": "66c8426c3fc45cff72165435b90146bef68d984d3a1612d81b2433b241600b99"
+      }
+    ]
+  }
+}

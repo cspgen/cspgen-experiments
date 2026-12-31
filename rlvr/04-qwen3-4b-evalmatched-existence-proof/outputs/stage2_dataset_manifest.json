@@ -1,0 +1,30 @@
+{
+  "bytes": 1775880,
+  "cspgen_rows": 480,
+  "dropped_theories": [
+    "bipartite_vertex_cover"
+  ],
+  "effective_cspgen_ratio": 0.8,
+  "final_train_ood_overlap": 0,
+  "gsm8k_rows": 120,
+  "ok": true,
+  "output_path": "experiments/rlvr/04-qwen3-4b-evalmatched-existence-proof/outputs/stage2/r04_arm3_full_cert_trl.jsonl",
+  "sha256": "865f6fe643a4390cb3548574a10e587c6e30204ec6300be5eb6d5e68cfa99c4b",
+  "strata_counts": {
+    "critical_path_scheduling:sat": 60,
+    "critical_path_scheduling:unsat": 60,
+    "parallel_workflow_cover:sat": 60,
+    "parallel_workflow_cover:unsat": 60,
+    "step_precedence:sat": 60,
+    "step_precedence:unsat": 60,
+    "weighted_exclusion:sat": 60,
+    "weighted_exclusion:unsat": 60
+  },
+  "total_rows": 600,
+  "trained_theories": [
+    "critical_path_scheduling",
+    "parallel_workflow_cover",
+    "step_precedence",
+    "weighted_exclusion"
+  ]
+}

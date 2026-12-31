@@ -1,0 +1,78 @@
+{
+  "schema_version": "1",
+  "mode": "training",
+  "seed": 42,
+  "format": "jsonl",
+  "export_format": "rlvr",
+  "include_rlvr_fields": false,
+  "twin_split": "paired",
+  "require_unsat_cert": true,
+  "prompt_style": "reasoning_json",
+  "size_profile": "eval_matched",
+  "max_prompt_chars": 2000,
+  "shard_size": 500,
+  "total_records": 600,
+  "total_pairs": 300,
+  "sat_records": 300,
+  "unsat_records": 300,
+  "held_out_indexed": 206,
+  "theories": [
+    "critical_path_scheduling",
+    "step_precedence",
+    "parallel_workflow_cover",
+    "weighted_exclusion",
+    "bipartite_vertex_cover"
+  ],
+  "motifs": [
+    "linear_2",
+    "chain_deep",
+    "fan_out",
+    "parallel_chains",
+    "fan_in",
+    "diamond",
+    "skip",
+    "n_shape",
+    "hourglass",
+    "negative_scale"
+  ],
+  "slack_range": [
+    0,
+    0
+  ],
+  "deficit_range": [
+    1,
+    1
+  ],
+  "levels": [
+    2
+  ],
+  "themes": [
+    "lab_protocol",
+    "logistics",
+    "server_ops"
+  ],
+  "bridge_modes": [
+    "latent"
+  ],
+  "check_nontriviality": true,
+  "counts_by_slice": {
+    "single_theory:critical_path_scheduling": 120,
+    "single_theory:step_precedence": 120,
+    "single_theory:parallel_workflow_cover": 120,
+    "single_theory:weighted_exclusion": 120,
+    "single_theory:bipartite_vertex_cover": 120
+  },
+  "shards": [
+    {
+      "filename": "shard_0000.jsonl",
+      "count": 500,
+      "sha256": "b1cc28d87794f3408197081ff288ce7df00143648d4ad3cac98f7a16ec1f29fc"
+    },
+    {
+      "filename": "shard_0001.jsonl",
+      "count": 100,
+      "sha256": "7dd929280ef3510a6438083ed437ce2a9f9b5118b84f1a5ccf60461193d4ed15"
+    }
+  ],
+  "output_dir": "r04_candidate_evalmatched_seed42"
+}

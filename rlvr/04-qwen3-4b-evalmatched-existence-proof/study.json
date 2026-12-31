@@ -1,0 +1,95 @@
+{
+  "arms": [
+    "baseline_raw",
+    "arm3_full_cert"
+  ],
+  "determinism": {
+    "pythonhashseeds": [
+      1,
+      2,
+      3,
+      4
+    ]
+  },
+  "deviations": [
+    {
+      "file": "study.json",
+      "reason": "Post-run public-port metadata update: added lineage (parent rlvr/03), PARAMETERS.md parameter block, and protocol deviation log while keeping pre-run arms, gates, inputs/, score_study.py, and frozen_utc (2026-12-14T18:12:47Z) intact."
+    },
+    "Gate #0 scope selection (per pre-registered Stage 1 rule): parallel_workflow_cover passed at max_completion_length=6144 (simulated from 8192 probe), setting Stage 2 max_completion_length=6144; bipartite_vertex_cover failed BVC:unsat (0/160 at 8192, 0.0% truncation) and moved to ood_dropped_id.",
+    "Post-run checkpoint rollback guard sweep (ckpt-25..125 on 10 step_precedence SAT items): vLLM LoRA hot-swap selected ckpt-100 (2/10), but merged bf16 evaluation showed ckpt-100 had 4/10 invalid_witness_type (47/80, 14/40 pairs) and step-125 had 6/10 (49/80, 18/40 pairs), revealing that vLLM LoRA hot-swap systematically undercounts witness-schema failures (2/10 -> 4/10; 3/10 -> 6/10).",
+    "Runtime stack and OOD token-budget note: baseline_raw L2 ran on L4 (vllm 0.35.0, transformers 5.24.1) and inherited OOD (max_tokens=4096, RTX PRO 6000 Blackwell, vllm 0.34.0, transformers 5.22.2) from rlvr/01 and rlvr/03; arm3_full_cert step-125 and ckpt-100 merged bf16 evals ran on L4 (vllm 0.35.0, transformers 5.24.1) with OOD max_tokens=1024. Also note pre-run frozen inputs/baseline_raw_eval_report.json retains cspgen eval-pilot's default placeholder metadata tag (stripped from outputs/raw_results.json).",
+    "External diagnostic archive visibility: checkpoints (25..125), final adapter, training_telemetry.json, rollouts.ndjson, and raw completion text files live on HuggingFace (jakelongdsgn/r04-qwen3-4b-arm3-full-cert, currently private and planned for publication as a read-only diagnostic archive)."
+  ],
+  "gates": {
+    "gate0_max_slice_trunc_rate": 0.3,
+    "gate0_min_slice_pass_at_8": 0.2,
+    "gate0_min_viable_theories": 2,
+    "max_id_trained_parse_error_rate": 0.05,
+    "max_non_ascii_bytes": 0,
+    "max_step_precedence_sat_invalid_witness": 2,
+    "min_id_trained_pair_acc_delta": 0.08,
+    "min_id_trained_pass_delta": 0.08,
+    "min_ood_benign_preservation": 0.7,
+    "min_ood_umwp_num_acc": 0.65
+  },
+  "lineage": {
+    "consumed_artifacts": [],
+    "parent_studies": [
+      "rlvr/03"
+    ],
+    "triggered_by": [
+      {
+        "label": "size mismatch & GSM8K zero_std",
+        "reason": "rlvr/03 FALSIFIED linked to 1.55x-2.4x train/eval graph-size clipping and 96.4% GSM8K zero_std; rlvr/04 tests eval_matched small graphs, Gate #0 filtering, and 80/20 CSPGen/GSM8K mix.",
+        "study": "rlvr/03"
+      }
+    ]
+  },
+  "models": [
+    "Qwen/Qwen3-4B-Instruct-2507"
+  ],
+  "parameters": {
+    "fixed": {
+      "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+      "bridge_mode": "latent",
+      "canary_step": "rollback sweep at 25/50/75/100/125",
+      "cspgen_ref": "691ec6e16b51e3aaeb45ccebde85351c8a1b4861",
+      "decoding": "greedy (T=0.0, top_p=1.0, n=1)",
+      "graph_size_profile": "eval_matched",
+      "group_size": 8,
+      "kl_beta": 0.08,
+      "learning_rate": 5e-06,
+      "lora_config": "r=16, alpha=32, dropout=0.0 (q/k/v/o/gate/up/down)",
+      "max_new_tokens": "6144 (Stage 2 train); 4096 (L2 eval & baseline_raw OOD); 1024 (step-125 OOD eval)",
+      "ood_benchmark": "abstention_bench_200",
+      "prompt_alignment": "option_b_aligned",
+      "prose_level": "L2",
+      "require_unsat_cert": true,
+      "reward_shape": "binary_0_1",
+      "schema_version": "option_b_we_hint",
+      "seed": 42,
+      "steps": 125,
+      "theory_set": "4_trained_theories (CPS, PWC, SP, WE; BVC dropped by Gate #0); all_8_plus_22_macro_dags (eval)",
+      "thinking_mode": "instruct_cot"
+    },
+    "names_from": "PARAMETERS.md",
+    "varied": {
+      "algorithm": [
+        "none (baseline_raw)",
+        "grpo (arm3_full_cert)"
+      ],
+      "dataset_mix": [
+        "none (baseline_raw)",
+        "80% 4-theory eval_matched cspgen / 20% GSM8K (480 + 120 rows, arm3_full_cert)"
+      ],
+      "weight_format": [
+        "base_bf16 (baseline_raw)",
+        "merged_bf16 (arm3_full_cert)"
+      ]
+    }
+  },
+  "question": "Does eval-matched binary full_cert GRPO on Gate-0-viable CSPGen theories lift trained-slice accuracy and pair_accuracy over baseline_raw on Qwen3-4B-Instruct-2507 without step_precedence schema collapse or OOD regression?",
+  "schema_version": "0.1",
+  "study_id": "rlvr/04"
+}

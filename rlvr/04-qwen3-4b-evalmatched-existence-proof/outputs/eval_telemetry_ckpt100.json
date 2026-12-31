@@ -1,0 +1,20 @@
+{
+  "gpu_name": "NVIDIA L4",
+  "l2_finish_reason_counts": {
+    "length": 35,
+    "stop": 169
+  },
+  "l2_wall_s": 1011.81,
+  "load_wall_s": 73.45,
+  "merge_wall_s": 37.854,
+  "ok": true,
+  "ood_finish_reason_counts": {
+    "length": 5,
+    "stop": 195
+  },
+  "ood_wall_s": 43.745,
+  "selected_rollback_step": 100,
+  "torch_version": "2.14.0+cu130",
+  "transformers_version": "5.24.1",
+  "vllm_version": "0.35.0"
+}

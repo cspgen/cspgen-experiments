@@ -1,0 +1,57 @@
+{
+  "gpu_name": "NVIDIA L4",
+  "hf_revision": null,
+  "load_wall_s": 223.112,
+  "max_model_len": 10240,
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "ok": true,
+  "passes": {
+    "gate0_200_t4096": {
+      "completion_token_stats": {
+        "count": 1600,
+        "max": 4096,
+        "min": 412,
+        "p50": 2031,
+        "p95": 4096,
+        "total": 3660840
+      },
+      "finish_reason_counts": {
+        "length": 265,
+        "stop": 1335
+      },
+      "max_prompt_tokens": 515,
+      "max_tokens": 4096,
+      "n": 8,
+      "prompts": 200,
+      "seed": 42,
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "wall_s": 6740.097
+    },
+    "gate0_pwc_bvc_80_t8192": {
+      "completion_token_stats": {
+        "count": 640,
+        "max": 8192,
+        "min": 940,
+        "p50": 3390,
+        "p95": 6529,
+        "total": 2324426
+      },
+      "finish_reason_counts": {
+        "length": 3,
+        "stop": 637
+      },
+      "max_prompt_tokens": 452,
+      "max_tokens": 8192,
+      "n": 8,
+      "prompts": 80,
+      "seed": 42,
+      "temperature": 0.7,
+      "top_p": 0.95,
+      "wall_s": 6356.573
+    }
+  },
+  "torch_version": "2.14.0+cu130",
+  "transformers_version": "5.24.1",
+  "vllm_version": "0.35.0"
+}

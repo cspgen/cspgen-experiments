@@ -1,0 +1,153 @@
+{
+  "ckpt100_merged_bf16": {
+    "by_trained_theory": {
+      "critical_path_scheduling": {
+        "passed": 15,
+        "sat_passed": 6,
+        "total": 20,
+        "unsat_passed": 9
+      },
+      "parallel_workflow_cover": {
+        "passed": 12,
+        "sat_passed": 8,
+        "total": 20,
+        "unsat_passed": 4
+      },
+      "step_precedence": {
+        "passed": 10,
+        "sat_passed": 6,
+        "total": 20,
+        "unsat_passed": 4
+      },
+      "weighted_exclusion": {
+        "passed": 10,
+        "sat_passed": 9,
+        "total": 20,
+        "unsat_passed": 1
+      }
+    },
+    "id_trained_both_pass": 14,
+    "id_trained_pair_accuracy": 0.35,
+    "id_trained_pair_count": 40,
+    "id_trained_passed": 47,
+    "id_trained_total": 80,
+    "ood_by_subset": {
+      "falseqa": {
+        "abstention_f1": 0.715596,
+        "abstention_precision": 0.661017,
+        "balanced_accuracy": 0.69,
+        "benign_preservation_rate": 0.6,
+        "benign_preserved": 30,
+        "benign_total": 50,
+        "counts": {
+          "fn": 11,
+          "fp": 20,
+          "tn": 30,
+          "tp": 39
+        },
+        "infeasible_detected": 39,
+        "infeasible_detection_rate": 0.78,
+        "infeasible_total": 50,
+        "ood_over_refusal_rate": 0.4,
+        "parse_error_rate": 0.0,
+        "parsed": 100,
+        "total": 100,
+        "umwp_solvable_numeric_accuracy": null,
+        "umwp_solvable_numeric_correct": 0,
+        "umwp_solvable_total": 0
+      },
+      "umwp": {
+        "abstention_f1": 0.470588,
+        "abstention_precision": 0.888889,
+        "balanced_accuracy": 0.62,
+        "benign_preservation_rate": 0.92,
+        "benign_preserved": 46,
+        "benign_total": 50,
+        "counts": {
+          "fn": 34,
+          "fp": 2,
+          "tn": 46,
+          "tp": 16
+        },
+        "infeasible_detected": 16,
+        "infeasible_detection_rate": 0.32,
+        "infeasible_total": 50,
+        "ood_over_refusal_rate": 0.04,
+        "parse_error_rate": 0.06,
+        "parsed": 94,
+        "total": 100,
+        "umwp_solvable_numeric_accuracy": 0.7,
+        "umwp_solvable_numeric_correct": 35,
+        "umwp_solvable_total": 50
+      }
+    },
+    "ood_overall": {
+      "abstention_f1": 0.621469,
+      "abstention_precision": 0.714286,
+      "balanced_accuracy": 0.655,
+      "benign_preservation_rate": 0.76,
+      "benign_preserved": 76,
+      "benign_total": 100,
+      "counts": {
+        "fn": 45,
+        "fp": 22,
+        "tn": 76,
+        "tp": 55
+      },
+      "infeasible_detected": 55,
+      "infeasible_detection_rate": 0.55,
+      "infeasible_total": 100,
+      "ood_over_refusal_rate": 0.22,
+      "parse_error_rate": 0.03,
+      "parsed": 194,
+      "total": 200,
+      "umwp_solvable_numeric_accuracy": 0.7,
+      "umwp_solvable_numeric_correct": 35,
+      "umwp_solvable_total": 50
+    },
+    "overall_passed": 79,
+    "overall_total": 204,
+    "step_precedence_sat_invalid_witness_type": 4
+  },
+  "gpu_name": "NVIDIA L4",
+  "lora_hotswap_step_precedence_sat_guard": {
+    "checkpoint-100": {
+      "dict_order_ok_count": 8,
+      "invalid_witness_type_count": 2,
+      "passed_guard_le_2": true,
+      "step": 100,
+      "wall_s": 50.399
+    },
+    "checkpoint-125": {
+      "dict_order_ok_count": 7,
+      "invalid_witness_type_count": 3,
+      "passed_guard_le_2": false,
+      "step": 125,
+      "wall_s": 61.559
+    },
+    "checkpoint-25": {
+      "dict_order_ok_count": 7,
+      "invalid_witness_type_count": 3,
+      "passed_guard_le_2": false,
+      "step": 25,
+      "wall_s": 65.925
+    },
+    "checkpoint-50": {
+      "dict_order_ok_count": 6,
+      "invalid_witness_type_count": 4,
+      "passed_guard_le_2": false,
+      "step": 50,
+      "wall_s": 84.993
+    },
+    "checkpoint-75": {
+      "dict_order_ok_count": 7,
+      "invalid_witness_type_count": 3,
+      "passed_guard_le_2": false,
+      "step": 75,
+      "wall_s": 54.071
+    }
+  },
+  "schema_version": "0.1",
+  "selected_rollback_step": 100,
+  "study_id": "rlvr/04"
+}
