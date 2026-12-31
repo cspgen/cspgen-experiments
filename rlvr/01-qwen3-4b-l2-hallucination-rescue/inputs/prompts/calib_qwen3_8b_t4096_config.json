@@ -1,0 +1,14 @@
+{
+  "enable_thinking": false,
+  "gpu_memory_utilization": 0.92,
+  "max_model_len": 6144,
+  "max_num_seqs": 16,
+  "max_tokens": 4096,
+  "model_id": "Qwen/Qwen3-8B",
+  "n_trials": 1,
+  "pilot_disclosure": "Pre-registered fallback calibration: deterministic temperature=0.0 single-pass pilot (n=1) with enable_thinking=False at max_tokens=4096.",
+  "prompt_style": "reasoning_json",
+  "system_prompt_path": "prompts/system_reasoning_json.txt",
+  "temperature": 0.0,
+  "top_p": 1.0
+}

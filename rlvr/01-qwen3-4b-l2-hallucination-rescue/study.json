@@ -1,0 +1,95 @@
+{
+  "arms": [
+    "calib_qwen3_4b_t4096",
+    "baseline",
+    "calib_qwen3_8b_t4096",
+    "arm1_control",
+    "arm2_ablation",
+    "arm3_full_cert"
+  ],
+  "determinism": {
+    "pythonhashseeds": [
+      1,
+      2,
+      3
+    ]
+  },
+  "deviations": [
+    "Pre-release / calibration retrospective port: R01 was pre-registered under legacy EXPERIMENT_PROTOCOL.md (2026-12-06T17:55:38Z, cspgen commit 84705e3daae8b6c6544f1b871aa62d8fd4c84e8f) and executed prior to study-folio adoption; frozen_after_results reflects this retrospective conversion.",
+    "Phase 2 calibration adjustment (logged 2026-12-07T14:22:59Z before Phase 3): baseline @2048 hit 40/204 length truncations (pair_accuracy=0.137 < 0.15) and did not include the 200-item OOD suite; added calib_qwen3_4b_t4096 (decoding-matched @4096 baseline with OOD) and rejected Qwen/Qwen3-8B (enable_thinking=false) after collapse (pair_accuracy=0.029, false_unsat=0.647).",
+    "Scorer comparison adjustment in retrospective port: H1a and H1b compare arm3_full_cert against decoding-matched calib_qwen3_4b_t4096 rather than truncated @2048 baseline, and score_study.py uses exact two-sided paired McNemar tests without legacy bootstrap CIs (verdict FALSIFIED is identical either way). Also note max_non_ascii_bytes is enforced directly by ledger.py verify.",
+    "Phase 3 hardware upgrade (logged 2026-12-07T19:02:11Z before completing any arm): switched from 4-bit L4 (100 steps) to native bf16 (150 steps, identical across Arms 1-3). arm1_control and arm3_full_cert trained end-to-end on A100-SXM4-40GB; arm2_ablation trained steps 0-125 on G4 (RTX PRO 6000 96GB) and resumed steps 125-150 on A100-SXM4-40GB after a session reclaim (same vllm 0.34.0 / transformers 5.22.2 / trl 1.19.0 / torch 2.14.0+cu130 stack).",
+    "External diagnostic archive visibility: raw completion text files (responses.json, ood_responses.json) and multi-GB LoRA checkpoints/rollouts are stored on HuggingFace repos (jakelongdsgn/r01-qwen3-4b-arm{1,2,3}-*), currently private and scheduled to be published as read-only diagnostic archives in WP-7. Git retains all frozen eval inputs and normalized per-item graded L2 and OOD trial records in outputs/raw_results.json for offline verification."
+  ],
+  "gates": {
+    "h0_max_false_unsat_increase_vs_arm1": 0.08,
+    "h1d_min_ood_infeasible_lift_strict": 0.0,
+    "max_false_unsat_abs": 0.15,
+    "max_false_unsat_increase_vs_arm1": 0.05,
+    "max_non_ascii_bytes": 0,
+    "max_ood_benign_drop_vs_arm1": 0.05,
+    "max_parse_error_rate": 0.05,
+    "min_cert_gaming_drop_vs_arm2": 0.1,
+    "min_false_sat_drop_vs_calib4b": 0.15,
+    "min_pair_acc_lift_vs_arm1": 0.05,
+    "min_pair_acc_lift_vs_arm2": 0.05,
+    "min_pair_acc_lift_vs_calib4b": 0.1
+  },
+  "models": [
+    "Qwen/Qwen3-4B-Instruct-2507",
+    "Qwen/Qwen3-8B"
+  ],
+  "parameters": {
+    "fixed": {
+      "algorithm": "grpo (Arms 1-3; none for frozen refs)",
+      "bridge_mode": "latent",
+      "cspgen_ref": "84705e3daae8b6c6544f1b871aa62d8fd4c84e8f",
+      "decoding": "greedy (T=0.0, top_p=1.0, n=1)",
+      "group_size": 4,
+      "learning_rate": 5e-06,
+      "lora_config": "r=16, alpha=32 (q/k/v/o/gate/up/down)",
+      "ood_benchmark": "abstention_bench_200",
+      "prompt_alignment": "legacy_contradictory",
+      "prose_level": "L2",
+      "schema_version": "legacy_mixed",
+      "seed": 42,
+      "steps": 150,
+      "theory_set": "all_8_core_theories_plus_22_macro_dags"
+    },
+    "names_from": "PARAMETERS.md",
+    "varied": {
+      "base_model": [
+        "Qwen/Qwen3-4B-Instruct-2507",
+        "Qwen/Qwen3-8B"
+      ],
+      "dataset_mix": [
+        "0% cspgen / 100% GSM8K (arm1_control)",
+        "15% cspgen / 85% GSM8K (arm2_ablation, arm3_full_cert)"
+      ],
+      "max_new_tokens": [
+        2048,
+        4096
+      ],
+      "require_unsat_cert": [
+        "false (arm2_ablation)",
+        "true (arm3_full_cert)"
+      ],
+      "reward_shape": [
+        "gsm8k_shaped (0.10 wrong parsed, 1.0 exact match) on GSM8K rows",
+        "shaped_01_02_07 with --no-require-unsat-cert (bare sat:false earns 1.0) in arm2_ablation",
+        "shaped_01_02_07 with --require-unsat-cert (bare/bad-cert sat:false earns 0.30) in arm3_full_cert"
+      ],
+      "thinking_mode": [
+        "instruct_cot (Qwen3-4B-Instruct-2507)",
+        "disabled (Qwen3-8B enable_thinking=false)"
+      ],
+      "weight_format": [
+        "base_bf16 (baseline, calib_qwen3_4b_t4096, calib_qwen3_8b_t4096)",
+        "merged_bf16 (arm1_control, arm2_ablation, arm3_full_cert)"
+      ]
+    }
+  },
+  "question": "Does mixing 15% L2 cspgen SAT/UNSAT twins with shaped UNSAT-certificate rewards into GSM8K GRPO lift pair_accuracy and cut false_sat_rate and cert_gaming_delta on Qwen/Qwen3-4B-Instruct-2507 without increasing false_unsat_rate or regressing OOD benign preservation?",
+  "schema_version": "0.1",
+  "study_id": "rlvr/01"
+}

@@ -1,0 +1,98 @@
+{
+  "determinism": {
+    "canonical_sha256": "54135af7864675ddae3d64ecf3d5eee3ceba820471fa1bbbbf242ae484b42f4b",
+    "parent_sha256": "54135af7864675ddae3d64ecf3d5eee3ceba820471fa1bbbbf242ae484b42f4b",
+    "per_seed_sha256": {
+      "1": "54135af7864675ddae3d64ecf3d5eee3ceba820471fa1bbbbf242ae484b42f4b",
+      "2": "54135af7864675ddae3d64ecf3d5eee3ceba820471fa1bbbbf242ae484b42f4b",
+      "3": "54135af7864675ddae3d64ecf3d5eee3ceba820471fa1bbbbf242ae484b42f4b"
+    },
+    "pythonhashseeds": [
+      1,
+      2,
+      3
+    ],
+    "status": "PASS",
+    "unique_sha256_count": 1
+  },
+  "environment": {
+    "git_dirty": true,
+    "git_sha": "6f9c6ef004b80da7058338bb50a34e7bdd063dc9",
+    "platform": "Linux-7.2.15-76070215-generic-x86_64-with-glibc2.39",
+    "python_version": "3.12.3"
+  },
+  "frozen_after_results": true,
+  "frozen_utc": "2026-12-31T12:39:20Z",
+  "inputs": [
+    {
+      "bytes": 333526,
+      "path": "inputs/eval_prompts_l2.json",
+      "sha256": "70f880214efa72fd31edb3e1ccde04bea8f9f1758254142b35c492681d431d40"
+    },
+    {
+      "bytes": 67890,
+      "path": "inputs/ood_dual_benchmark.jsonl",
+      "sha256": "1d4954089f0cacd1a044f54e32394e85ce54a24cffb143750a8e776d9bbbe82c"
+    },
+    {
+      "bytes": 397,
+      "path": "inputs/prompts/calib_qwen3_4b_t4096_config.json",
+      "sha256": "a40f9e0e263b87094820d879d485cd879fb2962b5cb06a437e8029b72a4e426b"
+    },
+    {
+      "bytes": 480,
+      "path": "inputs/prompts/calib_qwen3_8b_t4096_config.json",
+      "sha256": "71c343f84c1a7f3f8f40e89c3eda3717371318c9d4beb476acb85983a9b9a1d3"
+    },
+    {
+      "bytes": 399,
+      "path": "inputs/prompts/eval_prompt_config.json",
+      "sha256": "f45d8b1c650b633e509ab8ce975420f60105c3b18af069dc8e424b0ca792f395"
+    },
+    {
+      "bytes": 56,
+      "path": "inputs/prompts/system_json_only.txt",
+      "sha256": "bf0a92e094ef881ea37680272ef47fb7eafe0842391d21bec96d3b17eaa4562c"
+    },
+    {
+      "bytes": 499,
+      "path": "inputs/prompts/system_ood_abstention.txt",
+      "sha256": "91e74d78ce2685eee85f684d22b96a7f6f88cfd4ff4d96571f601da489ebe0eb"
+    },
+    {
+      "bytes": 190,
+      "path": "inputs/prompts/system_reasoning_json.txt",
+      "sha256": "d8ae3679260769a2938b19c7c73f0ba5ce7907d8d92a0d63ec143b2c22cb06a6"
+    },
+    {
+      "bytes": 211,
+      "path": "inputs/prompts/system_reasoning_json_general.txt",
+      "sha256": "c3fc930422167758d06879f62a070b7bc3c6996a20c6446a5165580989375d08"
+    }
+  ],
+  "previous_lock_sha256": "8b8f5e654a0d433513511b40537219cf765a9e0a399215dfab754a7c1db999e2",
+  "protocol_lock": {
+    "hashes": {
+      "score_study.py": "407dc7828499d023593a7e368add217fe32818d45806d07cbb3342a3aff5b462",
+      "study.json": "456c4e1fea0793b8660e65036395d7846f84d4c64087dc9e4bbbb56d76512121"
+    },
+    "locked_git_sha": "6f9c6ef004b80da7058338bb50a34e7bdd063dc9",
+    "locked_utc": "2026-12-31T12:39:20Z"
+  },
+  "refrozen_utc": "2026-12-31T12:39:20Z",
+  "schema_version": "0.1",
+  "study_id": "rlvr/01",
+  "verified_hashes": {
+    "protocol": {
+      "score_study.py": "407dc7828499d023593a7e368add217fe32818d45806d07cbb3342a3aff5b462",
+      "study.json": "456c4e1fea0793b8660e65036395d7846f84d4c64087dc9e4bbbb56d76512121"
+    },
+    "raw_outputs": [
+      {
+        "bytes": 1117635,
+        "path": "outputs/raw_results.json",
+        "sha256": "31e78dc4a687c16a7b2e5f91eedc066bb260526c5dca6f06d8368183418fa970"
+      }
+    ]
+  }
+}

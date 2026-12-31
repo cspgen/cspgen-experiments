@@ -1,0 +1,11 @@
+{
+  "max_model_len": 8192,
+  "max_tokens": 4096,
+  "model_id": "Qwen/Qwen3-4B-Instruct-2507",
+  "n_trials": 1,
+  "pilot_disclosure": "Deterministic temperature=0.0 single-pass pilot (n=1) at max_tokens=4096 to isolate length-truncation effects from baseline.",
+  "prompt_style": "reasoning_json",
+  "system_prompt_path": "prompts/system_reasoning_json.txt",
+  "temperature": 0.0,
+  "top_p": 1.0
+}
