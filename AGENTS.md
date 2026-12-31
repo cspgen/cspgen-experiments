@@ -1,0 +1,31 @@
+# Working on cspgen experiments
+
+These are defaults, not a checklist. If one does not fit a specific study, do something better and say why.
+
+## Ask a question that matters
+
+- State up front what changes for each verdict (`PASS`, `PARTIAL`, `FALSIFIED`, `INCONCLUSIVE`). If nothing changes, pick another question.
+- Pick the parameters that matter for the question from [PARAMETERS.md](PARAMETERS.md), and list them in `study.json["parameters"]`.
+- Run cheap Gate #0 viability and length checks and read raw outputs before spending GPU or API budget.
+- If every arm scores near 0% or 100%, change the task or base model instead of scaling sample size.
+- Write down surprises even when they do not match the hypothesis. They are often the next study.
+
+## Write for somebody who was not there
+
+- Every `STUDY.md` starts with "In plain words": the question, the result, and what to do next, in about 150 words and never more than 200.
+- Use common words where possible. Define domain terms once in [TERMS.md](TERMS.md) or at first use.
+
+## Follow study-folio and let git prove order
+
+- **Never hand-edit machine-generated outputs:** `ledger.py` (from `study-folio`) exclusively produces `outputs/score.json`, `outputs/RESULTS.md`, `manifest.lock.json`, `TOPICS_INDEX.md`, and `LINEAGE.md`.
+- **Freeze before running:** Run `ledger.py freeze` before generating results. If `study.json`, `score_study.py`, `run_study.py`, or local helper `*.py` files change after freezing, record the reason in `study.json["deviations"]` so it renders under `Protocol Deviations`.
+- **Keep `score_study.py` pure stdlib and deterministic:** Resolve all paths relative to `--study-dir`, sort dict keys and sets, and use `json.dumps(..., sort_keys=True)` so every `PYTHONHASHSEED` produces identical output inside isolated `/tmp` verification runs.
+- **Keep negative results canonical:** Leave `FAIL` and `FALSIFIED` studies in their canonical study directories. Use gitignored `scratch/` for prototypes, drafts, and unverified exploration.
+- **Do not vendor `cspgen` source code:** Pin the `cspgen` release or commit SHA in `study.json` instead of copying code from the main repository.
+
+## Training, evaluation, and publishing hygiene
+
+- Pin exact base model IDs, decoding parameters, context/token limits, and prompt templates.
+- Evaluate **merged `bf16` weights** for final RLVR checkpoints; do not rely solely on `vLLM` LoRA hot-swap (which undercounted witness-schema failures in study `04`).
+- Never commit API keys, tokens, hardcoded local or container filesystem paths, `.lake/` caches, or multi-GB model weights to git.
+- Store large checkpoints and raw RLVR `rollouts.ndjson` trajectories on public, read-only HuggingFace repositories clearly marked as diagnostic archives. Keep git itself 100% self-contained with frozen eval inputs and per-item `outputs/raw_results.json` so `ledger.py verify` passes offline.
