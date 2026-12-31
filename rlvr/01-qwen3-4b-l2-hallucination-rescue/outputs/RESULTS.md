@@ -4,9 +4,9 @@
 - **Verdict:** **FALSIFIED**
 - **Question:** Does mixing 15% L2 cspgen SAT/UNSAT twins with shaped UNSAT-certificate rewards into GSM8K GRPO lift pair_accuracy and cut false_sat_rate and cert_gaming_delta on Qwen/Qwen3-4B-Instruct-2507 without increasing false_unsat_rate or regressing OOD benign preservation?
 - **Determinism:** `PASS` (`1` unique hash across `3` seeds + parent; `outputs/score.json` SHA-256 `54135af7864675dd`)
-- **Environment:** Python `3.12.3`, `Linux-7.2.15-76070215-generic-x86_64-with-glibc2.39`, git `6f9c6ef004b80da7058338bb50a34e7bdd063dc9` (dirty=`True`)
+- **Environment:** Python `3.12.3`, `Linux-7.2.15-76070215-generic-x86_64-with-glibc2.39`, git `b0f9c3cd1c0a360649183c59cbe97604787fde04` (dirty=`True`)
 - **Warning:** Git working tree was dirty at freeze time (`git_dirty=True`).
-- **Re-frozen:** `2026-12-31T12:39:20Z` with `--force` (previous lock SHA-256 `8b8f5e654a0d4335`)
+- **Re-frozen:** `2026-12-31T13:06:51Z` with `--force` (previous lock SHA-256 `2950383daa0c6362`)
 - **Warning:** The protocol was frozen with `--force` after results already existed.
 
 ## Arms
@@ -54,7 +54,7 @@
 | File | SHA-256 (prefix) |
 | :--- | :--- |
 | `score_study.py` (protocol_lock) | `407dc7828499d023` |
-| `study.json` (protocol_lock) | `456c4e1fea0793b8` |
+| `study.json` (protocol_lock) | `7e9b91a227c3a822` |
 | `inputs/eval_prompts_l2.json` (333526 B) | `70f880214efa72fd` |
 | `inputs/ood_dual_benchmark.jsonl` (67890 B) | `1d4954089f0cacd1` |
 | `inputs/prompts/calib_qwen3_4b_t4096_config.json` (397 B) | `a40f9e0e263b8709` |
@@ -73,4 +73,4 @@
 2. Phase 2 calibration adjustment (logged 2026-12-07T14:22:59Z before Phase 3): baseline @2048 hit 40/204 length truncations (pair_accuracy=0.137 < 0.15) and did not include the 200-item OOD suite; added calib_qwen3_4b_t4096 (decoding-matched @4096 baseline with OOD) and rejected Qwen/Qwen3-8B (enable_thinking=false) after collapse (pair_accuracy=0.029, false_unsat=0.647).
 3. Scorer comparison adjustment in retrospective port: H1a and H1b compare arm3_full_cert against decoding-matched calib_qwen3_4b_t4096 rather than truncated @2048 baseline, and score_study.py uses exact two-sided paired McNemar tests without legacy bootstrap CIs (verdict FALSIFIED is identical either way). Also note max_non_ascii_bytes is enforced directly by ledger.py verify.
 4. Phase 3 hardware upgrade (logged 2026-12-07T19:02:11Z before completing any arm): switched from 4-bit L4 (100 steps) to native bf16 (150 steps, identical across Arms 1-3). arm1_control and arm3_full_cert trained end-to-end on A100-SXM4-40GB; arm2_ablation trained steps 0-125 on G4 (RTX PRO 6000 96GB) and resumed steps 125-150 on A100-SXM4-40GB after a session reclaim (same vllm 0.34.0 / transformers 5.22.2 / trl 1.19.0 / torch 2.14.0+cu130 stack).
-5. External diagnostic archive visibility: raw completion text files (responses.json, ood_responses.json) and multi-GB LoRA checkpoints/rollouts are stored on HuggingFace repos (jakelongdsgn/r01-qwen3-4b-arm{1,2,3}-*), currently private and scheduled to be published as read-only diagnostic archives in WP-7. Git retains all frozen eval inputs and normalized per-item graded L2 and OOD trial records in outputs/raw_results.json for offline verification.
+5. External diagnostic archive visibility: raw completion text files (responses.json, ood_responses.json) and multi-GB LoRA checkpoints/rollouts are stored on HuggingFace repos (jakelongdsgn/r01-qwen3-4b-arm{1,2,3}-*), currently private and planned for publication as read-only diagnostic archives. Git retains all frozen eval inputs and normalized per-item graded L2 and OOD trial records in outputs/raw_results.json for offline verification.

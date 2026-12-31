@@ -4,9 +4,9 @@
 - **Verdict:** **FALSIFIED**
 - **Question:** Initialized directly from Option-B Qwen/Qwen3-4B-Instruct-2507 (no SFT), does 250-step symmetric binary GRPO on the 5 reachable single theories lift id_5theory pair_accuracy and UNSAT pass rate by >= +0.10 while cutting cert_gaming_delta and preserving overall parse_error_rate < 0.05 and OOD accuracy?
 - **Determinism:** `PASS` (`1` unique hash across `3` seeds + parent; `outputs/score.json` SHA-256 `142211cdec8c9e67`)
-- **Environment:** Python `3.12.3`, `Linux-7.2.15-76070215-generic-x86_64-with-glibc2.39`, git `d600fe7314a032f3b90560145145b16cbbcb5871` (dirty=`True`)
+- **Environment:** Python `3.12.3`, `Linux-7.2.15-76070215-generic-x86_64-with-glibc2.39`, git `b0f9c3cd1c0a360649183c59cbe97604787fde04` (dirty=`True`)
 - **Warning:** Git working tree was dirty at freeze time (`git_dirty=True`).
-- **Re-frozen:** `2026-12-31T12:50:29Z` with `--force` (previous lock SHA-256 `cd10190c5f076c35`)
+- **Re-frozen:** `2026-12-31T13:06:51Z` with `--force` (previous lock SHA-256 `d5fcd8a1f73dcfce`)
 - **Warning:** The protocol was frozen with `--force` after results already existed.
 
 ## Arms
@@ -49,7 +49,7 @@
 | File | SHA-256 (prefix) |
 | :--- | :--- |
 | `score_study.py` (protocol_lock) | `bed6622c4b490cdb` |
-| `study.json` (protocol_lock) | `1ce55a1439ff9555` |
+| `study.json` (protocol_lock) | `6897b8850e5189e1` |
 | `inputs/eval_prompts_l2.json` (344916 B) | `100da763334ae5ea` |
 | `inputs/ood_dual_benchmark.jsonl` (67890 B) | `1d4954089f0cacd1` |
 | `inputs/prompts/eval_prompt_config.json` (389 B) | `5b7c4bc18c93c127` |
@@ -67,4 +67,4 @@
 3. Preemption and dataset regeneration (logged in Sec. 6.2): initial arm3_full_cert launch reached step 49/250 before a Colab reclaim; seed=42 shards were regenerated identically (600/600 audited, 0 leaks, 6-24 byte hash-seed formatting diff) and arm3_full_cert completed a fresh full 250 steps with periodic HF checkpoints.
 4. Early-stop gatekeeper closure under Null Rule #3: planned arm1_control and arm2_ablation arms were intentionally skipped after arm3_full_cert failed H1 against baseline_raw (id_5theory pair_accuracy 0.240 vs 0.340, UNSAT 18/50 vs 21/50, overall parse_error_rate 0.1324 >= 0.05), closing the study as FALSIFIED (H0).
 5. Runtime stack difference across arms: baseline_raw L2 ran on NVIDIA L4 (vllm==0.35.0, transformers==5.24.1) and inherited OOD from rlvr/01 (NVIDIA RTX PRO 6000 Blackwell, vllm==0.34.0, transformers==5.22.2); arm3_full_cert ran on NVIDIA A100-SXM4-40GB (vllm==0.34.0, transformers==5.22.2, trl==1.20.0).
-6. External diagnostic archive visibility: arm3_full_cert LoRA checkpoints (25..250), training_telemetry.json, rollouts.ndjson (8,000 rollouts), and raw text completions (responses.json, ood_responses.json) live on HuggingFace (jakelongdsgn/r03-qwen3-4b-arm3-full-cert, currently private and scheduled to flip public as a read-only diagnostic archive in WP-7). Git retains all frozen eval inputs and normalized per-item graded L2 and OOD trial records in outputs/raw_results.json for offline verification.
+6. External diagnostic archive visibility: arm3_full_cert LoRA checkpoints (25..250), training_telemetry.json, rollouts.ndjson (8,000 rollouts), and raw text completions (responses.json, ood_responses.json) live on HuggingFace (jakelongdsgn/r03-qwen3-4b-arm3-full-cert, currently private and planned for publication as a read-only diagnostic archive). Git retains all frozen eval inputs and normalized per-item graded L2 and OOD trial records in outputs/raw_results.json for offline verification.

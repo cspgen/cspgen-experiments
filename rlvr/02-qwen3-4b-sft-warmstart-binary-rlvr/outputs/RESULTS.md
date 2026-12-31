@@ -4,9 +4,9 @@
 - **Verdict:** **FALSIFIED**
 - **Question:** Does 2-epoch CoT-preserving LoRA SFT warm-start (S0) lift Qwen/Qwen3-4B-Instruct-2507 single-theory UNSAT pass rate to >= 0.20 with parse_error_rate < 0.05 to unlock matched 3-arm strict-binary RLVR without regressing OOD benign preservation?
 - **Determinism:** `PASS` (`1` unique hash across `3` seeds + parent; `outputs/score.json` SHA-256 `e28903eb64972165`)
-- **Environment:** Python `3.12.3`, `Linux-7.2.15-76070215-generic-x86_64-with-glibc2.39`, git `99b8b24008b9afcb3558aaf1fd0e1bc28bb7dfdf` (dirty=`True`)
+- **Environment:** Python `3.12.3`, `Linux-7.2.15-76070215-generic-x86_64-with-glibc2.39`, git `b0f9c3cd1c0a360649183c59cbe97604787fde04` (dirty=`True`)
 - **Warning:** Git working tree was dirty at freeze time (`git_dirty=True`).
-- **Re-frozen:** `2026-12-31T12:45:30Z` with `--force` (previous lock SHA-256 `132c1afe400777ce`)
+- **Re-frozen:** `2026-12-31T13:06:51Z` with `--force` (previous lock SHA-256 `29fec0a102d77ea8`)
 - **Warning:** The protocol was frozen with `--force` after results already existed.
 
 ## Arms
@@ -50,7 +50,7 @@
 | File | SHA-256 (prefix) |
 | :--- | :--- |
 | `score_study.py` (protocol_lock) | `9dc3b0d90018e60f` |
-| `study.json` (protocol_lock) | `af9cf0eb883db262` |
+| `study.json` (protocol_lock) | `151cfc059f008e80` |
 | `inputs/eval_prompts_l2.json` (333526 B) | `70f880214efa72fd` |
 | `inputs/ood_dual_benchmark.jsonl` (67890 B) | `1d4954089f0cacd1` |
 | `inputs/prompts/eval_prompt_config.json` (387 B) | `b5038f04b7333c65` |
@@ -67,5 +67,5 @@
 2. Section 6 addendum for S0-v2 (baseline_sft) after S0-v1 (baseline_sft_v1) failed Null Rule #1 (ST UNSAT 8/80 = 0.100 < 0.20, parse_error 26/204 = 0.1275 >= 0.05): replaced 2-line stub CoT with verifier-grounded derivation CoT, switched to completion_only_loss=true, expanded SFT rows from 800 (400 cspgen + 400 GSM8K) to 1000 (400 cspgen + 600 GSM8K), lowered learning_rate from 2e-5 to 1e-5, and added warmup_ratio=0.10.
 3. Early-stop closure at Phase 2 under Null Rule #1: planned Phase 3 GRPO arms (arm1_control, arm2_ablation, arm3_full_cert) were intentionally skipped after both S0-v1 and S0-v2 failed the ST UNSAT >= 0.20 and parse_error_rate < 0.05 calibration gates (S0-v2 ST UNSAT 1/80 = 0.0125, parse_error 24/204 = 0.1176), closing the study as FALSIFIED (H0).
 4. Minor implementation vs protocol note: train_r02_sft.py configured lora_dropout=0.0 (not 0.05 as drafted in legacy EXPERIMENT_PROTOCOL.md Sec. 4). Also note baseline_raw reuses the decoding-matched @4096 Qwen3-4B-Instruct-2507 evaluation from rlvr/01 (calib_qwen3_4b_t4096) on byte-identical frozen inputs.
-5. External diagnostic archive visibility: merged S0 checkpoint (jakelongdsgn/r02-qwen3-4b-s0-sft, currently private and scheduled to flip public as a read-only diagnostic archive in WP-7) holds S0-v2 only (S0-v2 overwrote S0-v1 at the same repo name); raw completion text files (responses.json, ood_responses.json) live outside git. Git retains all frozen eval inputs and normalized per-item graded L2 and OOD trial records in outputs/raw_results.json for offline verification.
+5. External diagnostic archive visibility: merged S0 checkpoint (jakelongdsgn/r02-qwen3-4b-s0-sft, currently private and planned for publication as a read-only diagnostic archive) holds S0-v2 only (S0-v2 overwrote S0-v1 at the same repo name); raw completion text files (responses.json, ood_responses.json) live outside git. Git retains all frozen eval inputs and normalized per-item graded L2 and OOD trial records in outputs/raw_results.json for offline verification.
 6. Runtime stack difference across arms: baseline_raw ran on NVIDIA RTX PRO 6000 Blackwell (vllm==0.34.0, transformers==5.22.2, torch==2.14.0+cu130), whereas baseline_sft_v1 and baseline_sft ran on NVIDIA A100-SXM4-40GB (vllm==0.35.0, transformers==5.24.1, torch==2.14.0+cu130).

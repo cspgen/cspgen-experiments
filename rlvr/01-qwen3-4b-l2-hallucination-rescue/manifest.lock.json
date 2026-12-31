@@ -17,12 +17,12 @@
   },
   "environment": {
     "git_dirty": true,
-    "git_sha": "6f9c6ef004b80da7058338bb50a34e7bdd063dc9",
+    "git_sha": "b0f9c3cd1c0a360649183c59cbe97604787fde04",
     "platform": "Linux-7.2.15-76070215-generic-x86_64-with-glibc2.39",
     "python_version": "3.12.3"
   },
   "frozen_after_results": true,
-  "frozen_utc": "2026-12-31T12:39:20Z",
+  "frozen_utc": "2026-12-31T13:06:51Z",
   "inputs": [
     {
       "bytes": 333526,
@@ -70,22 +70,22 @@
       "sha256": "c3fc930422167758d06879f62a070b7bc3c6996a20c6446a5165580989375d08"
     }
   ],
-  "previous_lock_sha256": "8b8f5e654a0d433513511b40537219cf765a9e0a399215dfab754a7c1db999e2",
+  "previous_lock_sha256": "2950383daa0c636258bbc65aa85013977509cdee1a214ba9bbf0fe3ec98909bb",
   "protocol_lock": {
     "hashes": {
       "score_study.py": "407dc7828499d023593a7e368add217fe32818d45806d07cbb3342a3aff5b462",
-      "study.json": "456c4e1fea0793b8660e65036395d7846f84d4c64087dc9e4bbbb56d76512121"
+      "study.json": "7e9b91a227c3a822e1c0a2a3255bcb967a38e673018f8280f9f63e18c47af50e"
     },
-    "locked_git_sha": "6f9c6ef004b80da7058338bb50a34e7bdd063dc9",
-    "locked_utc": "2026-12-31T12:39:20Z"
+    "locked_git_sha": "b0f9c3cd1c0a360649183c59cbe97604787fde04",
+    "locked_utc": "2026-12-31T13:06:51Z"
   },
-  "refrozen_utc": "2026-12-31T12:39:20Z",
+  "refrozen_utc": "2026-12-31T13:06:51Z",
   "schema_version": "0.1",
   "study_id": "rlvr/01",
   "verified_hashes": {
     "protocol": {
       "score_study.py": "407dc7828499d023593a7e368add217fe32818d45806d07cbb3342a3aff5b462",
-      "study.json": "456c4e1fea0793b8660e65036395d7846f84d4c64087dc9e4bbbb56d76512121"
+      "study.json": "7e9b91a227c3a822e1c0a2a3255bcb967a38e673018f8280f9f63e18c47af50e"
     },
     "raw_outputs": [
       {
