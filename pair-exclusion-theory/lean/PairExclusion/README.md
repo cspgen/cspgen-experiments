@@ -15,14 +15,14 @@ Then run, from the repository root:
 
 ```bash
 cd pair-exclusion-theory/lean/PairExclusion
-lake exe cache get PairExclusion.lean
+lake exe cache get $(grep -rh '^import Mathlib\.' PairExclusion/ | awk '{print $2}' | sort -u)
 lake build
 lake env lean ../../graph/check_axioms.lean
 ```
 
-The `cache get` step downloads the prebuilt parts of Mathlib that these proofs use, so you do not have to compile them. Keep the file name in that command. Without it, all of Mathlib is downloaded, which takes several more GB. The last command prints `AXIOM_CHECK_PASS` if every proof is complete and uses only the standard axioms. Do not skip it: `lake build` only warns about an unfinished proof (`sorry`), but this check fails.
+The `cache get` step downloads the prebuilt parts of Mathlib that these proofs use, so you do not have to compile them. It lists the Mathlib modules named in our imports. Plain `lake exe cache get` also works, but it downloads all of Mathlib, which takes several more GB. The last command prints `AXIOM_CHECK_PASS` if every proof is complete and uses only the standard axioms. Do not skip it: `lake build` only warns about an unfinished proof (`sorry`), but this check fails.
 
-**Not yet tested from a clean clone.** We compiled the files with `lean` directly, against an existing Mathlib build, and the axiom check passed. We have not yet run the `lake` steps above on a fresh machine.
+These steps passed from a fresh clone on a Linux cloud machine. `lake build` prints a few harmless warnings, including two about an unused `try omega` in `TierA.lean`.
 
 [check_axioms.lean](../../graph/check_axioms.lean) checks that every declaration in `PairExclusion` and `MacroDAGCalibration` depends only on the standard Lean axioms (`[propext, Classical.choice, Quot.sound]`). The sources contain no `sorry`, `admit`, `axiom`, or `native_decide`. `Tier23Soundness.lean` also has no `by decide` proof tactics. It uses `decide (...)` only as a `Bool` value inside terms.
 

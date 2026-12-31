@@ -32,7 +32,7 @@ All of them fixed their plans before training. Study 04 also has a lock file fro
 - [Lean verification audit](pair-exclusion-theory/docs/LEAN_VERIFICATION_AUDIT.md) shows which claims are proved in Lean, which are not, and the mistakes we found.
 - [Lean source](pair-exclusion-theory/lean/PairExclusion/README.md) describes each proof file.
 
-You can check the proofs on your own computer. You need elan (the Lean version manager) and about 5 GB of disk space. Follow the [setup steps](pair-exclusion-theory/lean/PairExclusion/README.md#build-and-verify). We have not yet tested them from a clean clone.
+You can check the proofs on your own computer. You need elan (the Lean version manager) and about 5 GB of disk space. Follow the [setup steps](pair-exclusion-theory/lean/PairExclusion/README.md#build-and-verify).
 
 ## Planned
 
