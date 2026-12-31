@@ -42,7 +42,7 @@
 | File | SHA-256 (prefix) |
 | :--- | :--- |
 | `score_study.py` (protocol_lock) | `7c412c4b026e626a` |
-| `study.json` (MODIFIED post-freeze) | `b67d2271c2a63003` -> `786739c6897caf3f` |
+| `study.json` (MODIFIED post-freeze) | `b67d2271c2a63003` -> `40997d0fe1bd6925` |
 | `inputs/baseline_raw_eval_report.json` (154414 B) | `2c8398dd3e8192b2` |
 | `inputs/baseline_raw_ood_report.json` (46183 B) | `10d46bad134f161a` |
 | `inputs/eval_prompt_config.json` (389 B) | `5b7c4bc18c93c127` |
@@ -58,7 +58,7 @@
 ## Protocol Deviations
 
 1. Post-run public-port metadata update: added lineage (parent rlvr/03), PARAMETERS.md parameter block, and protocol deviation log while keeping pre-run arms, gates, inputs/, score_study.py, and frozen_utc (2026-12-14T18:12:47Z) intact.
-2. Gate #0 scope selection (per pre-registered Stage 1 rule): parallel_workflow_cover passed at max_completion_length=6144 (simulated from 8192 probe), setting Stage 2 max_completion_length=6144; bipartite_vertex_cover failed BVC:unsat (0/160 at 8192, 0.0% truncation) and moved to ood_dropped_id.
+2. Gate #0 scope selection (per pre-registered Stage 1 rule): parallel_workflow_cover passed at max_completion_length=6144 (simulated from 8192 probe), setting Stage 2 max_completion_length=6144; bipartite_vertex_cover failed bipartite_vertex_cover:unsat (0/160 at 8192, 0.0% truncation) and moved to ood_dropped_id.
 3. Post-run checkpoint rollback guard sweep (ckpt-25..125 on 10 step_precedence SAT items): vLLM LoRA hot-swap selected ckpt-100 (2/10), but merged bf16 evaluation showed ckpt-100 had 4/10 invalid_witness_type (47/80, 14/40 pairs) and step-125 had 6/10 (49/80, 18/40 pairs), revealing that vLLM LoRA hot-swap systematically undercounts witness-schema failures (2/10 -> 4/10; 3/10 -> 6/10).
 4. Runtime stack and OOD token-budget note: baseline_raw L2 ran on L4 (vllm 0.35.0, transformers 5.24.1) and inherited OOD (max_tokens=4096, RTX PRO 6000 Blackwell, vllm 0.34.0, transformers 5.22.2) from rlvr/01 and rlvr/03; arm3_full_cert step-125 and ckpt-100 merged bf16 evals ran on L4 (vllm 0.35.0, transformers 5.24.1) with OOD max_tokens=1024. Also note pre-run frozen inputs/baseline_raw_eval_report.json retains cspgen eval-pilot's default placeholder metadata tag (stripped from outputs/raw_results.json).
 5. External diagnostic archive visibility: checkpoints (25..125), final adapter, training_telemetry.json, rollouts.ndjson, and raw completion text files live on HuggingFace (jakelongdsgn/r04-qwen3-4b-arm3-full-cert, currently private and planned for publication as a read-only diagnostic archive).

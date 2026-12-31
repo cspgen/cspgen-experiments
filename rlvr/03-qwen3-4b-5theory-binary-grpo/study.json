@@ -50,7 +50,7 @@
       "canary_step": "none",
       "cspgen_ref": "7dcfd4ef16683dbfc74e7bad4f6a1a3f22eeab81",
       "decoding": "greedy (T=0.0, top_p=1.0, n=1)",
-      "graph_size_profile": "default_generator (1.55x-2.4x larger than eval on WE/BVC/PWC)",
+      "graph_size_profile": "default_generator (1.55x-2.4x larger than eval on weighted_exclusion, bipartite_vertex_cover, and parallel_workflow_cover)",
       "group_size": 8,
       "kl_beta": 0.04,
       "learning_rate": 5e-06,
@@ -64,7 +64,7 @@
       "schema_version": "option_b_we_hint",
       "seed": 42,
       "steps": 250,
-      "theory_set": "5_id_theories (train: CPS, SP, PWC, WE, BVC); all_8_plus_22_macro_dags (eval)",
+      "theory_set": "5_id_theories (train: critical_path_scheduling, step_precedence, parallel_workflow_cover, weighted_exclusion, bipartite_vertex_cover); all_8_plus_22_macro_dags (eval)",
       "thinking_mode": "instruct_cot"
     },
     "names_from": "PARAMETERS.md",

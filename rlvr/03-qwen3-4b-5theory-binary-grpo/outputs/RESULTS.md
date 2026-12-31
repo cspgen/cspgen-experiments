@@ -4,9 +4,9 @@
 - **Verdict:** **FALSIFIED**
 - **Question:** Initialized directly from Option-B Qwen/Qwen3-4B-Instruct-2507 (no SFT), does 250-step symmetric binary GRPO on the 5 reachable single theories lift id_5theory pair_accuracy and UNSAT pass rate by >= +0.10 while cutting cert_gaming_delta and preserving overall parse_error_rate < 0.05 and OOD accuracy?
 - **Determinism:** `PASS` (`1` unique hash across `3` seeds + parent; `outputs/score.json` SHA-256 `142211cdec8c9e67`)
-- **Environment:** Python `3.12.3`, `Linux-7.2.15-76070215-generic-x86_64-with-glibc2.39`, git `b0f9c3cd1c0a360649183c59cbe97604787fde04` (dirty=`True`)
+- **Environment:** Python `3.12.3`, `Linux-7.2.15-76070215-generic-x86_64-with-glibc2.39`, git `ce146ceef9ebc773cc75abd3f510b7ad3407db82` (dirty=`True`)
 - **Warning:** Git working tree was dirty at freeze time (`git_dirty=True`).
-- **Re-frozen:** `2026-12-31T13:06:51Z` with `--force` (previous lock SHA-256 `d5fcd8a1f73dcfce`)
+- **Re-frozen:** `2026-12-31T13:20:34Z` with `--force` (previous lock SHA-256 `26275c65f75f9a4c`)
 - **Warning:** The protocol was frozen with `--force` after results already existed.
 
 ## Arms
@@ -49,7 +49,7 @@
 | File | SHA-256 (prefix) |
 | :--- | :--- |
 | `score_study.py` (protocol_lock) | `bed6622c4b490cdb` |
-| `study.json` (protocol_lock) | `6897b8850e5189e1` |
+| `study.json` (protocol_lock) | `8b31fd23409d45c5` |
 | `inputs/eval_prompts_l2.json` (344916 B) | `100da763334ae5ea` |
 | `inputs/ood_dual_benchmark.jsonl` (67890 B) | `1d4954089f0cacd1` |
 | `inputs/prompts/eval_prompt_config.json` (389 B) | `5b7c4bc18c93c127` |

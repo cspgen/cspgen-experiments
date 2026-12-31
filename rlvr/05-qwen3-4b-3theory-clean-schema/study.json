@@ -13,7 +13,7 @@
   },
   "deviations": [
     "Retrospective manifest.lock.json lock (frozen_after_results=true): the re-scoped protocol and prompt-matched Stage 1/1b baselines were committed before Stage 2/3 training, and manifest.lock.json was generated during public-repo packaging.",
-    "Stage 1 ceiling re-scope (pre-registered before training): prompt-matched baseline_raw hit 20/20 on critical_path_scheduling and 18/20 on step_precedence (47/60 = 78.3% across {CPS, SP, WE}), re-scoping primary evaluation to we_combined_80 (20 canonical L2 + 60 disjoint frozen held-out) with CPS and SP as retention guards.",
+    "Stage 1 ceiling re-scope (pre-registered before training): prompt-matched baseline_raw hit 20/20 on critical_path_scheduling and 18/20 on step_precedence (47/60 = 78.3% across the 3 theories), re-scoping primary evaluation to we_combined_80 (20 canonical L2 + 60 disjoint frozen held-out) with critical_path_scheduling and step_precedence as retention guards.",
     "Resumed Stage 3 training and rollout-summary scope: Stage 2 trained steps 1..25 with a merged-bf16 canary guard (GO); Stage 3 resumed from checkpoint-25 to step 125 (log_history spans all 125 steps; outputs/stage3_step125_training_telemetry.json['rollout_summary'] aggregates the resumed 100-step / 400-group / 3,200-rollout segment).",
     "Hardware difference across evals: baseline_raw Stage 1 and Stage 1b ran on NVIDIA L4; arm3_full_cert (step-125, merged bf16) ran on NVIDIA A100-SXM4-40GB, both on the identical vllm 0.35.0 / transformers 5.24.1 / torch 2.14.0+cu130 stack.",
     "Planned arm2_nocert causal ablation skipped under the pre-registered Unlock Rule because arm3_full_cert did not clear PASS.",
@@ -60,7 +60,7 @@
       "kl_beta": 0.04,
       "learning_rate": 5e-06,
       "lora_config": "r=16, alpha=32 (bf16)",
-      "max_new_tokens": "4096 (Stage 2/3 train, L2 & WE-60 eval); 1024 (OOD eval); max_prompt_length=2048",
+      "max_new_tokens": "4096 (Stage 2/3 train, L2 & we_heldout_60 eval); 1024 (OOD eval); max_prompt_length=2048",
       "ood_benchmark": "abstention_bench_200",
       "prompt_alignment": "clean_schema_snake_case",
       "prose_level": "L2",
@@ -69,7 +69,7 @@
       "schema_version": "clean_edge_flows_only",
       "seed": 42,
       "steps": 125,
-      "theory_set": "weighted_exclusion (primary), CPS+SP (retention); all_8_plus_22_macro_dags + we_heldout_60 (eval)",
+      "theory_set": "weighted_exclusion (primary), critical_path_scheduling and step_precedence (retention); all_8_plus_22_macro_dags + we_heldout_60 (eval)",
       "thinking_mode": "instruct_cot"
     },
     "names_from": "PARAMETERS.md",
@@ -80,7 +80,7 @@
       ],
       "dataset_mix": [
         "none (baseline_raw)",
-        "70% WE / 20% CPS+SP / 10% GSM8K (364 + 104 + 52 = 520 rows, arm3_full_cert)"
+        "70% weighted_exclusion / 20% critical_path_scheduling+step_precedence / 10% GSM8K (364 + 104 + 52 = 520 rows, arm3_full_cert)"
       ],
       "weight_format": [
         "base_bf16 (baseline_raw)",
@@ -89,7 +89,7 @@
     }
   },
   "primary_theory": "weighted_exclusion",
-  "question": "Does matched-4096 binary full_cert GRPO focused on weighted_exclusion (70% WE / 20% CPS+SP retention / 10% GSM8K) under clean edge_flows-only prompts lift combined 80-item WE accuracy and pair_accuracy by >= +10 pp over prompt-matched baseline_raw on Qwen3-4B-Instruct-2507 without regressing CPS (20/20), SP (18/20, 0 bleed), or OOD?",
+  "question": "Does matched-4096 binary full_cert GRPO focused on weighted_exclusion (70% weighted_exclusion / 20% critical_path_scheduling+step_precedence retention / 10% GSM8K) under clean edge_flows-only prompts lift combined 80-item weighted_exclusion accuracy and pair_accuracy by >= +10 pp over prompt-matched baseline_raw on Qwen3-4B-Instruct-2507 without regressing critical_path_scheduling (20/20), step_precedence (18/20, 0 bleed), or OOD?",
   "retention_theories": [
     "critical_path_scheduling",
     "step_precedence"

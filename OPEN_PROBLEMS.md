@@ -6,7 +6,7 @@ A problem belongs here if it was **seen in a study or audit** and **an answer ch
 
 ## 1. RLVR transfer on stronger or reasoning-native base models
 
-Five studies on `Qwen/Qwen3-4B-Instruct-2507` (`R01`-`R05`) failed to show positive RLVR transfer. After Tier-0 schema fixes, the 4B instruct model already saturated `CPS` (`20/20`) and `SP` (`18/20`) zero-shot, while hitting an LP-dual arithmetic ceiling on `weighted_exclusion:unsat` under tiny policy movement (`kl=0.0010`, `lr=5e-6`, `beta=0.04`).
+Five studies on `Qwen/Qwen3-4B-Instruct-2507` failed to show positive RLVR transfer. After schema fixes, the 4B instruct model already saturated `critical_path_scheduling` and `step_precedence` zero-shot, while `weighted_exclusion` impossible proofs regressed under tiny policy movement (`kl` near `0.001`).
 
 - **Cheapest next test:** Run Gate #0 and a single `arm3_full_cert` binary GRPO study (`rlvr/06`) on a stronger or reasoning-native model (for example `Qwen3-8B` thinking, `Qwen3-4B-Thinking`, or `Qwen3.5-4B`) with lower `kl_beta` (`0.01`-`0.02`) and higher learning rate (`1e-5`-`2e-5`).
 - **If it clears Tier 1:** Run matched `arm1_control` and `arm2_nocert` arms on the same frozen inputs.

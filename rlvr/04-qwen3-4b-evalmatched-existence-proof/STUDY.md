@@ -45,13 +45,13 @@ This study tested whether matching training puzzle sizes to evaluation sizes, fi
 
 The official `step-125` checkpoint passed both OOD checks but failed all four puzzle checks, so the verdict is `FALSIFIED`.
 
-| Arm | Trained passed of 80 | Trained pairs of 40 | Parse errors of 80 | SP solvable bad shape of 10 | OOD math of 50 | OOD benign of 100 |
+| Arm | Trained passed of 80 | Trained pairs of 40 | Parse errors of 80 | `step_precedence` solvable bad shape of 10 | OOD math of 50 | OOD benign of 100 |
 |---|---:|---:|---:|---:|---:|---:|
 | `baseline_raw` | 51 | 16 | 4 | 1 | 35 | 76 |
 | `ckpt-100` (ref) | 47 | 14 | n/a | 4 | 35 | 76 |
 | `step-125` (official) | 49 | 18 | 6 | 6 | 36 | 74 |
 
-Every `parse_error` in both official arms was a 4,096-token length cutoff; `baseline_raw` itself sat right on the strict `< 5%` boundary (`4` of `80`). Parse errors for `ckpt-100` were not recorded in `outputs/rollback_summary.json`. `critical_path_scheduling` and `weighted_exclusion` improved slightly, `parallel_workflow_cover` slipped by one item, and `step_precedence` (`SP`) fell from 15 to 9 of 20. On this single seed, differences on the 80 trained items were not statistically significant (exact McNemar `p` is 0.80 for items and 0.73 for pairs). See [outputs/RESULTS.md](outputs/RESULTS.md) for all gate checks and [outputs/gate0_telemetry.json](outputs/gate0_telemetry.json) and [outputs/rollback_summary.json](outputs/rollback_summary.json) for Stage 1 and rollback data.
+Every `parse_error` in both official arms was a 4,096-token length cutoff; `baseline_raw` itself sat right on the strict `< 5%` boundary (`4` of `80`). Parse errors for `ckpt-100` were not recorded in `outputs/rollback_summary.json`. `critical_path_scheduling` and `weighted_exclusion` improved slightly, `parallel_workflow_cover` slipped by one item, and `step_precedence` fell from 15 to 9 of 20. On this single seed, differences on the 80 trained items were not statistically significant (exact McNemar `p` is 0.80 for items and 0.73 for pairs). See [outputs/RESULTS.md](outputs/RESULTS.md) for all gate checks and [outputs/gate0_telemetry.json](outputs/gate0_telemetry.json) and [outputs/rollback_summary.json](outputs/rollback_summary.json) for Stage 1 and rollback data.
 
 ## What went wrong and what we learned
 

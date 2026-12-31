@@ -8,7 +8,7 @@ What a study counts afterward is a **measure**, not a parameter. Measures are li
 
 | Name | Meaning | Example values |
 |---|---|---|
-| `theory_set` | Which Core Suite theories are included | All 8 theories; 4-theory subset (`CPS`, `PWC`, `SP`, `WE`); `pair_exclusion` only |
+| `theory_set` | Which Core Suite theories are included | All 8 theories; 4-theory subset (`critical_path_scheduling`, `parallel_workflow_cover`, `step_precedence`, `weighted_exclusion`); `pair_exclusion` only |
 | `macro_dag_motifs` | Which composed MacroDAG shapes are included | `none`; 9-motif suite (22 twin pairs) |
 | `graph_size_profile` | Target node/edge scale relative to eval | `eval_matched`; `default_generator`; explicit `n`/`tau` range |
 | `twin_pairing` | Whether items come in contrastive SAT/UNSAT twins | `paired` (1 SAT + 1 threshold-minimal UNSAT); `unpaired` |
@@ -49,7 +49,7 @@ What a study counts afterward is a **measure**, not a parameter. Measures are li
 | Name | Meaning | Example values |
 |---|---|---|
 | `algorithm` | Training method | `grpo`, `sft`, `none` (eval only) |
-| `dataset_mix` | Share of training rows by source | `15% cspgen / 85% GSM8K`; `80% cspgen / 20% GSM8K`; `70% WE / 20% CPS+SP / 10% GSM8K` |
+| `dataset_mix` | Share of training rows by source | `15% cspgen / 85% GSM8K`; `80% cspgen / 20% GSM8K`; `70% weighted_exclusion / 20% critical_path_scheduling+step_precedence / 10% GSM8K` |
 | `group_size` | GRPO rollouts per prompt (`G`) | `4`, `8` |
 | `kl_beta` | KL penalty weight (`beta`) | `0.01`, `0.02`, `0.04`, `0.08` |
 | `learning_rate` | Optimizer learning rate | `5e-6`, `1e-5`, `2e-5` |

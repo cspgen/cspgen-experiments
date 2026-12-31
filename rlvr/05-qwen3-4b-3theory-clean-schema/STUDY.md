@@ -49,12 +49,12 @@ Planned `arm2_nocert` was skipped because `arm3_full_cert` did not pass.
 
 All five retention, no-bleed, and OOD checks passed, while all three `weighted_exclusion` checks failed, so the verdict is `FALSIFIED`.
 
-| Arm | WE passed of 80 | WE pairs of 40 | WE parse errors of 80 | CPS of 20 | SP of 20 | SP solvable bad shape of 10 | OOD math of 50 | OOD benign of 100 |
+| Arm | `weighted_exclusion` passed of 80 | `weighted_exclusion` pairs of 40 | `weighted_exclusion` parse errors of 80 | `critical_path_scheduling` of 20 | `step_precedence` of 20 | `step_precedence` solvable bad shape of 10 | OOD math of 50 | OOD benign of 100 |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
 | `baseline_raw` | 43 | 9 | 5 | 20 | 18 | 0 | 36 | 77 |
 | `arm3_full_cert` | 39 | 4 | 5 | 18 | 18 | 0 | 36 | 78 |
 
-Legend: `WE` = `weighted_exclusion`, `CPS` = `critical_path_scheduling`, `SP` = `step_precedence`. Every `parse_error` in both arms came from hitting the 4,096-token limit, and `baseline_raw` itself already sat above the 5% parse-error limit on `WE`. On this single seed, the `WE` drop was not statistically significant (exact McNemar `p` is 0.42 for items and 0.18 for pairs). See [outputs/RESULTS.md](outputs/RESULTS.md) for all gate checks, full slice breakdowns, and paired tests, and `outputs/stage3_step125_training_telemetry.json` for step-level training curves.
+Every `parse_error` in both arms came from hitting the 4,096-token limit, and `baseline_raw` itself already sat above the 5% parse-error limit on `weighted_exclusion`. On this single seed, the `weighted_exclusion` drop was not statistically significant (exact McNemar `p` is 0.42 for items and 0.18 for pairs). See [outputs/RESULTS.md](outputs/RESULTS.md) for all gate checks, full slice breakdowns, and paired tests, and `outputs/stage3_step125_training_telemetry.json` for step-level training curves.
 
 ## What went wrong and what we learned
 
