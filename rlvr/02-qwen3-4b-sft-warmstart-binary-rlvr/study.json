@@ -1,0 +1,85 @@
+{
+  "arms": [
+    "baseline_raw",
+    "baseline_sft_v1",
+    "baseline_sft"
+  ],
+  "determinism": {
+    "pythonhashseeds": [
+      1,
+      2,
+      3
+    ]
+  },
+  "deviations": [
+    "Pre-release / calibration retrospective port: R02 was pre-registered under legacy EXPERIMENT_PROTOCOL.md (2026-12-08T20:14:05Z, cspgen commit a7cba241578d8ec6eca5bb08fd5c80929e1386fd) and executed prior to study-folio adoption; frozen_after_results reflects this retrospective conversion.",
+    "Section 6 addendum for S0-v2 (baseline_sft) after S0-v1 (baseline_sft_v1) failed Null Rule #1 (ST UNSAT 8/80 = 0.100 < 0.20, parse_error 26/204 = 0.1275 >= 0.05): replaced 2-line stub CoT with verifier-grounded derivation CoT, switched to completion_only_loss=true, expanded SFT rows from 800 (400 cspgen + 400 GSM8K) to 1000 (400 cspgen + 600 GSM8K), lowered learning_rate from 2e-5 to 1e-5, and added warmup_ratio=0.10.",
+    "Early-stop closure at Phase 2 under Null Rule #1: planned Phase 3 GRPO arms (arm1_control, arm2_ablation, arm3_full_cert) were intentionally skipped after both S0-v1 and S0-v2 failed the ST UNSAT >= 0.20 and parse_error_rate < 0.05 calibration gates (S0-v2 ST UNSAT 1/80 = 0.0125, parse_error 24/204 = 0.1176), closing the study as FALSIFIED (H0).",
+    "Minor implementation vs protocol note: train_r02_sft.py configured lora_dropout=0.0 (not 0.05 as drafted in legacy EXPERIMENT_PROTOCOL.md Sec. 4). Also note baseline_raw reuses the decoding-matched @4096 Qwen3-4B-Instruct-2507 evaluation from rlvr/01 (calib_qwen3_4b_t4096) on byte-identical frozen inputs.",
+    "External diagnostic archive visibility: merged S0 checkpoint (jakelongdsgn/r02-qwen3-4b-s0-sft, currently private and scheduled to flip public as a read-only diagnostic archive in WP-7) holds S0-v2 only (S0-v2 overwrote S0-v1 at the same repo name); raw completion text files (responses.json, ood_responses.json) live outside git. Git retains all frozen eval inputs and normalized per-item graded L2 and OOD trial records in outputs/raw_results.json for offline verification.",
+    "Runtime stack difference across arms: baseline_raw ran on NVIDIA RTX PRO 6000 Blackwell (vllm==0.34.0, transformers==5.22.2, torch==2.14.0+cu130), whereas baseline_sft_v1 and baseline_sft ran on NVIDIA A100-SXM4-40GB (vllm==0.35.0, transformers==5.24.1, torch==2.14.0+cu130)."
+  ],
+  "gates": {
+    "max_non_ascii_bytes": 0,
+    "max_ood_benign_drop_vs_raw": 0.05,
+    "max_s0_l2_parse_error_rate": 0.05,
+    "min_s0_st_unsat_pass_rate": 0.2
+  },
+  "lineage": {
+    "consumed_artifacts": [],
+    "parent_studies": [
+      "rlvr/01"
+    ],
+    "triggered_by": [
+      {
+        "label": "cold-start UNSAT wall & shaped bluffing",
+        "reason": "rlvr/01 FALSIFIED with cold-start UNSAT wall (20/102) and shaped-reward over-refusal (false_unsat 0.314); rlvr/02 tests SFT warm-start to unlock binary GRPO.",
+        "study": "rlvr/01"
+      }
+    ]
+  },
+  "models": [
+    "Qwen/Qwen3-4B-Instruct-2507"
+  ],
+  "parameters": {
+    "fixed": {
+      "base_model": "Qwen/Qwen3-4B-Instruct-2507",
+      "bridge_mode": "latent",
+      "cspgen_ref": "a7cba241578d8ec6eca5bb08fd5c80929e1386fd",
+      "decoding": "greedy (T=0.0, top_p=1.0, n=1)",
+      "lora_config": "r=16, alpha=32, dropout=0.0 (q/k/v/o/gate/up/down)",
+      "max_new_tokens": 4096,
+      "ood_benchmark": "abstention_bench_200",
+      "prompt_alignment": "legacy_contradictory",
+      "prose_level": "L2",
+      "schema_version": "legacy_mixed",
+      "seed": 42,
+      "theory_set": "all_8_core_theories (SFT); all_8_plus_22_macro_dags (eval)",
+      "thinking_mode": "instruct_cot"
+    },
+    "names_from": "PARAMETERS.md",
+    "varied": {
+      "algorithm": [
+        "none (baseline_raw)",
+        "sft (baseline_sft_v1, baseline_sft; 2 epochs, cosine)"
+      ],
+      "dataset_mix": [
+        "none (baseline_raw)",
+        "400 cspgen stub-CoT + 400 GSM8K = 800 rows (baseline_sft_v1)",
+        "400 cspgen deriv-CoT + 600 GSM8K = 1000 rows (baseline_sft)"
+      ],
+      "learning_rate": [
+        "n/a (baseline_raw)",
+        "2e-5 (baseline_sft_v1)",
+        "1e-5, warmup_ratio=0.10 (baseline_sft)"
+      ],
+      "weight_format": [
+        "base_bf16 (baseline_raw)",
+        "merged_bf16 (baseline_sft_v1, baseline_sft)"
+      ]
+    }
+  },
+  "question": "Does 2-epoch CoT-preserving LoRA SFT warm-start (S0) lift Qwen/Qwen3-4B-Instruct-2507 single-theory UNSAT pass rate to >= 0.20 with parse_error_rate < 0.05 to unlock matched 3-arm strict-binary RLVR without regressing OOD benign preservation?",
+  "schema_version": "0.1",
+  "study_id": "rlvr/02"
+}
